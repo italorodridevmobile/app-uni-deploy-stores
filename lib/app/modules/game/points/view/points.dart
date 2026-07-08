@@ -1,0 +1,266 @@
+import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
+import 'package:app_colabora_unimedjp/app/config/fonts/fonts.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/points/enums/level_ranking.enum.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/points/view/components/toolbar_points.component.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_crise/components/text.component.dart';
+import 'package:get/get.dart';
+
+import '../../../../services/config.service.dart';
+import '../../../utils/components/alerts/info_list_clear_app.component.dart';
+import '../../../utils/components/progress_app.component.dart';
+import '../../../utils/components/tab_app.component.dart';
+import '../../../utils/components/text_app.component.dart';
+import '../controller/points.controller.dart';
+import 'components/card_cicle.component.dart';
+import 'components/info_title_cicle.component.dart';
+import 'components/list_points.component.dart';
+
+class PointsPage extends GetView<PointsController> {
+  final ConfigService configService = Get.find<ConfigService>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ToolbarPointsComponent(),
+              Padding(
+                padding: EdgeInsetsGeometry.only(
+                  left: 18,
+                  right: 18,
+                  bottom: 10,
+                ),
+                child: Row(
+                  children: [
+                    ValueListenableBuilder(
+                      valueListenable: controller.listPoints,
+                      builder: (context, list, child) {
+                        if (list.isNotEmpty) {
+                          return TextAppComponent(
+                            value: 'Pontuação',
+                            fontFamily: AppFont.UnimedSlab,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: AppColor.pantone348C,
+                          );
+                        } else {
+                          return Container();
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              
+              TabsAppComponent(
+                fontSize: 18,
+                titlesTabs: ['Sobre', 'Resgates'],
+                contentTabs: [buildInfo(), buildBuys()],
+                onChangeIndex: (index) {},
+              ),
+              const SizedBox(height: 15),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  buildInfo() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(height: 10),
+        Image.asset('assets/images/mockup_vr.png', width: 150),
+        SizedBox(height: 10),
+        /*
+        Padding(
+          padding: EdgeInsets.only(left: 16, right: 16),
+          child: TextAppComponent(
+            value:
+                'Cada nível vale um acrescimo no saldo do VR.',
+            textAlign: TextAlign.center,
+            fontSize: 18,
+            color: AppColor.pantone348C,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        */
+        SizedBox(height: 10),
+        /* 
+        Padding(
+          padding: EdgeInsets.only(left: 16, right: 16),
+          child: TextAppComponent(
+            value:
+                'A recompensa do ranking é um aumento no saldo do VR para quem estiver nos níveis Bronze, Prata e Ouro.',
+            textAlign: TextAlign.center,
+            fontSize: 16,
+            color: AppColor.neutral2,
+          ),
+        ),
+        */
+        Padding(
+              padding: EdgeInsets.all(16),
+              child: TextAppComponent(
+                value: 'Pontuação necessária para alcançar cada nível',
+                fontSize: 18,
+                textAlign: TextAlign.center,
+                fontWeight: FontWeight.bold,
+                color: AppColor.pantone348C,
+              ),
+            ),
+        SizedBox(height: 10),
+        Divider(height: 0, color: AppColor.neutral3),
+        buildCardInfoLevel(2060),
+        Divider(height: 0, color: AppColor.neutral3),
+        buildCardInfoLevel(2884),
+        Divider(height: 0, color: AppColor.neutral3),
+        buildCardInfoLevel(3296),
+        Divider(height: 0, color: AppColor.neutral3),
+        
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: TextAppComponent(
+                value: 'Como funcionam os resgates?',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColor.pantone348C,
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CardCycleComponent(
+                      title: 'Jan - Abr',
+                      period: '1º ciclo',
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: CardCycleComponent(
+                      title: 'Mai - Ago',
+                      period: '2º ciclo',
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: CardCycleComponent(
+                      title: 'Set - Dez',
+                      period: '3º ciclo',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+           
+            SizedBox(height: 16),
+            InfoTile(
+              icon: Icons.refresh_outlined,
+              text: 'Você pode realizar 1 resgate por ciclo.',
+            ),
+            InfoTile(
+              icon: Icons.calendar_today_outlined,
+              text: 'Total de até 3 resgates por ano.',
+            ),
+            InfoTile(
+              icon: Icons.emoji_events_outlined,
+              text:
+                  'Ao final de cada ciclo, os pontos são zerados e há premiações para níveis Bronze, Prata e Ouro.',
+            ),
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: TextAppComponent(
+                value:
+                    'A premiação pode variar. Para mais informações, entre em contato com o DHO.',
+                fontSize: 14,
+                color: AppColor.neutral2,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  buildBuys() {
+    return Column(
+      children: [
+        Divider(height: 0, color: AppColor.neutral2),
+        SizedBox(
+          height: 600,
+          child: ValueListenableBuilder(
+            valueListenable: controller.listPoints,
+            builder: (context, list, child) {
+              return list.isNotEmpty
+                  ? Padding(
+                      padding: EdgeInsets.only(left: 18, right: 18),
+                      child: CardsListPoints(
+                        points: list,
+                        numberItems: list.length,
+                      ),
+                    )
+                  : Obx(() {
+                      final isLoading = configService.isLoading;
+                      return Padding(
+                        padding: EdgeInsetsGeometry.all(10),
+                        child: isLoading
+                            ? ProgressAppComponent()
+                            : InfoListClearAppComponent(
+                                message:
+                                    'Nenhuma recompensa resgatada \nna lojinha até o momento',
+                              ),
+                      );
+                    });
+            },
+          ),
+        ),
+        Divider(height: 0, color: AppColor.neutral2),
+      ],
+    );
+  }
+
+  Widget buildCardInfoLevel(int coins) {
+    return Container(
+      margin: EdgeInsets.only(left: 30, right: 30),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: 10, top: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              padding: EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: AppColor.pantone382C,
+              ),
+              child: TextComponent(
+                value: LevelRankingEnum.fromPoints(coins).label,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                fontFamily: AppFont.UnimedSlab,
+                color: AppColor.pantone7722C,
+              ),
+            ),
+            TextAppComponent(
+              fontSize: 16,
+              fontFamily: AppFont.UnimedSans,
+              fontWeight: FontWeight.w800,
+              color: AppColor.pantone7722C,
+              value:
+                  'Pontos necessários: ${LevelRankingEnum.fromPoints(coins).minPoints.toString()}',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
