@@ -21,7 +21,8 @@ import 'components/card_music.dart';
 import 'components/card_notice.dart';
 
 class LibraryPage extends GetView<LibraryController> {
-  LibraryPage({super.key});
+  bool hiddenToolbar = false;
+  LibraryPage({super.key, required this.hiddenToolbar});
 
   ConfigService configService = Get.find<ConfigService>();
 
@@ -33,7 +34,7 @@ class LibraryPage extends GetView<LibraryController> {
         isLoading: controller.isLoading.value,
         progressIndicator: ProgressAppComponent(),
         child: Scaffold(
-          appBar: AppBar(
+          appBar: hiddenToolbar == false ? AppBar(
             automaticallyImplyLeading: false,
             bottom: PreferredSize(
               preferredSize: Size(double.infinity, 0),
@@ -43,7 +44,7 @@ class LibraryPage extends GetView<LibraryController> {
                 showBackButton: false,
               ),
             ),
-          ),
+          ) : null,
           body: SafeArea(
             child: RefreshIndicator(
               color: AppColor.primary,

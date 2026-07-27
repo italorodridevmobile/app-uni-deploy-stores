@@ -392,8 +392,8 @@ class CreateChallengePage extends GetView<CreateChallengeController> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
-                            child: Image.memory(
-                              base64Decode(data.photo),
+                            child: Image.asset(
+                              'assets/images/avatar.png',
                               width: 30,
                               height: 30,
                               fit: BoxFit.cover,

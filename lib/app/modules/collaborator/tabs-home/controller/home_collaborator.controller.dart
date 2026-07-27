@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
@@ -10,10 +11,12 @@ import '../../../../data/keys/shared_preferences.keys.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../../services/checkin.services.dart';
 import '../../../../services/config.service.dart';
+import '../../../auth/login/enums/user_created_type.enum.dart';
 import '../../../utils/components/alerts/popup_app.component.dart';
 import '../../../utils/components/alerts/popup_double_app.component.dart';
 
 class TabsHomeCollaboratorController extends GetxController {
+  final AuthenticationService auth = Get.find<AuthenticationService>();
   final ConfigService configService = Get.find<ConfigService>();
   final CheckInsService checkInService = Get.find<CheckInsService>();
 
@@ -22,7 +25,9 @@ class TabsHomeCollaboratorController extends GetxController {
   @override
   void onInit() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      validAlertCheckIn();
+      if (auth.userSession.value?.userType == UserCreatedTypeEnum.COLABORADOR) {
+        validAlertCheckIn();
+      }
     });
 
     Future.delayed(const Duration(seconds: 2), () {

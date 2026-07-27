@@ -101,7 +101,6 @@ class _CardChallengeState extends State<CardChallenge> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// HEADER
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -132,8 +131,6 @@ class _CardChallengeState extends State<CardChallenge> {
                   ],
                 ),
               ),
-
-              /// CONTENT
               if (_isExpanded) ...[
                 Padding(
                   padding: const EdgeInsets.all(20),

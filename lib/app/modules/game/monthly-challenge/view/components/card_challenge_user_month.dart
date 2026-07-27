@@ -1,4 +1,3 @@
-import 'package:app_colabora_unimedjp/app/data/models/collaborator/central_download.model.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 

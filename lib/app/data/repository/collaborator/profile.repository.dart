@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:get/get.dart';
 
 import '../../../modules/utils/extensions/async_extensions.dart';
@@ -22,6 +24,19 @@ class ProfileRepository {
     return await AsyncExtension.retry(
       () => api.sendGet(router: '/profile?codsUser=$userId'),
       logDebug: 'getProfile',
+    );
+  }
+
+  Future<Uint8List?> getProfilePhoto() async {
+    String userId = getUser().userSession.value!.userId;
+    return await api.sendGetBytes(router: '/profile/$userId/photo');
+  }
+
+  Future<Response> getProfileCoop() async {
+    String userId = getUser().userSession.value!.userId;
+    return await AsyncExtension.retry(
+      () => api.sendGet(router: '/profile/cooperado/$userId'),
+      logDebug: 'getProfileCoop',
     );
   }
 

@@ -18,7 +18,7 @@ class LoginRepository {
     );
   }
 
-  Future<Response> authenticateCooperado(
+  Future<Response> authenticateCoop(
     AuthenticationModel authenticationModel,
   ) async {
     return await AsyncExtension.retry(

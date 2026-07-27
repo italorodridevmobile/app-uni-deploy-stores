@@ -49,22 +49,32 @@ class LoginPage extends GetView<LoginController> {
                       Stack(
                         alignment: Alignment.bottomCenter,
                         children: [
-                          Column(
-                            children: [
-                              ClipPath(
-                                clipper: ClipperBackgroundLogin(
-                                  angleDegrees: -140,
-                                ),
-                                child: Image.asset(
-                                  "assets/images/login_background.jpg",
-                                ),
-                              ),
-                              const SizedBox(height: 45),
-                            ],
+                          ValueListenableBuilder(
+                            valueListenable: controller.currentTypeLogin,
+                            builder: (context, int value, child) {
+                              return Column(
+                                children: [
+                                  ClipPath(
+                                    clipper: ClipperBackgroundLogin(
+                                      angleDegrees: -80,
+                                    ),
+                                    child: Image.asset(
+                                      height: 200,
+                                      width: double.infinity,
+                                      value == 0
+                                          ? "assets/images/login_background.jpg"
+                                          : "assets/images/login_background_coop.png",
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 45),
+                                ],
+                              );
+                            },
                           ),
                           Container(
-                            width: 148,
-                            height: 148,
+                            width: 100,
+                            height: 100,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
                               color: AppColor.highlight2,
@@ -78,23 +88,24 @@ class LoginPage extends GetView<LoginController> {
                         ],
                       ),
                       Padding(
-                        padding: EdgeInsets.only(right: 30, left: 30),
+                        padding: EdgeInsets.only(right: 16, left: 16),
                         child: Column(
                           children: [
                             const SizedBox(height: 12),
                             TabBar(
+                              dividerColor: AppColor.neutral2,
                               controller: controller.tabController,
-                              labelColor: AppColor.pantone382C,
+                              labelColor: AppColor.pantone348C,
                               unselectedLabelColor: AppColor.pantone7722C,
-                              indicatorColor: AppColor.pantone382C,
+                              indicatorColor: AppColor.pantone348C,
                               labelStyle: TextStyle(
                                 fontFamily: AppFont.UnimedSans,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 14,
+                                fontSize: 16,
                               ),
                               tabs: const [
                                 Tab(text: "Colaborador"),
-                                Tab(text: "Cooperado"),
+                                Tab(text: "Gestão / Cooperado"),
                               ],
                             ),
                             const SizedBox(height: 12),

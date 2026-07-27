@@ -76,8 +76,8 @@ class AuthenticationService extends GetxService {
     return res;
   }
 
-  Future<Response> authenticateCooperado(AuthenticationModel model) async {
-    final res = await _repo.authenticateCooperado(model);
+  Future<Response> authenticateCoop(AuthenticationModel model) async {
+    final res = await _repo.authenticateCoop(model);
 
     if (_isSuccess(res.statusCode)) {
       tokenObject = AuthenticationResponseModel.fromJson(res.body);
@@ -110,9 +110,10 @@ class AuthenticationService extends GetxService {
     await sp.remove(USER_KEY);
 
     Get.find<ProfileService>().dataProfile.value = null;
+    Get.find<ProfileService>().dataProfileCoop.value = null;
   }
 
-  Future<bool> isCollaborator(String userId) async {
+  Future<UserSession> _resolveUserSession(String userId) async {
     final res = await _coinsRepository.initBalance(userId);
 
     await AuthStatusCode.getStatus(res, (data) async {
@@ -126,7 +127,27 @@ class AuthenticationService extends GetxService {
       throw InitBalanceException("Sessão inválida");
     }
 
-    return session.userType != UserCreatedTypeEnum.PJ;
+    return session;
+  }
+
+  String _homeRouteFor(UserCreatedTypeEnum userType) =>
+      userType == UserCreatedTypeEnum.COLABORADOR
+          ? RoutesApp.TABS_MENU_COLLABORATOR
+          : RoutesApp.TABS_MENU_PJ;
+
+  String _introRouteFor(UserCreatedTypeEnum userType) =>
+      userType == UserCreatedTypeEnum.COLABORADOR
+          ? RoutesApp.INTRO_APP
+          : RoutesApp.INTRO_APP_PJ;
+
+  void _navigateAfterLogin(UserCreatedTypeEnum userType) {
+    final introSeen = sp.getBool(INTRO_APP_VIEW_KEY) ?? false;
+
+    if (!introSeen) {
+      Get.toNamed(_introRouteFor(userType));
+    } else {
+      Get.offAndToNamed(_homeRouteFor(userType));
+    }
   }
 
   Future<void> checkBiometricAndNavigate() async {
@@ -168,7 +189,7 @@ class AuthenticationService extends GetxService {
       );
 
       if (_isSuccess(res.statusCode)) {
-        Get.offAndToNamed(RoutesApp.TABS_MENU_COLLABORATOR);
+        await validLogin(data.uToken, data.pToken);
       } else {
         Get.toNamed(RoutesApp.LOGIN);
       }
@@ -179,42 +200,41 @@ class AuthenticationService extends GetxService {
     }
   }
 
-  validLogin(userName, password) async {
-    bool isEnabledBiometric = await getStatusToggleBiometric();
-    if (isEnabledBiometric == true) {
-      await SecureStorageService.saveCredentials(
-        userName: userName,
-        password: password,
-      );
-    }
+  Future<void> validLogin(String userName, String password) async {
+    await _saveCredentialsIfBiometricEnabled(userName, password);
 
-    final viewIntroApp = sp.getBool(INTRO_APP_VIEW_KEY);
-    bool isCollaboratorSession = await isCollaborator(userName.toLowerCase());
+    final session = await _resolveUserSession(userName.toLowerCase());
     Get.find<ConfigService>().initOneSignal(userName.toLowerCase());
 
-    if (isCollaboratorSession == true) {
+    if (session.userType == UserCreatedTypeEnum.COLABORADOR) {
       await loadData();
       await checkJanuaryFirst(
         goToUpdatePage: () {
           Get.to(() => UpdateProfilePage(isInitApp: true));
           setLoading(false);
         },
-        goToHomePage: () async {
-          if (viewIntroApp == null || viewIntroApp == false) {
-            await Get.toNamed(RoutesApp.INTRO_APP);
-          } else {
-            Get.offAndToNamed(RoutesApp.TABS_MENU_COLLABORATOR);
-          }
+        goToHomePage: () {
+          _navigateAfterLogin(session.userType);
           setLoading(false);
         },
       );
     } else {
-      if (viewIntroApp == null || viewIntroApp == false) {
-        await Get.toNamed(RoutesApp.INTRO_APP_PJ);
-      } else {
-        Get.offAndToNamed(RoutesApp.TABS_MENU_PJ);
-      }
+      await Get.find<ProfileService>().loadDataProfileCoop();
+      _navigateAfterLogin(session.userType);
       setLoading(false);
+    }
+  }
+
+  Future<void> _saveCredentialsIfBiometricEnabled(
+    String userName,
+    String password,
+  ) async {
+    final isEnabledBiometric = await getStatusToggleBiometric();
+    if (isEnabledBiometric) {
+      await SecureStorageService.saveCredentials(
+        userName: userName,
+        password: password,
+      );
     }
   }
 

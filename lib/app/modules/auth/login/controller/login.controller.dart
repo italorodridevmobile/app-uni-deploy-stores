@@ -7,8 +7,6 @@ import '../../../../data/keys/shared_preferences.keys.dart';
 import '../../../../data/models/auth/authentication.model.dart';
 import '../../../../services/authentication.service.dart';
 import '../../../../services/biometric.service.dart';
-import '../../../../services/checkin.services.dart';
-import '../../../../services/profile.service.dart';
 import '../../../utils/components/alerts/popup_app.component.dart';
 import '../../../utils/extensions/app_version_check.dart';
 import '../../../utils/extensions/secure_service.dart';
@@ -27,6 +25,7 @@ class LoginController extends GetxController
   LoginTypeEnum get selectedLoginType => tabController.index == 1
       ? LoginTypeEnum.COOPERADO
       : LoginTypeEnum.COLABORADOR;
+  ValueNotifier<int> currentTypeLogin = ValueNotifier(0);
 
   @override
   void onInit() {
@@ -36,6 +35,7 @@ class LoginController extends GetxController
     );
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
+      currentTypeLogin.value = selectedLoginType.index;
       errorEvent.value = null;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -56,7 +56,7 @@ class LoginController extends GetxController
     super.onClose();
   }
 
-  loginForm() {
+  void loginForm() {
     final user = editUserCtrl.text.toLowerCase();
     final password = editPasswordCtrl.text;
 
@@ -73,27 +73,29 @@ class LoginController extends GetxController
     sendLogin(userName: user, password: password);
   }
 
-  sendLoginWithBiometric() async {
+  Future<void> sendLoginWithBiometric() async {
     authService.isLoading.value = true;
-    await SecureStorageService.getCredentials().then(
-      (data) async {
-        Get.find<BiometricService>().authenticate(
-          onSuccess: () {
-            sendLogin(userName: data.uToken, password: data.pToken);
-            authService.isLoading.value = false;
-          },
-          onError: () {
-            authService.isLoading.value = false;
-          },
-        );
-      },
-      onError: (error) {
-        Exception(error);
-      },
-    );
+
+    try {
+      final data = await SecureStorageService.getCredentials();
+      Get.find<BiometricService>().authenticate(
+        onSuccess: () {
+          sendLogin(userName: data.uToken, password: data.pToken);
+          authService.isLoading.value = false;
+        },
+        onError: () {
+          authService.isLoading.value = false;
+        },
+      );
+    } catch (_) {
+      authService.isLoading.value = false;
+    }
   }
 
-  sendLogin({required String userName, required String password}) async {
+  Future<void> sendLogin({
+    required String userName,
+    required String password,
+  }) async {
     FocusManager.instance.primaryFocus?.unfocus();
 
     errorEvent.value = null;
@@ -105,7 +107,7 @@ class LoginController extends GetxController
     );
 
     Response res = selectedLoginType == LoginTypeEnum.COOPERADO
-        ? await authService.authenticateCooperado(model)
+        ? await authService.authenticateCoop(model)
         : await authService.authenticate(model);
 
     if (res.statusCode == 200 || res.statusCode == 201) {
@@ -122,53 +124,36 @@ class LoginController extends GetxController
     }
   }
 
-  Future<void> loadData() async {
-    try {
-      final ProfileService profileService = Get.find<ProfileService>();
-      final CheckInsService checkInService = Get.find<CheckInsService>();
-
-      await Future.wait([
-        profileService.loadDataProfile(),
-        checkInService.getAllCheckInsDay(),
-      ]);
-    } catch (e) {
-      Exception(e);
-    }
-  }
-
-  enableBiometric() async {
-    SharedPreferences sp = await SharedPreferences.getInstance();
-    bool? isEnabledBiometric = sp.getBool(ACTIVATE_BIOMETRIC_KEY);
-
-    if (isEnabledBiometric != null && isEnabledBiometric == true) {
-      sp.setBool(ACTIVATE_BIOMETRIC_KEY, false);
-    } else {
-      sp.setBool(ACTIVATE_BIOMETRIC_KEY, true);
-    }
+  Future<void> enableBiometric() async {
+    final sp = await SharedPreferences.getInstance();
+    final isEnabledBiometric = sp.getBool(ACTIVATE_BIOMETRIC_KEY) ?? false;
+    await sp.setBool(ACTIVATE_BIOMETRIC_KEY, !isEnabledBiometric);
   }
 
   Future<bool> getStatusToggleBiometric() async {
-    SharedPreferences sp = await SharedPreferences.getInstance();
-    bool? isEnabledBiometric = sp.getBool(ACTIVATE_BIOMETRIC_KEY);
-    return isEnabledBiometric ?? false;
+    final sp = await SharedPreferences.getInstance();
+    return sp.getBool(ACTIVATE_BIOMETRIC_KEY) ?? false;
   }
 
-  setLoading(bool loading) {
+  void setLoading(bool loading) {
     isLoading.value = loading;
   }
 
-  resetForm() {
+  void resetForm() {
     editUserCtrl.clear();
     editPasswordCtrl.clear();
     errorEvent.value = null;
   }
 
-  showDialogForgetPassword(BuildContext context) {
-    PopupAppComponent.show(
+  Future<void> showDialogForgetPassword(BuildContext context) async {
+    await PopupAppComponent.show(
       context,
-      titleText: 'Esqueci minha senha',
+      titleText: 'Como acessar',
       contentText:
-          'Use os mesmos dados que você \n já usa no portal GP, intranet ou \n no computador da empresa  \n para acessar o app. \n\n Se não conseguir acessar, \n fale com sua liderança.',
+          '• Colaborador\n'
+          'Selecione a opção "Colaborador" e utilize o mesmo usuário e senha que você usa para acessar o Portal GP, a Intranet ou o computador da empresa.\n\n'
+          '• Superintendente / Cooperado\n'
+          'Selecione a opção "Gestão / Cooperado" e utilize o usuário e a senha fornecidos pelo RH.',
       imageUrl: '',
       titleButton: 'Voltar ao login',
       colorTitle: AppColor.pantone348C,

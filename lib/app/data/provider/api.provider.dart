@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:app_colabora_unimedjp/app/data/environments/environment.prod.dart';
+import 'dart:typed_data';
+import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
 
 import '../../routers/app_routers.dart';
 import '../../services/authentication.service.dart';
 import '../../services/config.service.dart';
 import '../environments/environment.dart';
+import '../environments/environment.prod.dart';
 import '../utils/token_validator.dart';
 
 const baseUrl = EnvironmentProd.URL_DNS;
@@ -146,6 +148,37 @@ class ApiProvider extends GetConnect {
       skipLoading,
       millisecondsRequest,
     );
+  }
+
+  /// GetConnect's client force-decodes response bodies as UTF-8 text,
+  /// which corrupts binary payloads. Use Dio with [dio.ResponseType.bytes]
+  /// to fetch raw bytes (e.g. images) intact.
+  Future<Uint8List?> sendGetBytes({
+    required String router,
+    bool skipAuthorization = false,
+  }) async {
+    try {
+      final headers = TokenValidator.getHeaders(
+        skipAuthorization: skipAuthorization,
+      );
+
+      final response = await dio.Dio().get<List<int>>(
+        baseUrl + router,
+        options: dio.Options(
+          headers: headers,
+          responseType: dio.ResponseType.bytes,
+          validateStatus: (status) => status != null && status < 500,
+        ),
+      );
+
+      if (response.statusCode != 200 || response.data == null) {
+        return null;
+      }
+
+      return Uint8List.fromList(response.data!);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Response> sendPost({

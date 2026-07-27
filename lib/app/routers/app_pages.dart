@@ -51,6 +51,7 @@ import '../modules/collaborator/projects/bindings/projects.bind.dart';
 import '../modules/collaborator/projects/view/projects.dart';
 import '../modules/collaborator/scandocuments/bindings/scandocument.bind.dart';
 import '../modules/collaborator/scandocuments/view/scandocument.dart';
+import '../modules/collaborator/tabs-home/controller/tabs_controller.dart';
 import '../modules/collaborator/tickets/bindings/tickets.bind.dart';
 import '../modules/collaborator/tickets/view/tickets.dart';
 import '../modules/collaborator/update-profile/binds/update_profile.bind.dart';
@@ -84,7 +85,6 @@ import '../modules/game/rewards-module/rewards/bindings/rewards.bind.dart';
 import '../modules/game/rewards-module/rewards/view/rewards.dart';
 import '../modules/game/share-idea/bindings/share_your_idea.bind.dart';
 import '../modules/game/share-idea/view/share_your_idea.dart';
-import '../modules/collaborator/tabs-home/controller/tabs_controller.dart';
 import '../routers/app_routers.dart';
 
 const animation = Transition.circularReveal;
@@ -159,7 +159,7 @@ class AppPages {
             TabItemData(
               icon: 'tab_biblioteca.svg',
               label: 'Biblioteca',
-              page: LibraryPage(),
+              page: LibraryPage(hiddenToolbar: false),
             ),
             TabItemData(
               icon: 'tab_perfil.svg',
@@ -184,7 +184,7 @@ class AppPages {
         ListMusicsBinding(),
         ListMoviesBinding(),
         ListGallerysBinding(),
-        DetailGalleryBinding()
+        DetailGalleryBinding(),
       ],
       page: () {
         return TabsController(
@@ -195,7 +195,7 @@ class AppPages {
             TabItemData(
               icon: 'tab_home.svg',
               label: 'Início',
-              page: LibraryPage(),
+              page: LibraryPage(hiddenToolbar: true),
             ),
             TabItemData(
               icon: 'tab_perfil.svg',

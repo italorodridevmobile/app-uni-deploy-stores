@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/exams.repository.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/exams/enums/enum_status_exam.enum.dart';
 import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
@@ -19,6 +21,7 @@ class ProfileService extends GetxService {
   ExamsRepository examsRepo = ExamsRepository();
   OneSignalRepository oneSignalRepository = OneSignalRepository();
   ValueNotifier<ProfileModel?> dataProfile = ValueNotifier<ProfileModel?>(null);
+  ValueNotifier<ProfileModel?> dataProfileCoop = ValueNotifier<ProfileModel?>(null);
   RxBool showGreeting = false.obs;
   bool get isAppleUser =>
       authenticationService.userSession.value != null &&
@@ -54,13 +57,32 @@ class ProfileService extends GetxService {
 
     Response res = await profileRepo.getProfile();
 
-    await AuthStatusCode.getStatus(res, (message) {
+    await AuthStatusCode.getStatus(res, (message) async {
       if (res.body != null) {
         ProfileModel data = ProfileModel.fromJson(res.body[0]);
+        data.photo = await loadProfilePhoto();
         dataProfile.value = data;
 
         searchExams();
         subscribeUserPush(data: data);
+      }
+    }, (error) async {});
+
+    return res;
+  }
+
+  Future<String?> loadProfilePhoto() async {
+    final bytes = await profileRepo.getProfilePhoto();
+    if (bytes == null || bytes.isEmpty) return null;
+    return base64Encode(bytes);
+  }
+
+  Future<Response> loadDataProfileCoop() async {
+    Response res = await profileRepo.getProfileCoop();
+
+    await AuthStatusCode.getStatus(res, (message) {
+      if (res.body != null) {
+        dataProfileCoop.value = ProfileModel.fromJsonCoop(res.body);
       }
     }, (error) async {});
 

@@ -21,6 +21,7 @@ class ListMusicsPage extends GetView<ListMusicsController> {
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 0),
           child: ToolbarAppComponent(
+            colorText: AppColor.pantone348C,
             onPressedMenu: () {},
             title: "Explore e aprenda",
           ),

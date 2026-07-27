@@ -6,7 +6,7 @@ import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 
 class CardItemMenuComponent extends StatefulWidget {
-  final String icon;
+  final IconData icon;
   final String label;
   final String description;
   final Function onPressed;
@@ -41,7 +41,7 @@ class _CardItemMenuComponentState extends State<CardItemMenuComponent> {
             children: [
               Row(
                 children: [
-                  SvgPicture.asset('assets/svg/${widget.icon}', width: 22),
+                  Icon(widget.icon, color: AppColor.medium, size: 25),
                   const SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -17,7 +17,7 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace = "com.colabora.unimedjp"
     compileSdk = 36
-    ndkVersion = "27.1.12297006"
+    ndkVersion = "28.1.13356709"
 
     compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11

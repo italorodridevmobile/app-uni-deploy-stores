@@ -20,6 +20,7 @@ class ListGallerysPage extends GetView<ListGallerysController> {
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 0),
           child: ToolbarAppComponent(
+            colorText: AppColor.pantone348C,
             onPressedMenu: () {},
             title: "Galeria de Fotos",
           ),

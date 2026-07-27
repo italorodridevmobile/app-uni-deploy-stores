@@ -57,6 +57,23 @@ class ProfileModel {
     data = json['data'];
   }
 
+  ProfileModel.fromJsonCoop(Map<String, dynamic> json) {
+    id = json['id'];
+    cargo = json['cargo'] ?? '******';
+    codUsuario = json['username'];
+    nomeUsuario = formatFirstName(json['nome'] ?? '');
+    nomeCompleto = json['nome'] ?? '';
+    matricula = json['crm'];
+    telefone = json['telefone'];
+    cep = json['cep'];
+    bairro = json['bairro'];
+    estado = json['estado'];
+    cidade = json['cidade'];
+    rua = json['rua'];
+    numero = json['numero'];
+    complemento = json['complemento'];
+  }
+
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> dataJson = {};
     dataJson['id'] = id;

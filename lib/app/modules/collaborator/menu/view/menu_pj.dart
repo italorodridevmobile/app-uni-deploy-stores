@@ -6,9 +6,13 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
+import '../../../../services/mentalmed.service.dart';
 import '../../../../services/profile.service.dart';
 import '../../../utils/components/text_app.component.dart';
+import '../../home/controller/routes_menu.dart';
+import '../../home/view/components/list_menu_home.component.dart';
 import '../controller/menu.controller.dart';
+import '../enums/type_menu_coop.enum.dart';
 import 'components/card_item_menu.component.dart';
 
 class MenuPJPage extends GetView<MenuOptionsController> {
@@ -32,17 +36,29 @@ class MenuPJPage extends GetView<MenuOptionsController> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     ValueListenableBuilder(
-                      valueListenable: profileService.dataProfile,
+                      valueListenable: profileService.dataProfileCoop,
                       builder: (context, data, child) {
                         if (data != null) {
                           return SizedBox(
                             width: 250,
-                            child: TextComponent(
-                              value: data.nomeUsuario.toString(),
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              fontFamily: AppFont.UnimedSlab,
-                              color: AppColor.pantone348C,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                TextComponent(
+                                  value: data.nomeUsuario.toString(),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  fontFamily: AppFont.UnimedSlab,
+                                  color: AppColor.pantone348C,
+                                ),
+                                TextComponent(
+                                  value: data.cargo.toString(),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppFont.UnimedSlab,
+                                  color: AppColor.pantone7722C,
+                                ),
+                              ],
                             ),
                           );
                         } else {
@@ -64,19 +80,20 @@ class MenuPJPage extends GetView<MenuOptionsController> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    CardItemMenuComponent(
-                      label: 'FAQ',
-                      description: 'Dúvidas sobre a Unimed JP',
-                      icon: 'chat.svg',
-                      onPressed: () {
-                        Get.toNamed(RoutesApp.FAQ);
-                      },
-                    ),
+                    for (var data in RoutesMenu.cooperados)
+                      CardItemMenuComponent(
+                        label: data.title,
+                        description: data.subtitle,
+                        icon: data.icon,
+                        onPressed: () {
+                          validTypeRouter(context: context, data: data);
+                        },
+                      ),
                     const SizedBox(height: 20),
                     CardItemMenuComponent(
                       label: 'Sair',
                       description: '',
-                      icon: 'sair.svg',
+                      icon: Icons.exit_to_app,
                       onPressed: () {
                         ctrl.showAlertSignOut();
                       },
@@ -117,7 +134,16 @@ class MenuPJPage extends GetView<MenuOptionsController> {
     );
   }
 
-  Future<void> openLink(url) async {
-    await launchUrl(Uri.parse(url));
+  validTypeRouter({required BuildContext context, required CardModel data}) {
+    final MentalMedService mentalMedService = Get.find<MentalMedService>();
+    if (TypeMenuCoopEnum.MENTAL_MED == data.type) {
+      mentalMedService.callWhatsapp(data.title.toString());
+    } else if (TypeMenuCoopEnum.LINK == data.type) {
+      openLink(data.router);
+    } else if (TypeMenuCoopEnum.PDF == data.type) {
+      toPreviewPDF(context, data.title, data.router, true);
+    } else if (TypeMenuCoopEnum.ROUTER == data.type) {
+      Get.toNamed(data.router);
+    }
   }
 }

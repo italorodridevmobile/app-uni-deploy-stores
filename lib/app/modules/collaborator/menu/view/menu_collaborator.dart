@@ -80,7 +80,7 @@ class MenuCollaboratorPage extends GetView<MenuOptionsController> {
                     CardItemMenuComponent(
                       label: 'FAQ',
                       description: 'Dúvidas sobre o app',
-                      icon: 'chat.svg',
+                      icon: Icons.chat_bubble_outline,
                       onPressed: () {
                         Get.toNamed(RoutesApp.FAQ);
                       },
@@ -90,7 +90,7 @@ class MenuCollaboratorPage extends GetView<MenuOptionsController> {
                       label: 'Compatihar app',
                       description:
                           'Compartilhe o app com outros colaboradores.',
-                      icon: 'chat.svg',
+                      icon: Icons.share_outlined,
                       onPressed: () {
                         WidgetsBinding.instance.addPostFrameCallback((_) {
                           AppVersionChecker.showShareAppBottomSheet();
@@ -101,7 +101,7 @@ class MenuCollaboratorPage extends GetView<MenuOptionsController> {
                     CardItemMenuComponent(
                       label: 'Sair',
                       description: '',
-                      icon: 'sair.svg',
+                      icon: Icons.exit_to_app,
                       onPressed: () {
                         ctrl.showAlertSignOut();
                       },
