@@ -2,60 +2,90 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+
 	<key>CFBundleDisplayName</key>
 	<string>Colabora UnimedJP</string>
+
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
+
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+
 	<key>CFBundleName</key>
 	<string>Colabora UnimedJP</string>
+
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+
 	<key>CFBundleShortVersionString</key>
 	<string>$(FLUTTER_BUILD_NAME)</string>
+
 	<key>CFBundleSignature</key>
 	<string>????</string>
+
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+
+	<!-- Export Compliance -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
 	<key>NSAppleMusicUsageDescription</key>
-	<string>Este aplicativo não acessa a biblioteca do Apple Music, mas a permissão é requerida por bibliotecas de terceiros.</string>
+	<string>Este aplicativo pode acessar recursos de mídia utilizados por bibliotecas de terceiros.</string>
+
 	<key>NSCameraUsageDescription</key>
-	<string>Este aplicativo precisa acessar a câmera para capturar sua foto para a realização da atualização cadastral.</string>
+	<string>Este aplicativo precisa acessar a câmera para capturar sua foto durante a atualização cadastral.</string>
+
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Este aplicativo não utiliza a localização do usuário, mas a permissão é requerida por bibliotecas de terceiros.</string>
+	<string>Este aplicativo pode solicitar sua localização quando necessário para funcionalidades específicas.</string>
+
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Este aplicativo precisa acessar a biblioteca para enviar sua foto para a realização da atualização cadastral.</string>
+	<string>Este aplicativo precisa acessar sua galeria para selecionar e enviar uma foto.</string>
+
 	<key>NSUserNotificationUsageDescription</key>
-	<string>Este aplicativo precisa enviar notificações para te enviar lembretes e informar sobre novidades.</string>
+	<string>Este aplicativo envia notificações para avisos, lembretes e novidades.</string>
+
 	<key>NSCalendarsUsageDescription</key>
-	<string>Acessar a maioria das funções para visualização e edição do calendário.</string>
+	<string>Este aplicativo acessa o calendário para criar ou visualizar eventos.</string>
+
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Acesso completo para visualizar e editar seus eventos do calendário.</string>
+	<string>Este aplicativo precisa de acesso completo ao calendário para gerenciar eventos.</string>
+
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>Adicionar eventos sem ler os eventos existentes.</string>
+	<string>Este aplicativo adiciona eventos ao seu calendário.</string>
+
 	<key>NSContactsUsageDescription</key>
-	<string>Acessar contatos para edição dos participantes do evento.</string>
+	<string>Este aplicativo pode acessar seus contatos para selecionar participantes.</string>
+
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -63,7 +93,6 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>com.apple.developer.siri</key>
-	<true/>
+
 </dict>
 </plist>

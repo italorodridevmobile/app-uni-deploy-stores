@@ -61,19 +61,14 @@ class ConfigService extends GetxService {
     final statuses = await permissions.request();
 
     final allGranted = statuses.values.every((s) => s.isGranted);
-    final hasPermanentlyDenied = statuses.values.any(
-      (s) => s.isPermanentlyDenied,
-    );
 
     final sp = await SharedPreferences.getInstance();
 
     await sp.setBool(PERMISSIONS_ACCEPTED, true);
 
-    if (hasPermanentlyDenied) {
-      await openAppSettings();
-    } else {
-      Get.toNamed(RoutesApp.LOGIN);
-    }
+    // O usuário nunca deve ficar preso nesta tela, independente de ter
+    // aceitado ou negado (inclusive permanentemente) as permissões.
+    Get.toNamed(RoutesApp.LOGIN);
 
     return allGranted;
   }
@@ -81,26 +76,9 @@ class ConfigService extends GetxService {
   Future<bool> hasAcceptedAndGrantedPermissions() async {
     final sp = await SharedPreferences.getInstance();
 
-    final hasAccepted = sp.getBool(PERMISSIONS_ACCEPTED) ?? false;
-
-    if (!hasAccepted) return false;
-
-    final permissions = <Permission>[
-      Permission.notification,
-      Permission.camera,
-    ];
-
-    if (Platform.isIOS) {
-      permissions.add(Permission.calendarFullAccess);
-    } else {
-      permissions.add(Permission.calendarWriteOnly);
-      permissions.add(Permission.scheduleExactAlarm);
-    }
-
-    final statuses = await Future.wait(permissions.map((p) => p.isGranted));
-
-    final allGranted = statuses.every((s) => s);
-
-    return allGranted;
+    // Basta o usuário já ter passado pela tela de permissões uma vez.
+    // Não exigimos mais que todas as permissões estejam concedidas para
+    // não bloquear o acesso de quem negou alguma delas.
+    return sp.getBool(PERMISSIONS_ACCEPTED) ?? false;
   }
 }
