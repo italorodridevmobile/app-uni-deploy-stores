@@ -36,18 +36,20 @@ class CheckInPage extends GetView<CheckInController> {
           isLoading: configService.isLoading,
           progressIndicator: ProgressAppComponent(),
           child: Scaffold(
-            appBar: AppBar(
-              bottom: PreferredSize(
-                preferredSize: Size(double.infinity, 0),
-                child: ToolbarAppComponent(
-                  title: 'Check-in',
-                  onPressedMenu: () {},
-                  onPressedBack: () {
-                    Get.offAndToNamed(RoutesApp.TABS_MENU_COLLABORATOR);
-                  },
-                ),
-              ),
-            ),
+            appBar: checkInService.checkInsDay.isEmpty
+                ? null
+                : AppBar(
+                    bottom: PreferredSize(
+                      preferredSize: Size(double.infinity, 0),
+                      child: ToolbarAppComponent(
+                        title: 'Check-in',
+                        onPressedMenu: () {},
+                        onPressedBack: () {
+                          Get.offAndToNamed(RoutesApp.TABS_MENU_COLLABORATOR);
+                        },
+                      ),
+                    ),
+                  ),
             body: SafeArea(
               child: SingleChildScrollView(
                 child: Column(

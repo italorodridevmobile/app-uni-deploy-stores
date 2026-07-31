@@ -1,6 +1,7 @@
 import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
 import 'package:app_colabora_unimedjp/app/services/biometric.service.dart';
 import 'package:app_colabora_unimedjp/app/services/calendar.service.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/home/controller/home_collaborator.controller.dart';
 import 'package:app_colabora_unimedjp/app/services/checkin.services.dart';
 import 'package:app_colabora_unimedjp/app/services/coins.service.dart';
 import 'package:app_colabora_unimedjp/app/services/config.service.dart';
@@ -50,6 +51,10 @@ class InitStateService extends GetxService {
       await Get.putAsync<CoinsService>(() async => await CoinsService().init());
       await Get.putAsync<CheckInsService>(
         () async => await CheckInsService().init(),
+      );
+      Get.put<HomeCollaboratorController>(
+        HomeCollaboratorController(),
+        permanent: true,
       );
       await Get.putAsync<PlayerService>(
         () async => await PlayerService().init(),

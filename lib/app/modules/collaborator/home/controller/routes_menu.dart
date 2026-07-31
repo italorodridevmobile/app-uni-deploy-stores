@@ -9,6 +9,13 @@ import '../view/components/list_menu_home.component.dart';
 class RoutesMenu {
   static final itemsMenu = [
     CardModel(
+      icon: Icons.trending_up_outlined,
+      title: 'Minha Carreira',
+      subtitle: 'Vagas internas, seu perfil profissional e candidaturas.',
+      router: RoutesApp.JOBPORTAL_HOME,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
       icon: Icons.leaderboard_outlined,
       title: 'Ranking',
       subtitle: 'Acompanhe sua posição no ranking de pontos.',

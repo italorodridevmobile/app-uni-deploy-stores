@@ -45,4 +45,31 @@ abstract class RoutesApp {
   static const PROJETOS = '/projects';
   static const CALENDARIO_EVENTOS = '/calendario-eventos';
   static const CLUB = '/club';
+
+  // Portal de Carreira e Talentos Internos
+  static const JOBPORTAL_HOME = '/jobportal';
+  static const JOBPORTAL_JOBS = '/jobportal/vagas';
+  static const JOBPORTAL_RECOMMENDED = '/jobportal/vagas-recomendadas';
+  static const JOBPORTAL_JOB_DETAILS = '/jobportal/vaga-detalhes';
+  static const JOBPORTAL_PROFILE = '/jobportal/meu-perfil';
+  static const JOBPORTAL_PROFILE_PERSONAL_FORM = '/jobportal/meu-perfil/dados';
+  static const JOBPORTAL_EXPERIENCE_LIST = '/jobportal/meu-perfil/experiencias';
+  static const JOBPORTAL_EXPERIENCE_FORM =
+      '/jobportal/meu-perfil/experiencias/form';
+  static const JOBPORTAL_EDUCATION_LIST = '/jobportal/meu-perfil/formacao';
+  static const JOBPORTAL_EDUCATION_FORM =
+      '/jobportal/meu-perfil/formacao/form';
+  static const JOBPORTAL_COURSES_LIST = '/jobportal/meu-perfil/cursos';
+  static const JOBPORTAL_COURSE_FORM = '/jobportal/meu-perfil/cursos/form';
+  static const JOBPORTAL_SKILLS = '/jobportal/meu-perfil/competencias';
+  static const JOBPORTAL_LANGUAGES = '/jobportal/meu-perfil/idiomas';
+  static const JOBPORTAL_INTERESTS = '/jobportal/meus-interesses';
+  static const JOBPORTAL_APPLICATIONS = '/jobportal/candidaturas';
+  static const JOBPORTAL_APPLICATION_DETAILS =
+      '/jobportal/candidaturas/detalhes';
+  static const JOBPORTAL_FUTURE_OPPORTUNITIES =
+      '/jobportal/oportunidades-futuras';
+  static const JOBPORTAL_APPLICATION_REVIEW = '/jobportal/candidatura-revisao';
+  static const JOBPORTAL_APPLICATION_SUCCESS =
+      '/jobportal/candidatura-enviada';
 }

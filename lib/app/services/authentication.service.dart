@@ -145,10 +145,20 @@ class AuthenticationService extends GetxService {
 
     if (!introSeen) {
       Get.toNamed(_introRouteFor(userType));
-    } else {
-      Get.offAndToNamed(_homeRouteFor(userType));
+      return;
     }
+
+    if (userType == UserCreatedTypeEnum.COLABORADOR &&
+        _pendingFirstCheckInToday()) {
+      Get.offAndToNamed(RoutesApp.CHECKIN);
+      return;
+    }
+
+    Get.offAndToNamed(_homeRouteFor(userType));
   }
+
+  bool _pendingFirstCheckInToday() =>
+      Get.find<CheckInsService>().checkInsDay.isEmpty;
 
   Future<void> checkBiometricAndNavigate() async {
     final enabled = sp.getBool(ACTIVATE_BIOMETRIC_KEY) ?? false;

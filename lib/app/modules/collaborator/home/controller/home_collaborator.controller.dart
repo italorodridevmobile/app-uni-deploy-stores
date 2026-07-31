@@ -21,6 +21,7 @@ class HomeCollaboratorController extends GetxController {
     validateInfo();
     isVisible();
     defineNextCheckinLimit();
+    ever(checkInService.checkInsDay, (_) => defineNextCheckinLimit());
     super.onInit();
   }
 
@@ -66,7 +67,10 @@ class HomeCollaboratorController extends GetxController {
   }
 
   defineNextCheckinLimit() {
+    _timeNextCheckin?.cancel();
+
     if (checkInService.checkInsDay.length != 1) {
+      durationToNextCheckIn.value = null;
       return;
     }
 
@@ -76,6 +80,4 @@ class HomeCollaboratorController extends GetxController {
       formatStringCheckInLimit();
     });
   }
-
-  
 }

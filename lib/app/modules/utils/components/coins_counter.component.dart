@@ -8,7 +8,6 @@ import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
 
 import '../../../services/coins.service.dart';
-import '../../collaborator/tabs-home/controller/home_collaborator.controller.dart';
 import '../../game/points/enums/level_ranking.enum.dart';
 
 class CoinsCounterAppComponent extends StatefulWidget {
@@ -32,8 +31,6 @@ class CoinsCounterAppComponent extends StatefulWidget {
 class _CoinsCounterAppComponentState
     extends State<CoinsCounterAppComponent> {
   final CoinsService coinsService = Get.find<CoinsService>();
-  final TabsHomeCollaboratorController tabsHomeController =
-      Get.find<TabsHomeCollaboratorController>();
 
   bool showRanking = true;
   Timer? timer;

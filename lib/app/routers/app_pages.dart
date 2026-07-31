@@ -85,6 +85,27 @@ import '../modules/game/rewards-module/rewards/bindings/rewards.bind.dart';
 import '../modules/game/rewards-module/rewards/view/rewards.dart';
 import '../modules/game/share-idea/bindings/share_your_idea.bind.dart';
 import '../modules/game/share-idea/view/share_your_idea.dart';
+import '../modules/collaborator/jobportal/bindings/jobportal.bind.dart';
+import '../modules/collaborator/jobportal/view/application_details.dart';
+import '../modules/collaborator/jobportal/view/application_review.dart';
+import '../modules/collaborator/jobportal/view/application_success.dart';
+import '../modules/collaborator/jobportal/view/applications_list.dart';
+import '../modules/collaborator/jobportal/view/career_courses_list.dart';
+import '../modules/collaborator/jobportal/view/career_course_form.dart';
+import '../modules/collaborator/jobportal/view/career_education_form.dart';
+import '../modules/collaborator/jobportal/view/career_education_list.dart';
+import '../modules/collaborator/jobportal/view/career_experience_form.dart';
+import '../modules/collaborator/jobportal/view/career_experience_list.dart';
+import '../modules/collaborator/jobportal/view/career_interests.dart';
+import '../modules/collaborator/jobportal/view/career_languages.dart';
+import '../modules/collaborator/jobportal/view/career_profile_hub.dart';
+import '../modules/collaborator/jobportal/view/career_profile_personal_form.dart';
+import '../modules/collaborator/jobportal/view/career_skills.dart';
+import '../modules/collaborator/jobportal/view/future_opportunities.dart';
+import '../modules/collaborator/jobportal/view/job_details.dart';
+import '../modules/collaborator/jobportal/view/job_list.dart';
+import '../modules/collaborator/jobportal/view/jobportal_home.dart';
+import '../modules/collaborator/jobportal/view/recommended_jobs.dart';
 import '../routers/app_routers.dart';
 
 const animation = Transition.circularReveal;
@@ -458,6 +479,148 @@ class AppPages {
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: CentralDownloadsBinding(),
+    ),
+
+    // Portal de Carreira e Talentos Internos
+    GetPage(
+      name: RoutesApp.JOBPORTAL_HOME,
+      page: () => const JobPortalHomePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_JOBS,
+      page: () => const JobListPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_RECOMMENDED,
+      page: () => const RecommendedJobsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_JOB_DETAILS,
+      page: () => const JobDetailsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_PROFILE,
+      page: () => const CareerProfileHubPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_PROFILE_PERSONAL_FORM,
+      page: () => const CareerProfilePersonalFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_EXPERIENCE_LIST,
+      page: () => const CareerExperienceListPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_EXPERIENCE_FORM,
+      page: () => const CareerExperienceFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_EDUCATION_LIST,
+      page: () => const CareerEducationListPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_EDUCATION_FORM,
+      page: () => const CareerEducationFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_COURSES_LIST,
+      page: () => const CareerCoursesListPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_COURSE_FORM,
+      page: () => const CareerCourseFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_SKILLS,
+      page: () => const CareerSkillsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_LANGUAGES,
+      page: () => const CareerLanguagesPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_INTERESTS,
+      page: () => const CareerInterestsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_APPLICATIONS,
+      page: () => const ApplicationsListPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_APPLICATION_DETAILS,
+      page: () => const ApplicationDetailsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_FUTURE_OPPORTUNITIES,
+      page: () => const FutureOpportunitiesPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_APPLICATION_REVIEW,
+      page: () => const ApplicationReviewPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_APPLICATION_SUCCESS,
+      page: () => const ApplicationSuccessPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
     ),
   ];
 }
