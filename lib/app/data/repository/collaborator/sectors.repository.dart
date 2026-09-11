@@ -1,0 +1,14 @@
+import 'package:get/get.dart';
+
+import '../../../modules/utils/extensions/async_extensions.dart';
+import '../../provider/api.provider.dart';
+
+class SectorsRepository {
+  final ApiProvider api = ApiProvider();
+
+  Future<Response> getSectors() async {
+    return await AsyncExtension.retry(
+      () => api.sendGet(router: '/sector/created'),
+    );
+  }
+}

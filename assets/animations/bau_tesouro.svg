@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="65" viewBox="0 0 84 65">
+  <defs>
+    <clipPath id="clip">
+      <use xlink:href="#fill"/>
+    </clipPath>
+  </defs>
+  <g id="Grupo_135" data-name="Grupo 135" transform="translate(-192 -157)">
+    <g id="Grupo_94" data-name="Grupo 94" transform="translate(5 31)">
+      <path id="Caminho_30" data-name="Caminho 30" d="M42,0C65.2,0,84,14.551,84,32.5S65.2,65,42,65,0,50.449,0,32.5,18.8,0,42,0Z" transform="translate(187 126)" fill="#8bc500"/>
+      <ellipse id="Elipse_8" data-name="Elipse 8" cx="42" cy="26" rx="42" ry="26" transform="translate(187 126)" fill="#b3ff00"/>
+    </g>
+    <g id="Grupo_95" data-name="Grupo 95" transform="translate(143.494 80.345)">
+      <path id="Caminho_43" data-name="Caminho 43" d="M3895.858,2257.264h54.729v-36.775l-6.263-2.833h-40.264l-8.2,4.325Z" transform="translate(-3833.781 -2141)" fill="#783918"/>
+      <path id="Caminho_38" data-name="Caminho 38" d="M3891.648,2258.243h6.4l-.776-31.29a16.254,16.254,0,0,1,1.551-4.694,24.413,24.413,0,0,1,3.3-4.52s-5.622.13-8.724,2.434-3.684,6.78-3.684,6.78a81.283,81.283,0,0,0,0,12.342C3890.194,2247.117,3891.648,2258.243,3891.648,2258.243Z" transform="translate(-3832 -2141.023)" fill="#fdb62f"/>
+      <path id="Caminho_39" data-name="Caminho 39" d="M3899.963,2258.243h-6.4l.775-31.29a16.261,16.261,0,0,0-1.551-4.694,24.4,24.4,0,0,0-3.3-4.52s5.622.13,8.724,2.434,3.683,6.78,3.683,6.78a81.2,81.2,0,0,1,0,12.342C3901.417,2247.117,3899.963,2258.243,3899.963,2258.243Z" transform="translate(-3778.711 -2141.023)" fill="#fdb62f"/>
+      <path id="Caminho_40" data-name="Caminho 40" d="M3912.945,2257.288h4.653v-32.763a22.152,22.152,0,0,1,1.357-3.3,34.967,34.967,0,0,1,2.133-3.49h-4.847a17.79,17.79,0,0,0-2.035,3.153,19.282,19.282,0,0,0-1.261,3.632Z" transform="translate(-3838.564 -2141.023)" fill="#fdb62f"/>
+      <path id="Caminho_41" data-name="Caminho 41" d="M3921.088,2257.288h-4.653v-32.763a22.152,22.152,0,0,0-1.357-3.3,34.967,34.967,0,0,0-2.133-3.49h4.847a17.79,17.79,0,0,1,2.035,3.153,19.282,19.282,0,0,1,1.261,3.632Z" transform="translate(-3814.079 -2141.023)" fill="#fdb62f"/>
+      <path id="Caminho_42" data-name="Caminho 42" d="M3889.494,2244.155h66.023v-2.686h-66.023Z" transform="translate(-3832 -2147.665)" fill="#fdb62f" opacity="0.56"/>
+      <g id="Elipse_10" data-name="Elipse 10" transform="translate(84 88)" fill="none" stroke="#000" stroke-width="3">
+        <ellipse cx="6.5" cy="7" rx="6.5" ry="7" stroke="none"/>
+        <ellipse cx="6.5" cy="7" rx="5" ry="5.5" fill="none"/>
+      </g>
+      <g id="Grupo_90" data-name="Grupo 90" transform="translate(84.503 96.47)">
+        <rect id="Retângulo_29" data-name="Retângulo 29" width="10.899" height="10.899" rx="2" transform="translate(0.497 4.114)" fill="#fdb62f"/>
+        <g id="Elipse_9" data-name="Elipse 9" transform="translate(5.038 7.747)" stroke="#000" stroke-width="1">
+          <circle cx="0.908" cy="0.908" r="0.908" stroke="none"/>
+          <circle cx="0.908" cy="0.908" r="0.408" fill="none"/>
+        </g>
+        <path id="Caminho_44" data-name="Caminho 44" d="M3930.651,2250.772a3.975,3.975,0,0,1,.638-2.777,3.911,3.911,0,0,1,2.948-1.435,3.521,3.521,0,0,1,2.779,1.435,4.747,4.747,0,0,1,.72,2.777h-2.512s.391-2.1-.986-2.1-1.112,2.1-1.112,2.1Z" transform="translate(-3928.206 -2246.56)" fill="#fdb62f"/>
+        <g id="Retângulo_30" data-name="Retângulo 30" transform="translate(5.505 8.564)" stroke="#000" stroke-width="1">
+          <rect id="fill" width="0.934" height="3.633" stroke="none"/>
+          <path d="M0,0.5h0.93408203125M0.5,0v3.6330606937408447M0.93408203125,3.1330606937408447h-0.93408203125M0.43408203125,3.6330606937408447v-3.6330606937408447" fill="none" clip-path="url(#clip)"/>
+        </g>
+      </g>
+      <g id="Grupo_91" data-name="Grupo 91" transform="translate(118.349 89.146)">
+        <g id="Elipse_11" data-name="Elipse 11" transform="translate(-0.349 18.854)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <ellipse cx="1.5" cy="1" rx="1.5" ry="1" stroke="none"/>
+          <ellipse cx="1.5" cy="1" rx="1" ry="0.5" fill="none"/>
+        </g>
+        <g id="Elipse_12" data-name="Elipse 12" transform="translate(-0.349 9.854)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <ellipse cx="1.5" cy="1" rx="1.5" ry="1" stroke="none"/>
+          <ellipse cx="1.5" cy="1" rx="1" ry="0.5" fill="none"/>
+        </g>
+        <g id="Elipse_13" data-name="Elipse 13" transform="translate(-0.349 -0.146)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <ellipse cx="1.5" cy="1" rx="1.5" ry="1" stroke="none"/>
+          <ellipse cx="1.5" cy="1" rx="1" ry="0.5" fill="none"/>
+        </g>
+      </g>
+      <g id="Grupo_92" data-name="Grupo 92" transform="translate(60.739 89.146)">
+        <g id="Elipse_11-2" data-name="Elipse 11" transform="translate(0.261 18.854)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <circle cx="1" cy="1" r="1" stroke="none"/>
+          <circle cx="1" cy="1" r="0.5" fill="none"/>
+        </g>
+        <g id="Elipse_12-2" data-name="Elipse 12" transform="translate(0.261 9.854)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <circle cx="1" cy="1" r="1" stroke="none"/>
+          <circle cx="1" cy="1" r="0.5" fill="none"/>
+        </g>
+        <g id="Elipse_13-2" data-name="Elipse 13" transform="translate(0.261 -0.146)" fill="#30160a" stroke="#30160a" stroke-width="1">
+          <circle cx="1" cy="1" r="1" stroke="none"/>
+          <circle cx="1" cy="1" r="0.5" fill="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

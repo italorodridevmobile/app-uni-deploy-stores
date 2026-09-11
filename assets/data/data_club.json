@@ -1,0 +1,516 @@
+{
+  "categorias": [
+    {
+      "nome": "Cama, mesa e banho",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-socolchoes.webp",
+          "nome": "Só colchões Specialli",
+          "instagram": "@specialli_socolchoes",
+          "contatos": ["(83) 98892-6929", "(83) 3226-9042"],
+          "beneficios": [
+            "Colchões: Até 30% à vista / 25% parcelado",
+            "Enxovais: Até 20% à vista / 15% parcelado",
+            "Desconto não cumulativo"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-sono.webp",
+          "nome": "Sono Colchões",
+          "instagram": "@usesonocolchoes",
+          "contatos": ["(83) 99333-7993", "(83) 3113-6435"],
+          "beneficios": [
+            "Colchões: Até 30% à vista / 25% parcelado",
+            "Enxovais: Até 20% à vista / 15% parcelado",
+            "Desconto não cumulativo"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Ensino de Idiomas",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-hablas.webp",
+          "nome": "English Fluency / Hablas Online",
+          "instagram": "@hablasonline.br",
+          "beneficios": ["50% desconto em Inglês ou Espanhol online"],
+          "links": [
+            "https://www.efonline.com.br/unimed",
+            "https://www.hablasonline.com.br/unimed"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-yazigi.webp",
+          "nome": "Yázigi Tambaú e Bessa",
+          "instagram": "@yazigijp_praia",
+          "contatos": ["83 3021-5905", "83 3021-7347"],
+          "beneficios": ["25% plano anual (12x)", "50% matrícula à vista"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-yazigi.webp",
+          "nome": "Yázigi Centro",
+          "instagram": "@yazigijpa",
+          "contatos": ["83 3031-2288", "83 99314-6378"],
+          "beneficios": ["20% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-wizard.webp",
+          "nome": "Wizard Geisel",
+          "instagram": "@wizardgeisel",
+          "contatos": ["83 99954-0052"],
+          "beneficios": ["10% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-zarinha.webp",
+          "nome": "Zarinha Centro de Cultura",
+          "instagram": "@zarinhacc",
+          "contatos": ["83 99843-0013"],
+          "beneficios": ["20% EAD", "10% presencial"]
+        }
+      ]
+    },
+    {
+      "nome": "Escolas",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-conviver.webp",
+          "nome": "Escola Conviver",
+          "instagram": "@escolaconviver",
+          "contatos": ["83 3224-8478"],
+          "beneficios": ["60% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-olimpo.webp",
+          "nome": "Colégio Olimpo JP",
+          "instagram": "@olimpojoaopessoa",
+          "contatos": ["83 3048-5800", "83 99404-9686"],
+          "beneficios": [
+            "40% (2026)",
+            "30% (2027)",
+            "25% (2028)",
+            "15% (2029 em diante)"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-iso.webp",
+          "nome": "ISO Colégio e Curso",
+          "instagram": "@isocolegioecursos",
+          "contatos": ["83 3578-9282", "3204-0091"],
+          "beneficios": ["25% para novos alunos"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-conecta.webp",
+          "nome": "Conecta Smart School",
+          "instagram": "@conectasmartschool",
+          "contatos": ["83 3142-3010"],
+          "beneficios": ["25% de desconto", "30% para matrículas até 30/12"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegio-seculo.webp",
+          "nome": "Colégio Século",
+          "instagram": "@colegio_seculo",
+          "contatos": ["83 98833-1990"],
+          "beneficios": ["20% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegioie.webp",
+          "nome": "IE Colégio e Curso",
+          "instagram": "@iecolegioecurso",
+          "contatos": ["83 3221-2288"],
+          "beneficios": ["20% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegio-vila.webp",
+          "nome": "Colégio Vila",
+          "instagram": "@colegiovila",
+          "contatos": ["83 3508-7311"],
+          "beneficios": ["15% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegio-interactivo.webp",
+          "nome": "Colégio Interactivo",
+          "instagram": "@colegiointeractivo",
+          "contatos": ["83 3142-3020"],
+          "beneficios": ["15% de desconto", "23% para matrículas até 30/12"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegio-adventista.webp",
+          "nome": "Escola Adventista",
+          "instagram": "@colegioadventistadejoaopessoa",
+          "contatos": ["83 2177-9351"],
+          "beneficios": ["10% para novos alunos"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-colegio-intensivo.webp",
+          "nome": "Colégio Intensivo",
+          "instagram": "@colegiointensivojp",
+          "contatos": ["83 3233-4420", "3242-2194"],
+          "beneficios": ["10% de desconto"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-newgeneration.webp",
+          "nome": "New Generation – Leadership High School",
+          "instagram": "@newgenerationschool_",
+          "contatos": ["83 98694-5852"],
+          "beneficios": ["Consultar tabela na Instituição"]
+        }
+      ]
+    },
+    {
+      "nome": "Esportes e Lazer / Saúde e Bem-estar",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-reabilita.webp",
+          "nome": "Reabilita Fisioterapia",
+          "instagram": "@_reabilita_fisioterapia",
+          "contatos": ["83 99643-3900"],
+          "beneficios": ["30% em Fisioterapia, Ventosa, Quiropraxia e outros"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-hvita.webp",
+          "nome": "HVITA Academia",
+          "instagram": "@hvitacademia",
+          "contatos": ["83 98809-1435"],
+          "beneficios": ["16% em Musculação e Aulas Coletivas"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-checkpoint.webp",
+          "nome": "Check Point",
+          "instagram": "@checkpoint_ct",
+          "contatos": ["83 99124-9293"],
+          "beneficios": ["15% direto no cartão", "10% cartão recorrente"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-at.webp",
+          "nome": "AT Assessoria Esportiva",
+          "instagram": "@at_assessoriaesportiva",
+          "contatos": ["83 98649-1904"],
+          "beneficios": ["10% Assessoria Presencial"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-selfit.webp",
+          "nome": "Selfit Academias",
+          "instagram": "@selfitacademias",
+          "contatos": ["81 3196-0159"],
+          "beneficios": ["Plano Plus por R$ 119,90 (JP e Bayeux)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-acquar1.webp",
+          "nome": "Acqua R1",
+          "instagram": "@acquar1",
+          "contatos": ["83 3578-3004", "83 99418-7777"],
+          "beneficios": ["Consultar tabela para Esportes Aquáticos"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-prodigio.webp",
+          "nome": "Prodígio Academia",
+          "instagram": "@prodigioacademia",
+          "contatos": ["83 99109-9976"],
+          "beneficios": ["Sem taxa de adesão no plano anual fitness"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-babybolha.webp",
+          "nome": "Baby Bolha",
+          "instagram": "@babybolha",
+          "contatos": ["83 98897-2308"],
+          "beneficios": ["Sem taxa de adesão em Natação Infantil e Hidro"]
+        }
+      ]
+    },
+    {
+      "nome": "Faculdades",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-facenefamene.webp",
+          "nome": "Faculdade Nova Esperança",
+          "instagram": "@facenefamene",
+          "contatos": ["83 2106-4777"],
+          "beneficios": ["65% de desconto em diversos cursos (Exceto Medicina)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-cruzeiro-sul.webp",
+          "nome": "Cruzeiro do Sul (Unipê)",
+          "instagram": "@unipeoficial",
+          "contatos": ["0800 721 5844"],
+          "beneficios": [
+            "30% pós semipresencial ou EAD",
+            "20% pós e extensão presencial",
+            "10% graduação + isenção de taxa (Exceto Medicina)"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-uninassau.webp",
+          "nome": "UNINASSAU",
+          "instagram": "@uninassau.jp",
+          "contatos": ["83 2107-5959"],
+          "beneficios": [
+            "10% semipresencial",
+            "5% presencial (adicional ao desconto da instituição)"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-uniesp.webp",
+          "nome": "Uniesp",
+          "instagram": "@soumaisuniesp",
+          "contatos": ["83 2106-3800"],
+          "beneficios": ["5% cumulativo + ofertas da universidade"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-unifuturo.webp",
+          "nome": "UNIFUTURO",
+          "instagram": "@unifuturooficial",
+          "contatos": ["83 99691-9526"],
+          "beneficios": ["Consultar tabela na Instituição"]
+        }
+      ]
+    },
+    {
+      "nome": "Farmácias",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-permanente.webp",
+          "nome": "Permanente",
+          "beneficios": [
+            "Até 50% Genéricos",
+            "Até 40% Similares",
+            "Até 20% Dermocosméticos",
+            "Até 15% Referência"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-drogasil.webp",
+          "nome": "Drogasil",
+          "beneficios": [
+            "A partir de 30% Genéricos",
+            "A partir de 20% Referência"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-drogaraia.webp",
+          "nome": "Drogaraia",
+          "beneficios": [
+            "A partir de 30% Genéricos",
+            "A partir de 20% Referência"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-extrafarma.webp",
+          "nome": "Extrafarma",
+          "beneficios": [
+            "A partir de 30% Genéricos",
+            "A partir de 15% Referência",
+            "5% Perfumaria"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-paguemenos.webp",
+          "nome": "Pague Menos",
+          "beneficios": [
+            "A partir de 30% Genéricos",
+            "A partir de 15% Referência",
+            "5% Perfumaria"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Gastronomia",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-muccini.webp",
+          "nome": "Famiglia Muccini Restaurante",
+          "contatos": ["83 98885-0719", "83 3226-8588"],
+          "endereco": "Av. Nossa Senhora dos Navegantes, 140, Tambaú",
+          "beneficios": ["5% débito/crédito", "10% cash (à vista)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-saporeditalia.webp",
+          "nome": "Sapore D’Itália JP",
+          "contatos": ["83 98885-0720", "83 3247-3322"],
+          "endereco": "Av. Cabo Branco, 1584, Cabo Branco",
+          "beneficios": ["5% débito/crédito", "10% cash (à vista)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-amaz.webp",
+          "nome": "AMÁZ SELF-SALAD",
+          "endereco": "Rua Euzely Fabrício de Souza, 220, Manaíra",
+          "beneficios": ["5% débito/crédito", "10% cash (à vista)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-nutrileve.webp",
+          "nome": "Nutrileve JP",
+          "contatos": ["83 98602-5727"],
+          "endereco": "Av. Ingá, 473, Manaíra",
+          "beneficios": [
+            "10% delivery (dinheiro/pix)",
+            "15% na loja (dinheiro/pix)"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-fitsaladas.webp",
+          "nome": "Fit Saladas PB",
+          "contatos": ["83 98762-0798"],
+          "beneficios": [
+            "5% pedido avulso",
+            "10% kit de marmitas",
+            "Tabela especial para grupos +5 pessoas"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-lightisgood.webp",
+          "nome": "LIGHT IS GOOD",
+          "contatos": ["81 3314-4907"],
+          "beneficios": [
+            "10% no 1º pedido",
+            "5% demais pedidos",
+            "Frete grátis acima de R$ 300"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-leveza-sabor.webp",
+          "nome": "Leveza e Sabor",
+          "contatos": ["83 98706-9051"],
+          "beneficios": [
+            "10% em 5 refeições congeladas",
+            "5% em 10+ refeições",
+            "10% marmitas M ou G diárias"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-johns.webp",
+          "nome": "John’s Grill",
+          "contatos": ["83 99684-2683"],
+          "endereco": "Rua Ana Guedes Vasconcelos, 81, Altiplano",
+          "beneficios": ["10% no almoço (segunda a sexta)"]
+        }
+      ]
+    },
+    {
+      "nome": "Livraria e Papelaria",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-casacolegial.webp",
+          "nome": "Livraria Casa do Colegial",
+          "instagram": "@casadocolegialpb",
+          "contatos": ["(83) 3244-9366"],
+          "beneficios": [
+            "10% à vista",
+            "5% cartão crédito (vencimento)",
+            "Exceto papel ofício"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Óticas",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-diniz.webp",
+          "nome": "Óticas Diniz - Bancários",
+          "instagram": "@oticasdinizbancarios",
+          "contatos": ["83 99143-6561", "83 3242-3513"],
+          "beneficios": [
+            "20% Óculos de grau (armação + lente)",
+            "15% Óculos solar"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-santory.webp",
+          "nome": "Óticas Santory",
+          "instagram": "@oticasantory",
+          "contatos": ["83 99687-0227"],
+          "beneficios": ["20% Óculos de grau (armação)", "20% Óculos solar"]
+        }
+      ]
+    },
+    {
+      "nome": "Perfumaria e Cosméticos",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-perfumeshop.webp",
+          "nome": "TC Perfume Shop",
+          "instagram": "@tcperfumeshop",
+          "contatos": ["83 98863-3649"],
+          "beneficios": [
+            "10% - à vista",
+            "5% - cartão de crédito (em até 6x)",
+            "- Desconto não cumulativo com outras promoções"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Serviços",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-american.webp",
+          "nome": "American Barbearia",
+          "contatos": ["83 99672-4489"],
+          "endereco": "Rua Rosa Lima dos Santos, 313, Bancários",
+          "beneficios": ["15% de desconto (segunda à quinta)"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-yes-cosmetics.webp",
+          "nome": "Yes Cosmetics",
+          "contatos": ["83 99125-0046"],
+          "endereco": "Rua Elias Pereira de Araújo, 417, Mangabeira",
+          "beneficios": ["10% de desconto em cosméticos e perfumaria"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-marcella-antunes.webp",
+          "nome": "Marcella Antunes | Harmonização",
+          "contatos": ["83 99687-8186"],
+          "endereco": "Bairro dos Ipês",
+          "beneficios": ["20% em diversos serviços de estética"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-anaclaudia.webp",
+          "nome": "Ana Cláudia | Saúde e Estética",
+          "contatos": ["83 98821-0300"],
+          "endereco": "Av. Beira Rio (Torre)",
+          "beneficios": ["20% em diversos serviços"]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-samsclub.webp",
+          "nome": "Sam’s Club",
+          "instagram": "@samsclubbrasil",
+          "links": [
+            "https://www.samsclub.com.br/parceria-50200-50app?urlPartner=UnimedJP_475878&urlCupom=CLUBAM50"
+          ],
+          "beneficios": [
+            "R$ 50,00 de desconto na primeira compra acima de R$ 300,00"
+          ]
+        }
+      ]
+    },
+    {
+      "bg": "https://intranet.unimedjp.com.br/imagens/logo-minimalist.webp",
+      "nome": "Viagens",
+      "empresas": [
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-rdc.webp",
+          "nome": "RDC Viagens",
+          "instagram": "@rdcviagens",
+          "links": ["https://rdcviagens.com.br/com"],
+          "beneficios": [
+            "100% desconto na adesão",
+            "50% na 1ª mensalidade",
+            "Cupom: UNIMEDJP"
+          ]
+        },
+        {
+          "bg": "https://intranet.unimedjp.com.br/imagens/logo-nobile.webp",
+          "nome": "Nobile Hotéis",
+          "links": ["www.nobilehoteis.com.br"],
+          "beneficios": [
+            "5% sobre menores tarifas",
+            "Upgrade de categoria",
+            "Early check-in/Late checkout",
+            "Promocode no site"
+          ]
+        }
+      ]
+    }
+  ]
+}

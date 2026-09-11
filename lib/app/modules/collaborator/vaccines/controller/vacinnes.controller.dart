@@ -1,0 +1,118 @@
+import 'package:add_2_calendar/add_2_calendar.dart';
+import 'package:get/get.dart';
+
+import '../../../../data/keys/schedules_keys.dart';
+import '../../../../data/models/collaborator/vaccine.model.dart';
+import '../../../../data/repository/collaborator/vaccines.repository.dart';
+import '../../../../data/utils/statuscode_validator.dart';
+import '../../../../services/calendar.service.dart';
+import '../../../utils/components/alerts/snackbar_app.component.dart';
+import '../../../utils/extensions/date_time_extensions.dart';
+
+class VacinnesController extends GetxController {
+  VaccinesRepository repo = VaccinesRepository();
+  final Rx<String?> errorMessageLoadVaccines = Rx(null);
+  final RxList<VaccineModel> vaccines = <VaccineModel>[].obs;
+  final CalendarService calendarService = Get.find<CalendarService>();
+
+  @override
+  void onReady() {
+    getVaccines();
+    super.onReady();
+  }
+
+  Future<void> getVaccines() async {
+    try {
+      Response res = await repo.getVaccines();
+
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          List<VaccineModel> newVaccines = [];
+
+          for (var elem in res.body) {
+            newVaccines.add(VaccineModel.fromMap(elem));
+          }
+
+          vaccines.assignAll(newVaccines);
+
+          errorMessageLoadVaccines.value = null;
+        },
+        (error) {
+          errorMessageLoadVaccines.value = error;
+        },
+      );
+    } catch (e, stacktrace) {
+      errorMessageLoadVaccines.value =
+          "Ocorreu um erro inesperado ao tentar carregar suas vacinas";
+    }
+  }
+
+  eventExists(VaccineModel data) {
+    return calendarService.eventExists(
+      calendarName: CALENDARIO_MINHA_AGENDA,
+      title: getTitle(data),
+    );
+  }
+
+  scheduleDoseCalendar(VaccineModel data) async {
+    await addMyCalendar(data);
+  }
+
+  addMyCalendar(VaccineModel data) {
+    createScheduleDevice(
+      title: getTitle(data),
+      description: getDescription(data),
+      location: 'Entrar em contato com a Medicina Ocupacional, Ramal 8629',
+      startDate: DateTimeExtensions.parseDate(
+        date: DateTimeExtensions.formatDate(data.getNextDoseDate().toString(), 'dd-MM-yyyy'),
+        hours: 8,
+        minutes: 0,
+        separator: '-',
+      ).subtract(const Duration(days: 1)),
+      endDate: DateTimeExtensions.parseDate(
+        date: DateTimeExtensions.formatDate(data.getNextDoseDate().toString(), 'dd-MM-yyyy'),
+        hours: 17,
+        minutes: 0,
+        separator: '-',
+      ),
+    );
+  }
+
+  createScheduleDevice({
+    required String title,
+    required String description,
+    required String location,
+    required DateTime startDate,
+    required DateTime endDate,
+  }) {
+    final Event event = Event(
+      title: title,
+      description: description,
+      location: location,
+      startDate: startDate,
+      endDate: endDate,
+    );
+    Add2Calendar.addEvent2Cal(event)
+        .then((data) async {
+          await SnackbarAppComponent.show(
+            Get.context!,
+            text: 'Abrindo agenda...',
+          );
+        })
+        .catchError((error) async {
+          await SnackbarAppComponent.show(
+            Get.context!,
+            text: 'Serviço indisponível no momento.',
+          );
+        });
+  }
+
+  String getTitle(VaccineModel data) {
+    return 'Lembrete de vacinação ${data.dose != null ? '${data.name} - ${data.dose}º Dose' : data.name} - ${data.dtApplication.formatDatePT()}';
+  }
+
+  String getDescription(VaccineModel data) {
+    return '${data.dose != null ? '${data.name} - ${data.dose}º Dose' : data.name} - ${data.dtApplication.formatDatePT()}';
+  }
+}
