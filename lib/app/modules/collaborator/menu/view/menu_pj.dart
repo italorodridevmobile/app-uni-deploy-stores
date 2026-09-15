@@ -1,8 +1,6 @@
-import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';

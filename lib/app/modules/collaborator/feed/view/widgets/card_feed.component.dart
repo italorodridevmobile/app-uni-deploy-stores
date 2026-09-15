@@ -66,13 +66,13 @@ class _CardFeedComponentState extends State<CardFeedComponent> {
 
   Future<void> _handleToggleLike() async {
     final desired = !_liked;
-    _applyLike(desired); 
+    _applyLike(desired);
 
     final result = await widget.onToggleLike?.call(widget.data, desired);
     if (!mounted || result == null) return;
 
     if (!result.ok) {
-      _applyLike(!desired); 
+      _applyLike(!desired);
       return;
     }
 
@@ -229,10 +229,10 @@ class _CardFeedComponentState extends State<CardFeedComponent> {
             builder: (context, showMore, child) {
               return TextButton(
                 onPressed: () {
-                  showMoreEvent.value = !showMoreEvent.value;
+                  toDetailsPage(post);
                 },
                 child: TextAppComponent(
-                  value: showMore == false ? 'Ver mais' : 'Ver menos',
+                  value: showMore == false ? 'Continuar lendo' : 'Ver menos',
                   color: AppColor.neutral2,
                 ),
               );
@@ -344,20 +344,24 @@ class _ActionsBar extends StatelessWidget {
           active: true,
           activeColor: AppColor.pantone348C,
           onTap: () {
-            if (data.type == TypePost.GALERIA) {
-              Get.toNamed(
-                RoutesApp.DETALHES_GALERIAS,
-                arguments: {"idGallery": int.parse(data.id.toString())},
-              );
-            } else if (data.type == TypePost.NOTICIA) {
-              Get.toNamed(
-                RoutesApp.DETALHES_NOTICIA,
-                arguments: {"idNotice": int.parse(data.id.toString())},
-              );
-            }
+            toDetailsPage(data);
           },
         ),
       ],
+    );
+  }
+}
+
+toDetailsPage(PostFeedModel data) {
+  if (data.type == TypePost.GALERIA) {
+    Get.toNamed(
+      RoutesApp.DETALHES_GALERIAS,
+      arguments: {"idGallery": int.parse(data.id.toString())},
+    );
+  } else if (data.type == TypePost.NOTICIA) {
+    Get.toNamed(
+      RoutesApp.DETALHES_NOTICIA,
+      arguments: {"idNotice": int.parse(data.id.toString())},
     );
   }
 }

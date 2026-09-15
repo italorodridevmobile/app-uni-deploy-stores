@@ -16,8 +16,6 @@ class SplashPage extends GetView<SplashController> {
       context,
     );
 
-    controller.initCountSplash();
-
     return Scaffold(
       backgroundColor: AppColor.pantone348C,
       body: Stack(

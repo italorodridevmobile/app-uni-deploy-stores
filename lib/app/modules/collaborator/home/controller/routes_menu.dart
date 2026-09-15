@@ -208,31 +208,10 @@ class RoutesMenu {
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
-      icon: Icons.calendar_month_outlined,
-      title: 'Calendário de eventos',
-      subtitle: 'Veja nosso calendário de eventos.',
-      router: RoutesApp.CALENDARIO_EVENTOS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
       icon: Icons.lightbulb_outline,
       title: 'Projetos',
       subtitle: 'Conheça os projetos da Unimed JP.',
       router: RoutesApp.PROJETOS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.newspaper_outlined,
-      title: 'Notícias',
-      subtitle: 'Confira as últimas notícias.',
-      router: RoutesApp.LISTA_NOTICIAS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.photo_album_outlined,
-      title: 'Galeria de fotos',
-      subtitle: 'Confira a nossa galeria de fotos.',
-      router: RoutesApp.LISTA_GALERIAS,
       type: TypeHomeEnum.ROUTER,
     ),
   ];
