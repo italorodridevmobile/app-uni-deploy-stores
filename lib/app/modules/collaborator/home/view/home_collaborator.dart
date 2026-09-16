@@ -194,7 +194,6 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
       ),
       builder: (_) => Padding(
         padding: EdgeInsets.all(16),
-
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,12 +216,10 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                 ),
               ],
             ),
-            Divider(color: AppColor.neutral3),
+            Divider(color: AppColor.neutral3, height: 0),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Image.asset('assets/images/logo_mentalmed.png', width: 120),
-                SizedBox(width: 8),
                 TextAppComponent(
                   value: "Serviços \nMentalmed",
                   color: AppColor.pantone7722C,
@@ -230,6 +227,8 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   fontSize: 22,
                   fontFamily: AppFont.UnimedSlab,
                 ),
+                SizedBox(width: 8),
+                Image.asset('assets/images/logo_mentalmed.png', width: 120),
               ],
             ),
             SizedBox(height: 8),
@@ -257,6 +256,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                 ),
               );
             }),
+            SizedBox(height: 100),
             Spacer(),
           ],
         ),
@@ -370,7 +370,30 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   ),
                 ],
               ),
-              Divider(color: AppColor.neutral3),
+              Divider(color: AppColor.neutral3, height: 0),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextAppComponent(
+                    value: "Desconto no \nPosto Opção",
+                    color: AppColor.pantone7722C,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 22,
+                    fontFamily: AppFont.UnimedSlab,
+                  ),
+                  SizedBox(width: 100),
+                  Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        'assets/images/posto_opcao.jpg',
+                        width: 65,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               SizedBox(height: 8),
               ButtonAppComponent(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -445,6 +468,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   ],
                 ),
               ),
+              SizedBox(height: 100),
             ],
           ),
         ),
@@ -551,7 +575,22 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   ),
                 ],
               ),
-              Divider(color: AppColor.neutral3),
+              Divider(color: AppColor.neutral3, height: 0),
+              SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextAppComponent(
+                    value: "Medicamentos \nmais Baratos",
+                    color: AppColor.pantone7722C,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 22,
+                    fontFamily: AppFont.UnimedSlab,
+                  ),
+                  SizedBox(width: 8),
+                  Image.asset('assets/images/rede_med_logo.png', width: 65),
+                ],
+              ),
               SizedBox(height: 8),
               TextAppComponent(
                 value:
@@ -586,6 +625,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   },
                 ),
               ),
+              SizedBox(height: 100),
             ],
           ),
         ),
