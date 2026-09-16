@@ -48,3 +48,4 @@ android/app/local.properties
 
 # Key sign
 unimedjp-colabora.jks
+android/key.properties
