@@ -7,7 +7,6 @@ import '../../../../../data/utils/statuscode_validator.dart';
 import '../../../../../services/config.service.dart';
 
 class ListNoticesController extends GetxController {
-
   final ConfigService configService = Get.find<ConfigService>();
   NoticeRepository noticeRepository = NoticeRepository();
   ScrollController scrollController = ScrollController();
@@ -26,7 +25,8 @@ class ListNoticesController extends GetxController {
 
   detectEndReachInScroll() {
     scrollController.addListener(() {
-      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent &&
+      if (scrollController.position.pixels >=
+              scrollController.position.maxScrollExtent &&
           !scrollController.position.outOfRange) {
         if (!configService.isLoading && currentPage.value < totalPages) {
           loadNextNotices();
@@ -36,32 +36,23 @@ class ListNoticesController extends GetxController {
   }
 
   loadNextNotices() async {
-
     try {
       final res = await noticeRepository.getNotice(currentPage.value);
 
-      AuthStatusCode.getStatus(
-        res, 
-        (message) {
+      AuthStatusCode.getStatus(res, (message) {
+        final list = (res.body['content'] as List)
+            .map((i) => NoticeResumedModel.fromMap(i))
+            .toList();
 
-          final list = (res.body['content'] as List)
-                .map((i) => NoticeResumedModel.fromMap(i))
-                .toList();
+        listNotices.addAll(list);
+        listNotices.refresh();
+        totalPages = res.body['totalPages'];
 
-          listNotices.addAll(list);
-          listNotices.refresh();
-          totalPages = res.body['totalPages'];
-
-          currentPage.value = currentPage.value + 1;
-        },
-        (error) {
-        } 
-      );
+        currentPage.value = currentPage.value + 1;
+      }, (error) {});
     } catch (e) {
-
     } finally {
       firstLoad.value = true;
     }
   }
-  
 }

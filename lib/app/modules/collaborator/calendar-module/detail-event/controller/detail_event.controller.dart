@@ -6,27 +6,28 @@ import '../../../../utils/components/alerts/snackbar_app.component.dart';
 import '../../../../utils/extensions/date_time_extensions.dart';
 
 class DetailEventController extends GetxController {
-
-
   addMyCalendar(MediaModel data) async {
+    final date = DateTime.parse(data.time.toString());
+
+    final startDate = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      8,
+      0,
+    ).subtract(const Duration(days: 1));
+
+    final endDate = DateTime(date.year, date.month, date.day, 17, 0);
+
     await createScheduleDevice(
       title: getTitle(data),
       description: getDescription(data),
       location: data.time.toString(),
-      startDate: DateTimeExtensions.parseDate(
-        date: data.time.toString(),
-        hours: 8,
-        minutes: 0,
-        separator: '/',
-      ).subtract(const Duration(days: 1)),
-      endDate: DateTimeExtensions.parseDate(
-        date: data.time.toString(),
-        hours: 17,
-        minutes: 0,
-        separator: '/',
-      ),
+      startDate: startDate,
+      endDate: endDate,
     );
   }
+
   createScheduleDevice({
     required String title,
     required String description,

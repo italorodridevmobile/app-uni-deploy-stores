@@ -27,6 +27,33 @@ class ProcessImageService extends GetxService {
     return this;
   }
 
+  Future<XFile?> getPhotoFromCamStory() async {
+    final ImagePicker picker = ImagePicker();
+
+    final XFile? data = await picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 50,
+      preferredCameraDevice: CameraDevice.front,
+    );
+
+    if (data == null) return null;
+
+    return data;
+  }
+
+  Future<XFile?> getPhotoFromGalleryStory() async {
+    final ImagePicker picker = ImagePicker();
+
+    final XFile? data = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 50,
+    );
+
+    if (data == null) return null;
+
+    return data;
+  }
+
   Future<ProcessedImageResult?> getPhotoFromCam() async {
     final ImagePicker picker = ImagePicker();
 

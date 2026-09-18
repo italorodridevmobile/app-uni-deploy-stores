@@ -6,6 +6,7 @@ import '../../../../config/fonts/fonts.dart';
 import '../../../../data/models/jobportal/job_details.model.dart';
 import '../../../utils/components/alerts/error_screen.dart';
 import '../../../utils/components/button_app.component.dart';
+import '../../../utils/components/locked_feature_overlay.component.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
@@ -29,30 +30,36 @@ class JobDetailsPage extends GetView<JobPortalController> {
           ),
         ),
       ),
-      body: SafeArea(
-        child: Obx(() {
-          if (controller.errorJobDetails.value) {
-            return ErrorScreen(
-              tryAgainFunction: () {
-                final job = controller.selectedJobDetails.value?.job;
-                if (job?.id != null) controller.loadJobDetails(job!.id!);
-              },
-              showButtonBack: true,
-            );
-          }
+      body: ValueListenableBuilder(
+        valueListenable: controller.careerProfile,
+        builder: (context, _, __) => LockedFeatureOverlayComponent(
+          isLocked: !controller.isCareerProfileComplete,
+          child: SafeArea(
+            child: Obx(() {
+              if (controller.errorJobDetails.value) {
+                return ErrorScreen(
+                  tryAgainFunction: () {
+                    final job = controller.selectedJobDetails.value?.job;
+                    if (job?.id != null) controller.loadJobDetails(job!.id!);
+                  },
+                  showButtonBack: true,
+                );
+              }
 
-          if (controller.isLoadingJobDetails.value) {
-            return const Center(child: ProgressAppComponent());
-          }
+              if (controller.isLoadingJobDetails.value) {
+                return const Center(child: ProgressAppComponent());
+              }
 
-          return ValueListenableBuilder(
-            valueListenable: controller.selectedJobDetails,
-            builder: (context, JobDetailsModel? details, __) {
-              if (details == null) return const SizedBox.shrink();
-              return _buildContent(details);
-            },
-          );
-        }),
+              return ValueListenableBuilder(
+                valueListenable: controller.selectedJobDetails,
+                builder: (context, JobDetailsModel? details, __) {
+                  if (details == null) return const SizedBox.shrink();
+                  return _buildContent(details);
+                },
+              );
+            }),
+          ),
+        ),
       ),
     );
   }
@@ -89,7 +96,10 @@ class JobDetailsPage extends GetView<JobPortalController> {
                   children: [
                     _infoChip(Icons.apartment_outlined, job.unidade ?? ''),
                     _infoChip(Icons.place_outlined, job.local ?? ''),
-                    _infoChip(Icons.badge_outlined, job.modalidade?.label ?? ''),
+                    _infoChip(
+                      Icons.badge_outlined,
+                      job.modalidade?.label ?? '',
+                    ),
                     _infoChip(Icons.work_outline, job.tipoVaga?.label ?? ''),
                     if (details.jornada != null)
                       _infoChip(Icons.schedule_outlined, details.jornada!),
@@ -113,7 +123,10 @@ class JobDetailsPage extends GetView<JobPortalController> {
                   'Competências desejadas',
                   details.competenciasDesejadas,
                 ),
-                _section('Informações adicionais', details.informacoesAdicionais),
+                _section(
+                  'Informações adicionais',
+                  details.informacoesAdicionais,
+                ),
               ],
             ),
           ),
@@ -130,9 +143,7 @@ class JobDetailsPage extends GetView<JobPortalController> {
     return Row(
       children: [
         if (published != null)
-          Expanded(
-            child: _dateTile('Publicada em', published.formatDatePT()),
-          ),
+          Expanded(child: _dateTile('Publicada em', published.formatDatePT())),
         if (deadline != null)
           Expanded(
             child: _dateTile('Prazo para candidatura', deadline.formatDatePT()),
@@ -152,7 +163,11 @@ class JobDetailsPage extends GetView<JobPortalController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextAppComponent(value: label, fontSize: 11, color: AppColor.neutral1),
+          TextAppComponent(
+            value: label,
+            fontSize: 11,
+            color: AppColor.neutral1,
+          ),
           TextAppComponent(
             value: value,
             fontSize: 13,
@@ -204,7 +219,11 @@ class JobDetailsPage extends GetView<JobPortalController> {
             color: AppColor.pantone348C,
           ),
           const SizedBox(height: 6),
-          TextAppComponent(value: content, fontSize: 13, color: AppColor.neutral1),
+          TextAppComponent(
+            value: content,
+            fontSize: 13,
+            color: AppColor.neutral1,
+          ),
         ],
       ),
     );

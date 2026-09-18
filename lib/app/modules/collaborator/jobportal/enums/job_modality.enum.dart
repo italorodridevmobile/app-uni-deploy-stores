@@ -1,7 +1,7 @@
 enum JobModalityEnum {
-  presencial('PRESENCIAL', 'Presencial'),
-  remoto('REMOTO', 'Remoto'),
-  hibrido('HIBRIDO', 'Híbrido');
+  presencial('ON_SITE', 'Presencial'),
+  remoto('REMOTE', 'Remoto'),
+  hibrido('HYBRID', 'Híbrido');
 
   final String key;
   final String label;

@@ -1,8 +1,9 @@
 enum JobTypeEnum {
-  efetivo('EFETIVO', 'Efetivo'),
-  temporario('TEMPORARIO', 'Temporário'),
-  estagio('ESTAGIO', 'Estágio'),
-  aprendiz('APRENDIZ', 'Jovem Aprendiz');
+  efetivo('CLT', 'Efetivo'),
+  pj('PJ', 'PJ'),
+  temporario('TEMPORARY', 'Temporário'),
+  estagio('INTERNSHIP', 'Estágio'),
+  aprendiz('APPRENTICE', 'Jovem Aprendiz');
 
   final String key;
   final String label;

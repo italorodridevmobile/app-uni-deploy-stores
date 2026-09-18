@@ -1,31 +1,26 @@
-
 import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 import '../../../../../../config/colors/colors.dart';
 import '../../../../../../config/fonts/fonts.dart';
 import '../../../../../../data/models/collaborator/notice_resumed.model.dart';
-import '../../../../../../routers/app_routers.dart';
 import '../../../../../utils/extensions/convert.extencion.dart';
 import '../../../../../utils/extensions/date_time_extensions.dart';
 
 class CardNoticeTotal extends StatelessWidget {
-  CardNoticeTotal({super.key, required this.data});
+  CardNoticeTotal({super.key, required this.data, required this.onPressed});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
   final NoticeResumedModel data;
+  Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColor.neutral2,
-          width: 1,
-        ),
+        border: Border.all(color: AppColor.neutral2, width: 1),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -36,16 +31,12 @@ class CardNoticeTotal extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
               child: InkWell(
                 onTap: () {
-                  Get.toNamed(
-                    RoutesApp.DETALHES_NOTICIA,
-                    arguments: {
-                      "idNotice": data.id
-                    }
-                  );
+                  onPressed();
                 },
                 child: CachedNetworkImage(
                   filterQuality: FilterQuality.medium,
-                  imageUrl: "https://intranet.unimedjp.com.br/arquivos/fotos/${data.smallPhotoUrl}",
+                  imageUrl:
+                      "https://intranet.unimedjp.com.br/arquivos/fotos/${data.smallPhotoUrl}",
                   fit: BoxFit.cover,
                   width: double.infinity,
                   height: double.infinity,

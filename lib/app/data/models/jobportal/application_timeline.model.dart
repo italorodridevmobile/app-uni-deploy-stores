@@ -3,7 +3,7 @@ import '../../../modules/collaborator/jobportal/enums/application_status.enum.da
 class ApplicationTimelineModel {
   ApplicationStatusEnum status;
 
-  /// Data no formato ISO 8601 (yyyy-MM-dd).
+  /// Data/hora ISO 8601 (LocalDateTime) da mudança de status.
   String data;
   String? descricao;
 
@@ -13,12 +13,13 @@ class ApplicationTimelineModel {
     this.descricao,
   });
 
+  /// Mapeia `JobApplicationHistoryResponse` do backend `career`.
   ApplicationTimelineModel.fromJson(Map<String, dynamic> json)
-    : status = ApplicationStatusEnum.fromKey(json['status']),
-      data = json['data'],
-      descricao = json['descricao'];
+    : status = ApplicationStatusEnum.fromKey(json['newStatus'] ?? ''),
+      data = json['changeDate'] ?? '',
+      descricao = json['note'];
 
   Map<String, dynamic> toJson() {
-    return {'status': status.key, 'data': data, 'descricao': descricao};
+    return {'newStatus': status.key, 'changeDate': data, 'note': descricao};
   }
 }

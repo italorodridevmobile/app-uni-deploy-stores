@@ -23,28 +23,28 @@ class ProfessionalExperienceModel {
     this.principaisResultados,
   });
 
+  /// Mapeia `CareerExperienceResponse` do backend `career`.
   ProfessionalExperienceModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      empresa = json['empresa'],
-      cargo = json['cargo'],
-      area = json['area'],
-      dataInicial = json['dataInicial'],
-      dataFinal = json['dataFinal'],
-      trabalhoAtualmente = json['trabalhoAtualmente'] ?? false,
-      principaisAtividades = json['principaisAtividades'] ?? '',
-      principaisResultados = json['principaisResultados'];
+    : id = '${json['id']}',
+      empresa = json['company'] ?? '',
+      cargo = json['position'] ?? '',
+      area = json['area'] ?? '',
+      dataInicial = json['startDate'] ?? '',
+      dataFinal = json['endDate'],
+      trabalhoAtualmente = json['current'] ?? false,
+      principaisAtividades = json['description'] ?? '',
+      principaisResultados = json['mainResults'];
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'empresa': empresa,
-      'cargo': cargo,
+      'company': empresa,
+      'position': cargo,
       'area': area,
-      'dataInicial': dataInicial,
-      'dataFinal': dataFinal,
-      'trabalhoAtualmente': trabalhoAtualmente,
-      'principaisAtividades': principaisAtividades,
-      'principaisResultados': principaisResultados,
+      'startDate': dataInicial,
+      'endDate': dataFinal,
+      'current': trabalhoAtualmente,
+      'description': principaisAtividades,
+      'mainResults': principaisResultados,
     };
   }
 }

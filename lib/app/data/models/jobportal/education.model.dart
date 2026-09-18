@@ -21,24 +21,24 @@ class EducationModel {
     this.situacao = EducationStatusEnum.concluido,
   });
 
+  /// Mapeia `CareerEducationResponse` do backend `career`.
   EducationModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      instituicao = json['instituicao'],
-      curso = json['curso'],
-      grauFormacao = json['grauFormacao'],
-      dataInicial = json['dataInicial'],
-      dataFinal = json['dataFinal'],
-      situacao = EducationStatusEnum.fromKey(json['situacao'] ?? '');
+    : id = '${json['id']}',
+      instituicao = json['institution'] ?? '',
+      curso = json['course'] ?? '',
+      grauFormacao = json['degree'] ?? '',
+      dataInicial = json['startDate'] ?? '',
+      dataFinal = json['endDate'],
+      situacao = EducationStatusEnum.fromKey(json['status'] ?? '');
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'instituicao': instituicao,
-      'curso': curso,
-      'grauFormacao': grauFormacao,
-      'dataInicial': dataInicial,
-      'dataFinal': dataFinal,
-      'situacao': situacao.key,
+      'institution': instituicao,
+      'course': curso,
+      'degree': grauFormacao,
+      'startDate': dataInicial,
+      'endDate': dataFinal,
+      'status': situacao.key,
     };
   }
 }

@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
@@ -59,6 +60,7 @@ class RankingPage extends GetView<RankingController> {
                   ),
                 );
               }
+              
               if (controller.loadingSectorsList.value ||
                   controller.listSetors.isEmpty) {
                 return Padding(
@@ -166,45 +168,69 @@ class RankingPage extends GetView<RankingController> {
                       child: RefreshIndicator(
                         color: AppColor.primary,
                         onRefresh: () async {
-                          controller.loadRankingCollaborators();
+                          await controller.loadRankingCollaborators();
                         },
-                        child: ListView.builder(
-                          itemCount: controller.rankingIndividual.length,
-                          itemBuilder: (context, index) {
-                            var positionEntity =
-                                controller.rankingIndividual[index];
+                        child: NotificationListener<ScrollNotification>(
+                          onNotification: (scrollInfo) {
+                            if (scrollInfo.metrics.axis == Axis.vertical &&
+                                scrollInfo.metrics.pixels >=
+                                    scrollInfo.metrics.maxScrollExtent - 200) {
+                              controller.loadMoreRankingCollaborators();
+                            }
+                            return false;
+                          },
+                          child: ListView.builder(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount: controller.rankingIndividual.length +
+                                (controller.loadingMoreIndividual.value ? 1 : 0),
+                            itemBuilder: (context, index) {
+                              if (index >=
+                                  controller.rankingIndividual.length) {
+                                return const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color: AppColor.primary,
+                                    ),
+                                  ),
+                                );
+                              }
 
-                            return Column(
-                              children: [
-                                AnimatedBuilder(
-                                  animation: controller.animation,
-                                  builder: (context, child) {
-                                    return Opacity(
-                                      opacity: controller.computeTimeAnimation(
-                                        index,
-                                        controller.animation.value,
-                                      ),
-                                      child: child,
-                                    );
-                                  },
-                                  child: ValueListenableBuilder(
-                                    valueListenable: isVisibleLevelEvent,
-                                    builder: (context, isVisibleLevel, child) {
-                                      return CardRankingIndividual(
-                                        position: positionEntity.position,
-                                        score: positionEntity.score,
-                                        name: positionEntity.name,
-                                        sector: positionEntity.sector,
-                                        photo: positionEntity.photo,
-                                        isVisibleLevel: isVisibleLevel,
+                              var positionEntity =
+                                  controller.rankingIndividual[index];
+
+                              return Column(
+                                children: [
+                                  AnimatedBuilder(
+                                    animation: controller.animation,
+                                    builder: (context, child) {
+                                      return Opacity(
+                                        opacity: controller.computeTimeAnimation(
+                                          index,
+                                          controller.animation.value,
+                                        ),
+                                        child: child,
                                       );
                                     },
+                                    child: ValueListenableBuilder(
+                                      valueListenable: isVisibleLevelEvent,
+                                      builder: (context, isVisibleLevel, child) {
+                                        return CardRankingIndividual(
+                                          position: positionEntity.position,
+                                          score: positionEntity.score,
+                                          name: positionEntity.name,
+                                          sector: positionEntity.sector,
+                                          photo: positionEntity.photo,
+                                          isVisibleLevel: isVisibleLevel,
+                                        );
+                                      },
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 13),
-                              ],
-                            );
-                          },
+                                  const SizedBox(height: 13),
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
@@ -242,42 +268,65 @@ class RankingPage extends GetView<RankingController> {
                 child: RefreshIndicator(
                   color: AppColor.primary,
                   onRefresh: () async {
-                    controller.loadRankingSectors();
+                    await controller.loadRankingSectors();
                   },
-                  child: ListView.builder(
-                    itemCount: controller.rankingSector.length,
-                    itemBuilder: (context, index) {
-                      var positionEntity = controller.rankingSector[index];
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (scrollInfo) {
+                      if (scrollInfo.metrics.axis == Axis.vertical &&
+                          scrollInfo.metrics.pixels >=
+                              scrollInfo.metrics.maxScrollExtent - 200) {
+                        controller.loadMoreRankingSectors();
+                      }
+                      return false;
+                    },
+                    child: ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemCount: controller.rankingSector.length +
+                          (controller.loadingMoreSectors.value ? 1 : 0),
+                      itemBuilder: (context, index) {
+                        if (index >= controller.rankingSector.length) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 16),
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: AppColor.primary,
+                              ),
+                            ),
+                          );
+                        }
 
-                      return Column(
-                        children: [
-                          AnimatedBuilder(
-                            animation: controller.animation,
-                            builder: (context, child) {
-                              return Opacity(
-                                opacity: controller.computeTimeAnimation(
-                                  index,
-                                  controller.animation.value,
-                                ),
-                                child: child,
-                              );
-                            },
-                            child: ValueListenableBuilder(
-                              valueListenable: isVisibleLevelEvent,
-                              builder: (context, isVisibleLevel, child) {
-                                return CardRankingSetorial(
-                                  position: positionEntity.position,
-                                  score: positionEntity.score,
-                                  name: positionEntity.name,
-                                  isVisibleLevel: isVisibleLevel,
+                        var positionEntity = controller.rankingSector[index];
+
+                        return Column(
+                          children: [
+                            AnimatedBuilder(
+                              animation: controller.animation,
+                              builder: (context, child) {
+                                return Opacity(
+                                  opacity: controller.computeTimeAnimation(
+                                    index,
+                                    controller.animation.value,
+                                  ),
+                                  child: child,
                                 );
                               },
+                              child: ValueListenableBuilder(
+                                valueListenable: isVisibleLevelEvent,
+                                builder: (context, isVisibleLevel, child) {
+                                  return CardRankingSetorial(
+                                    position: positionEntity.position,
+                                    score: positionEntity.score,
+                                    name: positionEntity.name,
+                                    isVisibleLevel: isVisibleLevel,
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 13),
-                        ],
-                      );
-                    },
+                            const SizedBox(height: 13),
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

@@ -14,7 +14,6 @@ class CardMovie extends StatelessWidget {
   CardMovie({super.key, required this.onPressed, required this.data});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
   final Function onPressed;
   final MediaModel data;
 
@@ -61,10 +60,7 @@ class CardMovie extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withAlpha(60),
-                    Colors.black,
-                  ],
+                  colors: [Colors.black.withAlpha(60), Colors.black],
                   stops: [0.0, 1.0],
                 ),
               ),

@@ -7,7 +7,7 @@ class FutureOpportunityInterestModel {
   String? area;
   String? jobId;
 
-  /// Data no formato ISO 8601 (yyyy-MM-dd).
+  /// Data/hora ISO 8601 (LocalDateTime) do registro do interesse.
   String data;
 
   FutureOpportunityInterestModel({
@@ -19,22 +19,24 @@ class FutureOpportunityInterestModel {
     required this.data,
   });
 
+  /// Mapeia `OpportunityInterestResponse` do backend `career`.
   FutureOpportunityInterestModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      tipo = InterestTypeEnum.fromKey(json['tipo']),
-      titulo = json['titulo'],
+    : id = '${json['id']}',
+      tipo = InterestTypeEnum.fromKey(json['type'] ?? ''),
+      titulo = (json['jobTitle'] ?? json['position'] ?? json['area'] ?? '')
+          .toString(),
       area = json['area'],
-      jobId = json['jobId'],
-      data = json['data'];
+      jobId = json['jobId']?.toString(),
+      data = json['interestDate'] ?? '';
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'tipo': tipo.key,
-      'titulo': titulo,
+      'type': tipo.key,
+      'jobTitle': titulo,
       'area': area,
       'jobId': jobId,
-      'data': data,
+      'interestDate': data,
     };
   }
 }

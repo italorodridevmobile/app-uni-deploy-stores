@@ -47,16 +47,50 @@ class _CarrouselImageAppComponentState
     extends State<CarrouselImageAppComponent> {
   late int activeIndex;
   late PageController _controller;
+  bool _ownsController = false;
 
-  static const int _initialPage = 1000;
+  // Página inicial alta para haver espaço de scroll em ambos os sentidos.
+  // É alinhada ao tamanho da lista para que o índice real comece em 0.
+  static const int _anchor = 100000;
+
+  int get _length => widget.imageUrls.length;
+
+  int get _basePage {
+    if (_length <= 1) return 0;
+    return _anchor - (_anchor % _length);
+  }
 
   @override
   void initState() {
     super.initState();
-    activeIndex = 0;
 
-    _controller =
-        widget.pageController ?? PageController(initialPage: _initialPage);
+    if (widget.pageController != null) {
+      _controller = widget.pageController!;
+    } else {
+      _controller = PageController(initialPage: _basePage);
+      _ownsController = true;
+    }
+
+    activeIndex = _realIndex(_controller.initialPage);
+
+    // Um controller externo normalmente começa na página 0 (parede do
+    // PageView). Reposiciona para o meio da faixa virtual para permitir
+    // arrastar "para trás" já a partir da primeira imagem.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _length <= 1 || !_controller.hasClients) return;
+      final page = _controller.page ?? _controller.initialPage.toDouble();
+      if (page < _length) {
+        _controller.jumpToPage(_basePage + page.round());
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_ownsController) {
+      _controller.dispose();
+    }
+    super.dispose();
   }
 
   void setActiveIndex(int index) {
@@ -66,7 +100,19 @@ class _CarrouselImageAppComponentState
   }
 
   int _realIndex(int index) {
-    return index % widget.imageUrls.length;
+    if (_length == 0) return 0;
+    return index % _length;
+  }
+
+  // Recentraliza silenciosamente quando o scroll se aproxima da página 0,
+  // mantendo a mesma imagem visível, para que nunca se atinja a parede.
+  void _recenterIfNeeded(int page, int realIndex) {
+    if (_length <= 1 || page >= _length * 2) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _controller.hasClients) {
+        _controller.jumpToPage(_basePage + realIndex);
+      }
+    });
   }
 
   Widget _buildDottedIndicators() {
@@ -182,6 +228,7 @@ class _CarrouselImageAppComponentState
                     final index = _realIndex(value);
                     setActiveIndex(index);
                     widget.onPageChanged?.call(index);
+                    _recenterIfNeeded(value, index);
                   },
                   itemBuilder: (context, index) {
                     final realIndex = _realIndex(index);

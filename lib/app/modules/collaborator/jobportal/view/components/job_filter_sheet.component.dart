@@ -174,6 +174,7 @@ class _JobFilterSheetComponentState extends State<JobFilterSheetComponent> {
               ),
             ],
           ),
+          const SizedBox(height: 45),
         ],
       ),
     );

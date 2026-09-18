@@ -165,7 +165,6 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                         
                         final id = controller.galleryFull.value!.id;
                         final photo = controller.galleryFull.value!.photos[index];
-                    
                         return Row(
                           children: [
                             SizedBox(

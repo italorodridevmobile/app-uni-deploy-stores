@@ -19,6 +19,8 @@ abstract class RoutesApp {
   static const DETALHES_RECOMPENSA = '/detalhes-rescompensa';
   static const CONQUISTAS = '/conquistas';
   static const FAQ = '/faq';
+  static const FEED = '/feed';
+  static const CREATE_POST_FEED = '/create-post-feed';
   static const COMPARTILHE_SUA_IDEIA = '/compartilhe-sua-ideia';
   static const INTRO_QUESTIONARIO = '/intro-questionario';
   static const QUESTAO = '/questao';

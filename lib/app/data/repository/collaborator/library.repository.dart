@@ -14,7 +14,7 @@ class LibraryRepository {
   Future<Response> getAllMedias({required String type}) async {
     return await AsyncExtension.retry(
       () => api.sendGet(
-        router: '/media/all', 
+        router: '/media/all',
         query: {"type": type},
         skipLoading: true,
       ),
@@ -25,7 +25,7 @@ class LibraryRepository {
   Future<Response> getProjects({required String type}) async {
     return await AsyncExtension.retry(
       () => api.sendGet(
-        router: '/media/all', 
+        router: '/media/all',
         query: {"type": type},
         skipLoading: true,
       ),
@@ -58,6 +58,18 @@ class LibraryRepository {
         skipLoading: false,
       ),
       logDebug: 'getMediasCategory',
+    );
+  }
+
+  Future<Response> postWatchMedia({required int id}) async {
+    String userId = getUser().userSession.value!.userId;
+    return await AsyncExtension.retry(
+      () => api.sendPost(
+        router: '/media/$id/watch',
+        body: {"userId": userId},
+        skipLoading: true,
+      ),
+      logDebug: 'addPointsWatchMovie',
     );
   }
 }

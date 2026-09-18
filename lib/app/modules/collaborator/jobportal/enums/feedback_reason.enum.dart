@@ -1,15 +1,20 @@
 enum FeedbackReasonEnum {
   experienciaInsuficiente(
-    'EXPERIENCIA_INSUFICIENTE',
+    'EXPERIENCE',
     'Experiência específica insuficiente',
   ),
-  formacaoNecessaria('FORMACAO_NECESSARIA', 'Formação necessária'),
+  formacaoNecessaria('EDUCATION', 'Formação necessária'),
+  competenciaTecnica('TECHNICAL_SKILL', 'Competência técnica insuficiente'),
+  competenciaComportamental(
+    'BEHAVIORAL_SKILL',
+    'Competência comportamental insuficiente',
+  ),
   outroCandidatoAderente(
-    'OUTRO_CANDIDATO_ADERENTE',
+    'ANOTHER_CANDIDATE',
     'Outro candidato apresentou maior aderência',
   ),
-  vagaCancelada('VAGA_CANCELADA', 'Vaga cancelada'),
-  outro('OUTRO', 'Outro');
+  vagaCancelada('JOB_CANCELLED', 'Vaga cancelada'),
+  outro('OTHER', 'Outro');
 
   final String key;
   final String label;

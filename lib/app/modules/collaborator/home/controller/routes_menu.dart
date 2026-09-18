@@ -106,13 +106,6 @@ class RoutesMenu {
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
-      icon: Icons.scanner_outlined,
-      title: 'Digitalizador de documentos',
-      subtitle: 'Use esta ferramenta para escanear e digitalizar documentos.',
-      router: RoutesApp.ESCANER_DOCUMENTOS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
       icon: Icons.download_outlined,
       title: 'Central de downloads',
       subtitle: 'Formulários, acordos coletivos, cartilhas e manuais.',
@@ -148,23 +141,6 @@ class RoutesMenu {
       title: 'FAQ - Perguntas frequentes',
       subtitle: 'Encontre respostas para as dúvidas mais comuns.',
       router: RoutesApp.FAQ,
-      type: TypeHomeEnum.ROUTER,
-    ),
-  ];
-
-  static final comunicaoMarketing = [
-     CardModel(
-      icon: Icons.newspaper_outlined,
-      title: 'Notícias',
-      subtitle: 'Confira as últimas notícias.',
-      router: RoutesApp.LISTA_NOTICIAS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.photo_album_outlined,
-      title: 'Galeria de fotos',
-      subtitle: 'Confira a nossa galeria de fotos.',
-      router: RoutesApp.LISTA_GALERIAS,
       type: TypeHomeEnum.ROUTER,
     ),
   ];
@@ -232,31 +208,10 @@ class RoutesMenu {
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
-      icon: Icons.calendar_month_outlined,
-      title: 'Calendário de eventos',
-      subtitle: 'Veja nosso calendário de eventos.',
-      router: RoutesApp.CALENDARIO_EVENTOS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
       icon: Icons.lightbulb_outline,
       title: 'Projetos',
       subtitle: 'Conheça os projetos da Unimed JP.',
       router: RoutesApp.PROJETOS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.newspaper_outlined,
-      title: 'Notícias',
-      subtitle: 'Confira as últimas notícias.',
-      router: RoutesApp.LISTA_NOTICIAS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.photo_album_outlined,
-      title: 'Galeria de fotos',
-      subtitle: 'Confira a nossa galeria de fotos.',
-      router: RoutesApp.LISTA_GALERIAS,
       type: TypeHomeEnum.ROUTER,
     ),
   ];

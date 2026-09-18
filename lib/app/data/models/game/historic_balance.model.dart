@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-class HistoricBalanceModel {
+class HistoricPurchaseModel {
   String title;
   String? icon;
   int unitPrice;
@@ -9,7 +9,7 @@ class HistoricBalanceModel {
   int newBalance;
   DateTime purchaseDate;
 
-  HistoricBalanceModel({
+  HistoricPurchaseModel({
     required this.title,
     this.icon,
     required this.unitPrice,
@@ -19,7 +19,7 @@ class HistoricBalanceModel {
     required this.purchaseDate,
   });
 
-  HistoricBalanceModel copyWith({
+  HistoricPurchaseModel copyWith({
     String? title,
     String? icon,
     int? unitPrice,
@@ -28,7 +28,7 @@ class HistoricBalanceModel {
     int? newBalance,
     DateTime? purchaseDate,
   }) {
-    return HistoricBalanceModel(
+    return HistoricPurchaseModel(
       title: title ?? this.title,
       icon: icon ?? this.icon,
       unitPrice: unitPrice ?? this.unitPrice,
@@ -51,8 +51,8 @@ class HistoricBalanceModel {
     };
   }
 
-  factory HistoricBalanceModel.fromMap(Map<String, dynamic> map) {
-    return HistoricBalanceModel(
+  factory HistoricPurchaseModel.fromMap(Map<String, dynamic> map) {
+    return HistoricPurchaseModel(
       title: map['title'] as String,
       icon: map['icon'] != null ? map['icon'] as String : null,
       unitPrice: map['unitPrice'] as int,
@@ -65,8 +65,8 @@ class HistoricBalanceModel {
 
   String toJson() => json.encode(toMap());
 
-  factory HistoricBalanceModel.fromJson(String source) =>
-      HistoricBalanceModel.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory HistoricPurchaseModel.fromJson(String source) =>
+      HistoricPurchaseModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
   String toString() {
@@ -74,7 +74,7 @@ class HistoricBalanceModel {
   }
 
   @override
-  bool operator ==(covariant HistoricBalanceModel other) {
+  bool operator ==(covariant HistoricPurchaseModel other) {
     if (identical(this, other)) return true;
 
     return other.title == title &&

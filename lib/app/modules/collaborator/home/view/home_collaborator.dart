@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -85,10 +86,6 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
           itemsMenu: RoutesMenu.fiquePorDentro,
         ),
         buildSection(
-          title: 'Comunicação e Marketing',
-          itemsMenu: RoutesMenu.comunicaoMarketing,
-        ),
-        buildSection(
           title: 'Benefícios e Convênios',
           itemsMenu: RoutesMenu.beneficiosConvenios,
         ),
@@ -120,443 +117,519 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
   }
 
   Widget buildSectionMentalMed(BuildContext context) {
-    ValueNotifier<bool> showMoreInfo = ValueNotifier(false);
-    return ValueListenableBuilder(
-      valueListenable: showMoreInfo,
-      builder: (context, value, child) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: InkWell(
-            borderRadius: BorderRadius.all(Radius.circular(24)),
-            onTap: () {
-              showMoreInfo.value = !showMoreInfo.value;
-            },
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 26),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(24)),
-                    color: AppColor.pantone348C.withAlpha(20),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsetsGeometry.only(
-                      left: 2,
-                      right: 2,
-                      top: 5,
-                      bottom: 5,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 10,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: InkWell(
+        borderRadius: BorderRadius.all(Radius.circular(24)),
+        onTap: () {
+          bottomSheetMentalMed(context);
+        },
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(24)),
+                color: AppColor.pantone348C.withAlpha(20),
+              ),
+              child: Padding(
+                padding: EdgeInsetsGeometry.only(
+                  left: 2,
+                  right: 2,
+                  top: 5,
+                  bottom: 5,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/images/logo_mentalmed.png',
-                              width: 120,
-                            ),
-                            SizedBox(width: 8),
-                            TextAppComponent(
-                              value: "Serviços \nMentalmed",
-                              color: AppColor.pantone7722C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 22,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
+                        TextAppComponent(
+                          value: "Serviços \nMentalmed",
+                          color: AppColor.pantone7722C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          fontFamily: AppFont.UnimedSlab,
                         ),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextAppComponent(
-                              value: value == false
-                                  ? "Ver mais detalhes"
-                                  : 'Ver menos detalhes',
-                              color: AppColor.pantone348C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 14,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
-                        ),
-                        AnimatedContainer(
-                          height: value == false ? 0 : 140,
-                          duration: Duration(milliseconds: 500),
-                          child: Padding(
-                            padding: EdgeInsetsGeometry.only(
-                              left: 2,
-                              right: 2,
-                              top: 5,
-                              bottom: 5,
-                            ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 10,
-                                children: [
-                                  TextAppComponent(
-                                    value:
-                                        "Escolha um de nossos serviços e agende com nossa equipe.",
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  SizedBox(height: 8),
-                                  Obx(() {
-                                    bool isVisible =
-                                        controller.isVisibleMentalmed.value;
-                                    return SizedBox(
-                                      height: 42,
-                                      child: ButtonAppComponent(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                        ),
-                                        label: isVisible == false
-                                            ? "Quero conhecer"
-                                            : 'Acessar',
-                                        onPressed: () {
-                                          if (isVisible == true) {
-                                            Get.toNamed(RoutesApp.MENTALMED);
-                                          } else {
-                                            toScreenIntroMentalMed(context);
-                                          }
-                                        },
-                                      ),
-                                    );
-                                  }),
-                                ],
-                              ),
-                            ),
-                          ),
+                        SizedBox(width: 8),
+                        Image.asset(
+                          'assets/images/logo_mentalmed.png',
+                          width: 120,
                         ),
                       ],
                     ),
-                  ),
+
+                    Row(
+                      children: [
+                        TextAppComponent(
+                          value: 'Ver mais detalhes',
+                          color: AppColor.pantone348C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          fontFamily: AppFont.UnimedSlab,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bottomSheetMentalMed(BuildContext context) {
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: false,
+      useSafeArea: false,
+      backgroundColor: AppColor.neutral5,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 10,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextComponent(
+                  value: 'Detalhes',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                  color: AppColor.pantone348C,
+                ),
+                IconButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  icon: Icon(Icons.close_outlined, color: AppColor.neutral1),
                 ),
               ],
             ),
-          ),
-        );
-      },
+            Divider(color: AppColor.neutral3, height: 0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextAppComponent(
+                  value: "Serviços \nMentalmed",
+                  color: AppColor.pantone7722C,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 22,
+                  fontFamily: AppFont.UnimedSlab,
+                ),
+                SizedBox(width: 8),
+                Image.asset('assets/images/logo_mentalmed.png', width: 120),
+              ],
+            ),
+            SizedBox(height: 8),
+            TextAppComponent(
+              value: "Escolha um de nossos serviços e agende com nossa equipe.",
+              color: AppColor.pantone7722C,
+              fontSize: 14,
+              fontFamily: AppFont.UnimedSans,
+            ),
+            SizedBox(height: 8),
+            Obx(() {
+              bool isVisible = controller.isVisibleMentalmed.value;
+              return SizedBox(
+                height: 42,
+                child: ButtonAppComponent(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  label: isVisible == false ? "Quero conhecer" : 'Acessar',
+                  onPressed: () {
+                    if (isVisible == true) {
+                      Get.toNamed(RoutesApp.MENTALMED);
+                    } else {
+                      toScreenIntroMentalMed(context);
+                    }
+                  },
+                ),
+              );
+            }),
+            SizedBox(height: 100),
+            Spacer(),
+          ],
+        ),
+      ),
     );
   }
 
   Widget buildSectionPostoOpcao(BuildContext context) {
-    ValueNotifier<bool> showMoreInfo = ValueNotifier(false);
-    return ValueListenableBuilder(
-      valueListenable: showMoreInfo,
-      builder: (context, value, child) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: InkWell(
-            borderRadius: BorderRadius.all(Radius.circular(24)),
-            onTap: () {
-              showMoreInfo.value = !showMoreInfo.value;
-            },
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 26),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(24)),
-                    color: AppColor.pantone348C.withAlpha(20),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsetsGeometry.only(
-                      left: 2,
-                      right: 2,
-                      top: 5,
-                      bottom: 5,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 10,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: InkWell(
+        borderRadius: BorderRadius.all(Radius.circular(24)),
+        onTap: () {
+          bottomSheetPostoOpcao(context);
+        },
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(24)),
+                color: AppColor.pantone348C.withAlpha(20),
+              ),
+              child: Padding(
+                padding: EdgeInsetsGeometry.only(
+                  left: 2,
+                  right: 2,
+                  top: 5,
+                  bottom: 5,
+                ),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(height: 8),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
-                              child: Image.asset(
-                                'assets/images/posto_opcao.jpg',
-                                width: 65,
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            TextAppComponent(
-                              value: "Desconto no \nPosto Opção",
-                              color: AppColor.pantone7722C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 22,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
+                        SizedBox(height: 8),
+                        TextAppComponent(
+                          value: "Desconto no \nPosto Opção",
+                          color: AppColor.pantone7722C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          fontFamily: AppFont.UnimedSlab,
                         ),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextAppComponent(
-                              value: value == false
-                                  ? "Ver mais detalhes"
-                                  : 'Ver menos detalhes',
-                              color: AppColor.pantone348C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 14,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
-                        ),
-                        Divider(height: 1, color: AppColor.primary),
-                        AnimatedContainer(
-                          height: value == false ? 0 : 420,
-                          duration: Duration(milliseconds: 500),
-                          child: Padding(
-                            padding: EdgeInsetsGeometry.only(
-                              left: 2,
-                              right: 2,
-                              top: 0,
-                              bottom: 5,
-                            ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 10,
-                                children: [
-                                  SizedBox(height: 8),
-                                  ButtonAppComponent(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                    ),
-                                    label: 'Apresentar identificação',
-                                    onPressed: () {
-                                      Get.toNamed(RoutesApp.MEUS_DADOS);
-                                    },
-                                  ),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: Image.asset(
-                                      'assets/images/posto_opcao_torre.jpg',
-                                      width: 250,
-                                    ),
-                                  ),
-                                  TextAppComponent(
-                                    value:
-                                        'A Unimed João Pessoa fimou mais uma parceria para beneficiar os colaboradores e médicos cooperados com descontos exclusivos. Desta vez, é a rede de postos Opção, que está garantindo R\$ 0,20 de desconto por litro, e você ainda acumula pontos para aproveitar outras vantagens.',
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  TextAppComponent(
-                                    value: 'Como aproveitar',
-                                    color: AppColor.pantone348C,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSlab,
-                                  ),
-                                  TextAppComponent(
-                                    value:
-                                        'Na hora de abastecer, basta utilizar o aplicativo +Opção para ler o QR Code e realizar o pagamento já com o desconto aplicado. Para aproveitar ainda mais os benefícios da parceria, você pode escanear o QR Code da nota fiscal no próprio aplicativo do posto e juntar pontos para aproveitar ofertas de outros parceiros da rede Opção. \nO colaborador ou cooperado pode obter o desconto em até oito abastecimentos por mês, sendo no máximo duas vezes por semana e uma vez ao dia. O pagamento pode ser feito em dinheiro, Pix, débito ou crédito. \nNão há quantidade mínima de combustível para abastecer. Além disso, o desconto é válido em qualquer posto da rede Opção localizado na Paraíba e em Pernambuco.',
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  TextAppComponent(
-                                    value: 'Como ter acesso',
-                                    color: AppColor.pantone348C,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSlab,
-                                  ),
-                                  TextAppComponent(
-                                    value:
-                                        'Para acessar a oferta exclusiva da Unimed JP é simples. Basta fazer o download do aplicativo + Opção, disponível na Play Store (para celulares com sistema Android) e na Apple Store (iOS), e, na sequência, fazer o cadastro, sem esquecer de informar o CPF, e-mail, data de nascimento e telefone.',
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  SizedBox(height: 8),
-                                  SizedBox(
-                                    height: 42,
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        ButtonAppComponent(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                          ),
-                                          label: 'Baixar aplicativo',
-                                          onPressed: () {
-                                            openLinkPostoOpcao();
-                                          },
-                                        ),
-                                        ButtonAppComponent(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                          ),
-                                          label: 'Ver tutorial',
-                                          onPressed: () {
-                                            openTutorialPostoOpcao();
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
+                        SizedBox(width: 100),
+                        Padding(
+                          padding: EdgeInsets.only(top: 8),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Image.asset(
+                              'assets/images/posto_opcao.jpg',
+                              width: 65,
                             ),
                           ),
                         ),
                       ],
                     ),
-                  ),
+
+                    Row(
+                      children: [
+                        TextAppComponent(
+                          value: "Ver mais detalhes",
+                          color: AppColor.pantone348C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          fontFamily: AppFont.UnimedSlab,
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bottomSheetPostoOpcao(BuildContext context) {
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: false,
+      useSafeArea: false,
+      backgroundColor: AppColor.neutral5,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => Padding(
+        padding: EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextComponent(
+                    value: 'Detalhes',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    color: AppColor.pantone348C,
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    icon: Icon(Icons.close_outlined, color: AppColor.neutral1),
+                  ),
+                ],
+              ),
+              Divider(color: AppColor.neutral3, height: 0),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextAppComponent(
+                    value: "Desconto no \nPosto Opção",
+                    color: AppColor.pantone7722C,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 22,
+                    fontFamily: AppFont.UnimedSlab,
+                  ),
+                  SizedBox(width: 100),
+                  Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        'assets/images/posto_opcao.jpg',
+                        width: 65,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8),
+              ButtonAppComponent(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                label: 'Apresentar identificação',
+                onPressed: () {
+                  Get.toNamed(RoutesApp.MEUS_DADOS);
+                },
+              ),
+              SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  'assets/images/posto_opcao_torre.jpg',
+                  width: 250,
+                ),
+              ),
+              TextAppComponent(
+                value:
+                    'A Unimed João Pessoa fimou mais uma parceria para beneficiar os colaboradores e médicos cooperados com descontos exclusivos. Desta vez, é a rede de postos Opção, que está garantindo R\$ 0,20 de desconto por litro, e você ainda acumula pontos para aproveitar outras vantagens.',
+                color: AppColor.pantone7722C,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSans,
+              ),
+              TextAppComponent(
+                value: 'Como aproveitar',
+                color: AppColor.pantone348C,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSlab,
+              ),
+              TextAppComponent(
+                value:
+                    'Na hora de abastecer, basta utilizar o aplicativo +Opção para ler o QR Code e realizar o pagamento já com o desconto aplicado. Para aproveitar ainda mais os benefícios da parceria, você pode escanear o QR Code da nota fiscal no próprio aplicativo do posto e juntar pontos para aproveitar ofertas de outros parceiros da rede Opção. \nO colaborador ou cooperado pode obter o desconto em até oito abastecimentos por mês, sendo no máximo duas vezes por semana e uma vez ao dia. O pagamento pode ser feito em dinheiro, Pix, débito ou crédito. \nNão há quantidade mínima de combustível para abastecer. Além disso, o desconto é válido em qualquer posto da rede Opção localizado na Paraíba e em Pernambuco.',
+                color: AppColor.pantone7722C,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSans,
+              ),
+              TextAppComponent(
+                value: 'Como ter acesso',
+                color: AppColor.pantone348C,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSlab,
+              ),
+              TextAppComponent(
+                value:
+                    'Para acessar a oferta exclusiva da Unimed JP é simples. Basta fazer o download do aplicativo + Opção, disponível na Play Store (para celulares com sistema Android) e na Apple Store (iOS), e, na sequência, fazer o cadastro, sem esquecer de informar o CPF, e-mail, data de nascimento e telefone.',
+                color: AppColor.pantone7722C,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSans,
+              ),
+              SizedBox(height: 8),
+              SizedBox(
+                height: 42,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ButtonAppComponent(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      label: 'Baixar aplicativo',
+                      onPressed: () {
+                        openLinkPostoOpcao();
+                      },
+                    ),
+                    ButtonAppComponent(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      label: 'Ver tutorial',
+                      onPressed: () {
+                        openTutorialPostoOpcao();
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 100),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
   Widget buildSectionRedMed(BuildContext context) {
-    ValueNotifier<bool> showMoreInfo = ValueNotifier(false);
-    return ValueListenableBuilder(
-      valueListenable: showMoreInfo,
-      builder: (context, value, child) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: InkWell(
-            borderRadius: BorderRadius.all(Radius.circular(24)),
-            onTap: () {
-              showMoreInfo.value = !showMoreInfo.value;
-            },
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 26),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(24)),
-                    color: AppColor.pantone348C.withAlpha(20),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsetsGeometry.only(
-                      left: 2,
-                      right: 2,
-                      top: 5,
-                      bottom: 5,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 10,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: InkWell(
+        borderRadius: BorderRadius.all(Radius.circular(24)),
+        onTap: () {
+          bottomSheetRedMed(context);
+        },
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(24)),
+                color: AppColor.pantone348C.withAlpha(20),
+              ),
+              child: Padding(
+                padding: EdgeInsetsGeometry.only(
+                  left: 2,
+                  right: 2,
+                  top: 5,
+                  bottom: 5,
+                ),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/images/rede_med_logo.png',
-                              width: 65,
-                            ),
-                            SizedBox(width: 8),
-                            TextAppComponent(
-                              value: "Medicamentos \nmais Baratos",
-                              color: AppColor.pantone7722C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 22,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
+                        TextAppComponent(
+                          value: "Medicamentos \nmais Baratos",
+                          color: AppColor.pantone7722C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          fontFamily: AppFont.UnimedSlab,
                         ),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextAppComponent(
-                              value: value == false
-                                  ? "Ver mais detalhes"
-                                  : 'Ver menos detalhes',
-                              color: AppColor.pantone348C,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 14,
-                              fontFamily: AppFont.UnimedSlab,
-                            ),
-                          ],
-                        ),
-                        AnimatedContainer(
-                          height: value == false ? 0 : 420,
-                          duration: Duration(milliseconds: 500),
-                          child: Padding(
-                            padding: EdgeInsetsGeometry.only(
-                              left: 2,
-                              right: 2,
-                              top: 5,
-                              bottom: 5,
-                            ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 10,
-                                children: [
-                                  TextAppComponent(
-                                    value:
-                                        "Além de oferecer plano de saúde, a Unimed João Pessoa mantém uma parceria com a farmácias RedeMed, que oferece condições especiais para os colaboradores na aquisição de medicamentos.",
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  SizedBox(height: 8),
-                                  TextAppComponent(
-                                    value: 'Como solicitar',
-                                    color: AppColor.pantone348C,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSlab,
-                                  ),
-                                  TextAppComponent(
-                                    value:
-                                        'O valor pode ser dividido em até três vezes e descontado em folha. Para ter acesso ao benefício, o colaborador deve apresentar nas farmácias conveniadas o cartão da RedeMed. Quem não tiver o cartão deve solicitar ao Departamento de  Gestão de Pessoas, onde também é possível obter mais detalhes sobre o benefício.',
-                                    color: AppColor.pantone7722C,
-                                    fontSize: 14,
-                                    fontFamily: AppFont.UnimedSans,
-                                  ),
-                                  SizedBox(height: 8),
-                                  SizedBox(
-                                    height: 42,
-                                    child: ButtonAppComponent(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                      ),
-                                      label: 'Ver farmácias',
-                                      onPressed: () {
-                                        openLinkRedeMed();
-                                      },
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                        SizedBox(width: 8),
+                        Image.asset(
+                          'assets/images/rede_med_logo.png',
+                          width: 65,
                         ),
                       ],
                     ),
-                  ),
+
+                    Row(
+                      children: [
+                        TextAppComponent(
+                          value: "Ver mais detalhes",
+                          color: AppColor.pantone348C,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          fontFamily: AppFont.UnimedSlab,
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bottomSheetRedMed(BuildContext context) {
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: false,
+      useSafeArea: false,
+      backgroundColor: AppColor.neutral5,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => Padding(
+        padding: EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextComponent(
+                    value: 'Detalhes',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    color: AppColor.pantone348C,
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    icon: Icon(Icons.close_outlined, color: AppColor.neutral1),
+                  ),
+                ],
+              ),
+              Divider(color: AppColor.neutral3, height: 0),
+              SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextAppComponent(
+                    value: "Medicamentos \nmais Baratos",
+                    color: AppColor.pantone7722C,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 22,
+                    fontFamily: AppFont.UnimedSlab,
+                  ),
+                  SizedBox(width: 8),
+                  Image.asset('assets/images/rede_med_logo.png', width: 65),
+                ],
+              ),
+              SizedBox(height: 8),
+              TextAppComponent(
+                value:
+                    "Além de oferecer plano de saúde, a Unimed João Pessoa mantém uma parceria com a farmácias RedeMed, que oferece condições especiais para os colaboradores na aquisição de medicamentos.",
+                color: AppColor.pantone7722C,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSans,
+              ),
+              SizedBox(height: 8),
+              TextAppComponent(
+                value: 'Como solicitar',
+                color: AppColor.pantone348C,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSlab,
+              ),
+              TextAppComponent(
+                value:
+                    'O valor pode ser dividido em até três vezes e descontado em folha. Para ter acesso ao benefício, o colaborador deve apresentar nas farmácias conveniadas o cartão da RedeMed. Quem não tiver o cartão deve solicitar ao Departamento de  Gestão de Pessoas, onde também é possível obter mais detalhes sobre o benefício.',
+                color: AppColor.pantone7722C,
+                fontSize: 14,
+                fontFamily: AppFont.UnimedSans,
+              ),
+              SizedBox(height: 8),
+              SizedBox(
+                height: 42,
+                child: ButtonAppComponent(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  label: 'Ver farmácias',
+                  onPressed: () {
+                    openLinkRedeMed();
+                  },
+                ),
+              ),
+              SizedBox(height: 100),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 

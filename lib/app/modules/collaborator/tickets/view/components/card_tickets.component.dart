@@ -58,7 +58,8 @@ class _CardTicketComponentState extends State<CardTicketComponent> {
                           fontSize: 14,
                         ),
                       ),
-                      Container(
+                      
+                      widget.data.status == StatusTicketEnum.ABERTO ? Container(
                         margin: EdgeInsets.all(8),
                         width: 130,
                         decoration: BoxDecoration(
@@ -86,7 +87,7 @@ class _CardTicketComponentState extends State<CardTicketComponent> {
                             ],
                           ),
                         ),
-                      ),
+                      ) : Container(),
                       Icon(
                         _isExpanded
                             ? Icons.keyboard_arrow_up

@@ -76,7 +76,7 @@ class QuestionnairePage extends GetView<QuestionnaireController> {
                             ),
                             const SizedBox(height: 20),
                             Text(
-                              "Responda aos questionários e acompanhe diferentes aspectos da sua saúde emocional. Leva só alguns minutos.",
+                              "Responda aos questionários e acompanhe diferentes aspectos da sua saúde emocional e ganhe 120 pontos. Leva só alguns minutos.",
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: AppColor.pantone7722C,

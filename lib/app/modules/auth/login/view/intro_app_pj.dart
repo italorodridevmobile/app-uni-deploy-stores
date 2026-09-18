@@ -48,9 +48,8 @@ class _IntroAppPJModalState extends State<IntroAppPJModal> {
       color: Colors.white,
       colorTheme: AppColor.pantone7722C,
       logo: "logo_alt_green_2.png",
-      title: "Biblioteca",
-      description:
-          "Seu espaço para ler notícias, assistir a podcasts e videocasts dos nossos especialistas, além de acessar a galeria de fotos e os destaques do mês.",
+      title: "Feed de notícias",
+      description: "Acompanhe notícias e assista os conteúdos da Unimed JP.",
     ),
     ItemData(
       color: AppColor.success.shade100,

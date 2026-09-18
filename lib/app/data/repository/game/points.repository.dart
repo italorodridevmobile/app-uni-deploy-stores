@@ -19,4 +19,21 @@ class PointsRepository {
     );
     return res;
   }
+
+  Future<Response> getHistoricPointsByUser({
+    required int page,
+    required int size,
+    bool skipLoading = false,
+  }) async {
+    String userId = getUser().userSession.value!.userId;
+    final res = await AsyncExtension.retry(
+      () => api.sendGet(
+        router: '/api/users/$userId/coins/transactions',
+        query: {'page': '$page', 'size': '$size'},
+        skipLoading: skipLoading,
+      ),
+      logDebug: 'getHistoricPointsByUser',
+    );
+    return res;
+  }
 }

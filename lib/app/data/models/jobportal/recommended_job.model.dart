@@ -3,8 +3,7 @@ import 'internal_job.model.dart';
 class RecommendedJobModel {
   InternalJobModel job;
 
-  /// Percentual mockado de compatibilidade (0-100).
-  /// Estrutura preparada para futuramente vir calculado pelo backend.
+  /// Compatibilidade calculada pelo backend (0-100).
   int matchPercentage;
   String compatibilityReason;
 
@@ -14,16 +13,20 @@ class RecommendedJobModel {
     this.compatibilityReason = '',
   });
 
+  /// Mapeia `RecommendedJobResponse` do backend `career`.
   RecommendedJobModel.fromJson(Map<String, dynamic> json)
     : job = InternalJobModel.fromJson(json['job']),
-      matchPercentage = json['matchPercentage'] ?? 0,
-      compatibilityReason = json['compatibilityReason'] ?? '';
+      matchPercentage = json['compatibilityScore'] ?? 0,
+      compatibilityReason =
+          (json['matchingReasons'] as List?)?.join(' • ') ?? '';
 
   Map<String, dynamic> toJson() {
     return {
       'job': job.toJson(),
-      'matchPercentage': matchPercentage,
-      'compatibilityReason': compatibilityReason,
+      'compatibilityScore': matchPercentage,
+      'matchingReasons': compatibilityReason.isEmpty
+          ? <String>[]
+          : compatibilityReason.split(' • '),
     };
   }
 }

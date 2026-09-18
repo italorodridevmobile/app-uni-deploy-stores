@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:loading_overlay/loading_overlay.dart';
 
 import '../../../../data/models/jobportal/career_profile.model.dart';
 import '../../../../data/models/jobportal/course.model.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../utils/components/alerts/info_list_clear_app.component.dart';
 import '../../../utils/components/button_app.component.dart';
+import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/jobportal.controller.dart';
 import 'components/course_item_card.component.dart';
@@ -27,7 +29,10 @@ class CareerCoursesListPage extends GetView<JobPortalController> {
           ),
         ),
       ),
-      body: SafeArea(
+      body: Obx(() => LoadingOverlay(
+        progressIndicator: ProgressAppComponent(),
+        isLoading: controller.isSavingCourse.value,
+        child: SafeArea(
         child: Column(
           children: [
             Expanded(
@@ -85,6 +90,7 @@ class CareerCoursesListPage extends GetView<JobPortalController> {
           ],
         ),
       ),
+      )),
     );
   }
 }

@@ -82,9 +82,10 @@ class ListMusicsPage extends GetView<ListMusicsController> {
                                       ),
                                   itemCount: list.length,
                                   itemBuilder: (context, index) {
+                                    MediaModel data = list[index];
                                     return CardMusic(
-                                      data: list[index],
-                                      onPressed: (data) {
+                                      data: data,
+                                      onPressed: () {
                                         controller.toPlayer(context, data);
                                       },
                                     );

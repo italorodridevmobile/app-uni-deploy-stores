@@ -10,6 +10,7 @@ import '../../../../../data/models/collaborator/media.model.dart';
 import '../../../../../data/models/collaborator/notice_resumed.model.dart';
 import '../../../../../routers/app_routers.dart';
 import '../../../../../services/config.service.dart';
+import '../../../../../services/feed_notices.service.dart';
 import '../../../../utils/components/alerts/info_list_clear_app.component.dart';
 import '../../../../utils/components/button_app.component.dart';
 import '../../../../utils/components/carrousel_image_app.component.dart';
@@ -21,8 +22,7 @@ import 'components/card_music.dart';
 import 'components/card_notice.dart';
 
 class LibraryPage extends GetView<LibraryController> {
-  bool hiddenToolbar = false;
-  LibraryPage({super.key, required this.hiddenToolbar});
+  LibraryPage({super.key});
 
   ConfigService configService = Get.find<ConfigService>();
 
@@ -34,17 +34,17 @@ class LibraryPage extends GetView<LibraryController> {
         isLoading: controller.isLoading.value,
         progressIndicator: ProgressAppComponent(),
         child: Scaffold(
-          appBar: hiddenToolbar == false ? AppBar(
+          appBar: AppBar(
             automaticallyImplyLeading: false,
             bottom: PreferredSize(
               preferredSize: Size(double.infinity, 0),
               child: ToolbarAppComponent(
                 onPressedMenu: () {},
                 title: "Biblioteca",
-                showBackButton: false,
+                showBackButton: true,
               ),
             ),
-          ) : null,
+          ),
           body: SafeArea(
             child: RefreshIndicator(
               color: AppColor.primary,
@@ -62,7 +62,7 @@ class LibraryPage extends GetView<LibraryController> {
                             buildSectionNotices(),
                             buildSectionMovies(),
                             buildSectionMusic(),
-                            SizedBox(height: 30)
+                            SizedBox(height: 30),
                           ],
                         );
                 }),
@@ -93,10 +93,21 @@ class LibraryPage extends GetView<LibraryController> {
                       scrollDirection: Axis.horizontal,
                       itemCount: list.length,
                       itemBuilder: (context, index) {
+                        NoticeResumedModel data = list[index];
                         return Row(
                           children: [
                             SizedBox(width: index > 0 ? 10 : 30),
-                            CardNotice(data: list[index]),
+                            CardNotice(
+                              data: data,
+                              onPressed: () {
+                                Get.toNamed(
+                                  RoutesApp.DETALHES_NOTICIA,
+                                  arguments: {"idNotice": data.id},
+                                );
+                                Get.find<FeedNoticeService>()
+                                    .addPointsWatchNotices(id: data.id);
+                              },
+                            ),
                             if (index == (list.length - 1)) SizedBox(width: 30),
                           ],
                         );
@@ -198,12 +209,13 @@ class LibraryPage extends GetView<LibraryController> {
                       scrollDirection: Axis.horizontal,
                       itemCount: list.length,
                       itemBuilder: (context, index) {
+                        MediaModel data = list[index];
                         return Row(
                           children: [
                             SizedBox(width: index > 0 ? 10 : 30),
                             CardMusic(
                               data: list[index],
-                              onPressed: (data) {
+                              onPressed: () {
                                 controller.toPlayer(context, data);
                               },
                             ),
@@ -297,6 +309,9 @@ class LibraryPage extends GetView<LibraryController> {
                         Get.toNamed(
                           RoutesApp.DETALHES_GALERIAS,
                           arguments: {"idGallery": list[index].id},
+                        );
+                        Get.find<FeedNoticeService>().addPointsWatchNotices(
+                          id: list[index].id,
                         );
                       },
                     ),

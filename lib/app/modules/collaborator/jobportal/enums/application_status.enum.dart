@@ -3,25 +3,25 @@ import 'package:flutter/material.dart';
 import '../../../../config/colors/colors.dart';
 
 enum ApplicationStatusEnum {
-  enviada(0, 'ENVIADA', 'Candidatura enviada', AppColor.info),
-  recebidaRH(1, 'RECEBIDA_RH', 'Recebida pelo RH', AppColor.info),
-  emAnalise(2, 'EM_ANALISE', 'Em análise', AppColor.warning),
+  enviada(0, 'SUBMITTED', 'Candidatura enviada', AppColor.info),
+  recebidaRH(1, 'RECEIVED', 'Recebida pelo RH', AppColor.info),
+  emAnalise(2, 'UNDER_REVIEW', 'Em análise', AppColor.warning),
   selecionadoProcesso(
     3,
-    'SELECIONADO_PROCESSO',
+    'SELECTED_FOR_PROCESS',
     'Selecionado para processo',
     AppColor.warning,
   ),
-  entrevista(4, 'ENTREVISTA', 'Entrevista', AppColor.warning),
+  entrevista(4, 'INTERVIEW', 'Entrevista', AppColor.warning),
   aguardandoResultado(
     5,
-    'AGUARDANDO_RESULTADO',
+    'WAITING_RESULT',
     'Aguardando resultado',
     AppColor.warning,
   ),
-  aprovado(6, 'APROVADO', 'Aprovado', AppColor.success),
-  naoSelecionado(6, 'NAO_SELECIONADO', 'Não selecionado', AppColor.danger),
-  vagaCancelada(6, 'VAGA_CANCELADA', 'Vaga cancelada', AppColor.danger);
+  aprovado(6, 'APPROVED', 'Aprovado', AppColor.success),
+  naoSelecionado(6, 'NOT_SELECTED', 'Não selecionado', AppColor.danger),
+  vagaCancelada(6, 'CANCELLED', 'Vaga cancelada', AppColor.danger);
 
   /// Ordem cronológica esperada dentro da timeline do processo seletivo.
   final int order;

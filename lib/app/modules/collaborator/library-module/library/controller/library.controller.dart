@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,7 +26,7 @@ class LibraryController extends GetxController {
   ValueNotifier<List<GalleryResumedModel>> listGalleryPhotos = ValueNotifier([]);
   RxBool isLoading = false.obs;
   late final PageController pageController;
-  int _currentPage = 0;
+  Timer? _autoPlayTimer;
 
   int currentPageNews = 1;
   int totalPagesNews = 0;
@@ -32,7 +34,7 @@ class LibraryController extends GetxController {
 
   @override
   void onInit() {
-     pageController = PageController();
+    pageController = PageController();
     _startAutoPlay();
     loadData();
     super.onInit();
@@ -40,25 +42,24 @@ class LibraryController extends GetxController {
 
   @override
   void onClose() {
+    _autoPlayTimer?.cancel();
     pageController.dispose();
     super.onClose();
   }
 
   void _startAutoPlay() {
-    Future.delayed(const Duration(seconds: 5), () {
-      _currentPage++;
-
-      if (_currentPage >= listGalleryPhotos.value.length) {
-        _currentPage = 0;
+    _autoPlayTimer?.cancel();
+    _autoPlayTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (!pageController.hasClients || listGalleryPhotos.value.length <= 1) {
+        return;
       }
 
-      pageController.animateToPage(
-        _currentPage,
+      // Avança de forma relativa: o carrossel é infinito e trata o
+      // "wrap-around" da última para a primeira imagem sozinho.
+      pageController.nextPage(
         duration: const Duration(milliseconds: 600),
         curve: Curves.easeInOut,
       );
-
-      _startAutoPlay(); // loop infinito
     });
   }
 

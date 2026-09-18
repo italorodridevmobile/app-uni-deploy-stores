@@ -14,43 +14,40 @@ import '../../../../data/models/jobportal/language.model.dart';
 import '../../../../data/models/jobportal/professional_experience.model.dart';
 import '../../../../data/models/jobportal/recommended_job.model.dart';
 import '../../../../data/models/jobportal/skill.model.dart';
-import '../../../../data/mocks/jobportal/jobportal_mock.datasource.dart';
 import '../../../../data/repository/jobportal/job_portal.repository.dart';
 import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../../services/profile.service.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../../../utils/extensions/form_validators.dart';
+import '../constants/jobportal_suggestions.dart';
 import '../enums/education_status.enum.dart';
 import '../enums/interest_type.enum.dart';
 import '../enums/job_modality.enum.dart';
 import '../enums/job_type.enum.dart';
 import '../enums/language_level.enum.dart';
 
-/// Controller único do módulo Portal de Carreira e Talentos Internos.
-///
-/// Segue o mesmo padrão de gerenciamento de estado já usado no restante do
-/// app (GetxController + ValueNotifier/RxBool), sem introduzir nenhuma nova
-/// tecnologia. Toda a comunicação com dados passa pelo [JobPortalRepository]
-/// — o controller nunca acessa mocks diretamente.
 class JobPortalController extends GetxController {
   final JobPortalRepository repo = JobPortalRepository();
 
   ProfileService get profileService => Get.find<ProfileService>();
 
-  // ---------------------------------------------------------------------
-  // Listas de apoio (mockadas, isoladas em camada própria)
-  // ---------------------------------------------------------------------
-  List<String> get areasInteresseSugeridas =>
-      JobPortalMockDataSource.areasInteresseSugeridas;
-  List<String> get cargosDesejadosSugeridos =>
-      JobPortalMockDataSource.cargosDesejadosSugeridos;
-  List<String> get competenciasSugeridas =>
-      JobPortalMockDataSource.competenciasSugeridas;
+  /// Sugestões de "Meus Interesses" — cadastráveis no painel admin
+  /// (`/api/admin/career/interest-options`). Os notifiers começam com o
+  /// fallback estático de [JobPortalSuggestions] e são substituídos pelo
+  /// catálogo do backend assim que [loadInterestOptions] retorna; se a
+  /// chamada falhar, o fallback permanece.
+  final ValueNotifier<List<String>> interestAreaOptions = ValueNotifier(
+    JobPortalSuggestions.areasInteresse,
+  );
+  final ValueNotifier<List<String>> desiredPositionOptions = ValueNotifier(
+    JobPortalSuggestions.cargosDesejados,
+  );
 
-  // ---------------------------------------------------------------------
-  // Vagas
-  // ---------------------------------------------------------------------
+  List<String> get areasInteresseSugeridas => interestAreaOptions.value;
+  List<String> get cargosDesejadosSugeridos => desiredPositionOptions.value;
+  List<String> get competenciasSugeridas => JobPortalSuggestions.competencias;
+
   final ValueNotifier<List<InternalJobModel>> jobs = ValueNotifier([]);
   final ValueNotifier<List<InternalJobModel>> filteredJobs = ValueNotifier([]);
   final ValueNotifier<List<RecommendedJobModel>> recommendedJobs =
@@ -65,7 +62,6 @@ class JobPortalController extends GetxController {
   final RxBool errorJobs = false.obs;
   final RxBool errorJobDetails = false.obs;
 
-  // Busca e filtros do Portal de Vagas
   final TextEditingController editSearchCtrl = TextEditingController();
   final ValueNotifier<String?> filterArea = ValueNotifier(null);
   final ValueNotifier<String?> filterSetor = ValueNotifier(null);
@@ -74,20 +70,24 @@ class JobPortalController extends GetxController {
   final ValueNotifier<JobTypeEnum?> filterTipo = ValueNotifier(null);
   final ValueNotifier<bool> onlyCompatible = ValueNotifier(false);
 
-  List<String> get availableAreas => _distinctValues(jobs.value.map((e) => e.area));
+  List<String> get availableAreas =>
+      _distinctValues(jobs.value.map((e) => e.area));
   List<String> get availableSetores =>
       _distinctValues(jobs.value.map((e) => e.setor));
   List<String> get availableUnidades =>
       _distinctValues(jobs.value.map((e) => e.unidade));
 
-  // ---------------------------------------------------------------------
-  // Perfil profissional (currículo interno)
-  // ---------------------------------------------------------------------
-  final ValueNotifier<CareerProfileModel?> careerProfile = ValueNotifier(
-    null,
-  );
+  final ValueNotifier<CareerProfileModel?> careerProfile = ValueNotifier(null);
   final RxBool isLoadingCareerProfile = false.obs;
   final RxBool errorCareerProfile = false.obs;
+  final RxBool isSavingProfile = false.obs;
+  final RxBool isSavingExperience = false.obs;
+  final RxBool isSavingEducation = false.obs;
+  final RxBool isSavingCourse = false.obs;
+  final RxBool isSavingSkill = false.obs;
+  final RxBool isSavingLanguage = false.obs;
+  final RxBool isSavingInterests = false.obs;
+  final RxBool isConfirmingApplication = false.obs;
   final ValueNotifier<String?> errorPersonalDataForm = ValueNotifier(null);
 
   final TextEditingController editNomeCtrl = TextEditingController();
@@ -105,7 +105,24 @@ class JobPortalController extends GetxController {
   bool get hasCareerProfile =>
       careerProfile.value != null && careerProfile.value!.hasPersonalDataFilled;
 
-  // Experiência profissional
+  /// Bloqueia o acesso às demais seções (experiências, formações, cursos,
+  /// competências, idiomas, interesses de carreira etc.) até que os dados
+  /// pessoais do currículo interno tenham sido preenchidos. Retorna `true`
+  /// quando o acesso é permitido; caso contrário, redireciona o usuário para
+  /// o formulário de dados pessoais e retorna `false`.
+  bool ensureCareerProfileCompleted() {
+    if (hasCareerProfile) return true;
+
+    if (Get.context != null) {
+      SnackbarAppComponent.show(
+        Get.context!,
+        text: 'Preencha primeiro os dados do seu currículo para continuar.',
+      );
+    }
+    Get.toNamed(RoutesApp.JOBPORTAL_PROFILE_PERSONAL_FORM);
+    return false;
+  }
+
   final ValueNotifier<String?> errorExperienceForm = ValueNotifier(null);
   final TextEditingController editExpEmpresaCtrl = TextEditingController();
   final TextEditingController editExpCargoCtrl = TextEditingController();
@@ -118,7 +135,6 @@ class JobPortalController extends GetxController {
   String? _editingExperienceId;
   bool get isEditingExperience => _editingExperienceId != null;
 
-  // Formação acadêmica
   final ValueNotifier<String?> errorEducationForm = ValueNotifier(null);
   final TextEditingController editEduInstituicaoCtrl = TextEditingController();
   final TextEditingController editEduCursoCtrl = TextEditingController();
@@ -131,7 +147,6 @@ class JobPortalController extends GetxController {
   String? _editingEducationId;
   bool get isEditingEducation => _editingEducationId != null;
 
-  // Cursos e certificações
   final ValueNotifier<String?> errorCourseForm = ValueNotifier(null);
   final TextEditingController editCourseNomeCtrl = TextEditingController();
   final TextEditingController editCourseInstituicaoCtrl =
@@ -144,18 +159,13 @@ class JobPortalController extends GetxController {
   String? _editingCourseId;
   bool get isEditingCourse => _editingCourseId != null;
 
-  // Competências
   final TextEditingController editSkillCtrl = TextEditingController();
 
-  // Idiomas
   final TextEditingController editIdiomaCtrl = TextEditingController();
   final ValueNotifier<LanguageLevelEnum> idiomaNivel = ValueNotifier(
     LanguageLevelEnum.basico,
   );
 
-  // ---------------------------------------------------------------------
-  // Interesses de carreira
-  // ---------------------------------------------------------------------
   final ValueNotifier<CareerInterestModel?> careerInterests = ValueNotifier(
     null,
   );
@@ -163,19 +173,16 @@ class JobPortalController extends GetxController {
   final ValueNotifier<List<String>> selectedInterestAreas = ValueNotifier([]);
   final ValueNotifier<List<DesiredPositionModel>> desiredPositions =
       ValueNotifier([]);
-  final TextEditingController editDesiredPositionCtrl = TextEditingController();
   final ValueNotifier<bool> openToOpportunities = ValueNotifier(true);
   final ValueNotifier<bool> wantSuggestions = ValueNotifier(true);
   final TextEditingController editCareerGoalsCtrl = TextEditingController();
 
-  // ---------------------------------------------------------------------
-  // Candidaturas
-  // ---------------------------------------------------------------------
   final ValueNotifier<List<JobApplicationModel>> applications = ValueNotifier(
     [],
   );
-  final ValueNotifier<JobApplicationModel?> selectedApplication =
-      ValueNotifier(null);
+  final ValueNotifier<JobApplicationModel?> selectedApplication = ValueNotifier(
+    null,
+  );
   final RxBool isLoadingApplications = false.obs;
   final RxBool errorApplications = false.obs;
   final RxBool isLoadingApplicationDetails = false.obs;
@@ -184,7 +191,6 @@ class JobPortalController extends GetxController {
     null,
   );
 
-  // Oportunidades futuras / banco de talentos
   final ValueNotifier<List<FutureOpportunityInterestModel>>
   futureOpportunities = ValueNotifier([]);
   final RxBool isLoadingFutureOpportunities = false.obs;
@@ -195,6 +201,7 @@ class JobPortalController extends GetxController {
     loadRecommendedJobs();
     loadCareerProfile();
     loadCareerInterests();
+    loadInterestOptions();
     loadApplications();
     loadFutureOpportunities();
     super.onInit();
@@ -227,14 +234,10 @@ class JobPortalController extends GetxController {
     editCourseLinkCtrl.dispose();
     editSkillCtrl.dispose();
     editIdiomaCtrl.dispose();
-    editDesiredPositionCtrl.dispose();
     editCareerGoalsCtrl.dispose();
     super.onClose();
   }
 
-  // ---------------------------------------------------------------------
-  // Vagas
-  // ---------------------------------------------------------------------
   Future<void> loadJobs() async {
     isLoadingJobs.value = true;
     errorJobs.value = false;
@@ -243,7 +246,7 @@ class JobPortalController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (message) {
-          final list = (res.body as List)
+          final list = ((res.body['content'] ?? []) as List)
               .map((e) => InternalJobModel.fromJson(e))
               .toList();
           jobs.value = list;
@@ -264,15 +267,11 @@ class JobPortalController extends GetxController {
     isLoadingRecommendedJobs.value = true;
     try {
       final res = await repo.getRecommendedJobs();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          recommendedJobs.value = (res.body as List)
-              .map((e) => RecommendedJobModel.fromJson(e))
-              .toList();
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        recommendedJobs.value = ((res.body['content'] ?? []) as List)
+            .map((e) => RecommendedJobModel.fromJson(e))
+            .toList();
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingRecommendedJobs.value = false;
@@ -314,13 +313,15 @@ class JobPortalController extends GetxController {
           (job.area ?? '').toLowerCase().contains(q) ||
           (job.setor ?? '').toLowerCase().contains(q);
 
-      final matchesArea = filterArea.value == null || job.area == filterArea.value;
+      final matchesArea =
+          filterArea.value == null || job.area == filterArea.value;
       final matchesSetor =
           filterSetor.value == null || job.setor == filterSetor.value;
       final matchesUnidade =
           filterUnidade.value == null || job.unidade == filterUnidade.value;
       final matchesModalidade =
-          filterModalidade.value == null || job.modalidade == filterModalidade.value;
+          filterModalidade.value == null ||
+          job.modalidade == filterModalidade.value;
       final matchesTipo =
           filterTipo.value == null || job.tipoVaga == filterTipo.value;
       final matchesCompatible =
@@ -349,9 +350,6 @@ class JobPortalController extends GetxController {
   bool isJobCompatible(String? jobId) =>
       recommendedJobs.value.any((e) => e.job.id == jobId);
 
-  // ---------------------------------------------------------------------
-  // Perfil profissional
-  // ---------------------------------------------------------------------
   Future<void> loadCareerProfile() async {
     isLoadingCareerProfile.value = true;
     errorCareerProfile.value = false;
@@ -360,13 +358,11 @@ class JobPortalController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (message) {
-          if (res.body != null) {
-            careerProfile.value = CareerProfileModel.fromJson(res.body);
-            _fillPersonalDataForm(careerProfile.value!);
-          } else {
-            careerProfile.value = null;
-            _prefillPersonalDataFromAuthenticatedProfile();
-          }
+          careerProfile.value = res.body != null
+              ? CareerProfileModel.fromJson(res.body)
+              : CareerProfileModel();
+          _applyIdentityFromAuthProfile();
+          _fillPersonalDataForm(careerProfile.value!);
         },
         (error) {
           errorCareerProfile.value = true;
@@ -374,26 +370,30 @@ class JobPortalController extends GetxController {
       );
     } catch (_) {
       errorCareerProfile.value = true;
+      isLoadingCareerProfile.value = false;
     } finally {
       isLoadingCareerProfile.value = false;
     }
   }
 
-  void _prefillPersonalDataFromAuthenticatedProfile() {
-    final profile = profileService.dataProfile.value;
-    if (profile == null) return;
-    editNomeCtrl.text = profile.nomeCompleto ?? '';
-    editTelefoneCtrl.text = profile.telefone ?? '';
-    editCidadeCtrl.text = profile.cidade ?? '';
-    editEstadoCtrl.text = profile.estado ?? '';
+  void _applyIdentityFromAuthProfile() {
+    final p = profileService.dataProfile.value;
+    final name = p?.nomeCompleto ?? '';
+    final email = (p?.codUsuario != null && p!.codUsuario!.isNotEmpty)
+        ? '${p.codUsuario}@unimedjp.com.br'
+        : '';
+    careerProfile.value
+      ?..nomeCompleto = name
+      ..email = email;
+    editNomeCtrl.text = name;
+    editEmailCtrl.text = email;
   }
 
   void _fillPersonalDataForm(CareerProfileModel profile) {
-    editNomeCtrl.text = profile.nomeCompleto ?? '';
-    editEmailCtrl.text = profile.email ?? '';
-    editTelefoneCtrl.text = profile.telefone ?? '';
-    editCidadeCtrl.text = profile.cidade ?? '';
-    editEstadoCtrl.text = profile.estado ?? '';
+    final auth = profileService.dataProfile.value;
+    editTelefoneCtrl.text = profile.telefone ?? auth?.telefone ?? '';
+    editCidadeCtrl.text = profile.cidade ?? auth?.cidade ?? '';
+    editEstadoCtrl.text = profile.estado ?? auth?.estado ?? '';
     editLinkedinCtrl.text = profile.linkedin ?? '';
     editPortfolioCtrl.text = profile.portfolio ?? '';
     editGithubCtrl.text = profile.github ?? '';
@@ -402,14 +402,6 @@ class JobPortalController extends GetxController {
   }
 
   bool validatePersonalData() {
-    if (!FormValidators.isRequired(editNomeCtrl.text)) {
-      errorPersonalDataForm.value = 'Informe seu nome completo';
-      return false;
-    }
-    if (!FormValidators.isValidEmail(editEmailCtrl.text)) {
-      errorPersonalDataForm.value = 'Informe um e-mail válido';
-      return false;
-    }
     if (!FormValidators.isValidPhone(editTelefoneCtrl.text)) {
       errorPersonalDataForm.value = 'Informe um telefone válido';
       return false;
@@ -434,42 +426,54 @@ class JobPortalController extends GetxController {
   Future<bool> saveCareerProfile() async {
     if (!validatePersonalData()) return false;
 
-    final updated = _cloneProfile(careerProfile.value ?? CareerProfileModel())
-      ..nomeCompleto = editNomeCtrl.text.trim()
-      ..email = editEmailCtrl.text.trim()
-      ..telefone = editTelefoneCtrl.text.trim()
-      ..cidade = editCidadeCtrl.text.trim()
-      ..estado = editEstadoCtrl.text.trim()
-      ..linkedin = editLinkedinCtrl.text.trim()
-      ..portfolio = editPortfolioCtrl.text.trim()
-      ..github = editGithubCtrl.text.trim()
-      ..outrosLinks = editOutrosLinksCtrl.text.trim()
-      ..resumoProfissional = editResumoCtrl.text.trim();
+    final body = {
+      'professionalSummary': _nil(editResumoCtrl.text),
+      'city': _nil(editCidadeCtrl.text),
+      'state': _nil(editEstadoCtrl.text),
+      'professionalPhone': _nil(editTelefoneCtrl.text),
+      'linkedinUrl': _nil(editLinkedinCtrl.text),
+      'portfolioUrl': _nil(editPortfolioCtrl.text),
+      'githubUrl': _nil(editGithubCtrl.text),
+      'otherLinks': _nil(editOutrosLinksCtrl.text),
+    };
 
-    final res = await repo.saveCareerProfile(updated);
+    isSavingProfile.value = true;
     var success = false;
+    try {
+      final res = await repo.updateCareerProfile(body);
 
-    await AuthStatusCode.getStatus(
-      res,
-      (message) {
-        careerProfile.value = CareerProfileModel.fromJson(res.body);
-        success = true;
-      },
-      (error) async {
-        if (Get.context != null) {
-          await SnackbarAppComponent.show(Get.context!, text: error);
-        }
-      },
-    );
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          careerProfile.value = CareerProfileModel.fromJson(res.body);
+          _applyIdentityFromAuthProfile();
+          success = true;
+        },
+        (error) async {
+          _showError(error);
+        },
+      );
+    } finally {
+      isSavingProfile.value = false;
+    }
 
     return success;
   }
 
-  void _updateProfile(void Function(CareerProfileModel profile) mutate) {
-    final updated = _cloneProfile(careerProfile.value ?? CareerProfileModel());
+  void _mutateProfile(void Function(CareerProfileModel profile) mutate) {
+    final base = careerProfile.value;
+    if (base == null) return;
+    final updated = _cloneProfile(base);
     mutate(updated);
     careerProfile.value = updated;
-    repo.saveCareerProfile(updated);
+  }
+
+  String? _nil(String value) => value.trim().isEmpty ? null : value.trim();
+
+  void _showError(String message) {
+    if (Get.context != null) {
+      SnackbarAppComponent.show(Get.context!, text: message);
+    }
   }
 
   CareerProfileModel _cloneProfile(CareerProfileModel p) {
@@ -492,7 +496,6 @@ class JobPortalController extends GetxController {
     );
   }
 
-  // Experiência profissional -------------------------------------------
   void startAddExperience() {
     _editingExperienceId = null;
     editExpEmpresaCtrl.clear();
@@ -550,7 +553,8 @@ class JobPortalController extends GetxController {
           start: expDataInicial.value,
           end: expDataFinal.value,
         )) {
-      errorExperienceForm.value = 'A data final não pode ser anterior à inicial';
+      errorExperienceForm.value =
+          'A data final não pode ser anterior à inicial';
       return false;
     }
     if (!FormValidators.isRequired(editExpAtividadesCtrl.text)) {
@@ -561,53 +565,73 @@ class JobPortalController extends GetxController {
     return true;
   }
 
-  void addExperience() => _saveExperience();
+  Future<bool> addExperience() => saveExperience();
 
-  void updateExperience() => _saveExperience();
+  Future<bool> updateExperience() => saveExperience();
 
-  void _saveExperience() {
-    if (!validateExperienceForm()) return;
+  Future<bool> saveExperience() async {
+    if (!validateExperienceForm()) return false;
 
-    final id = _editingExperienceId ?? _generateId();
-    final exp = ProfessionalExperienceModel(
-      id: id,
-      empresa: editExpEmpresaCtrl.text.trim(),
-      cargo: editExpCargoCtrl.text.trim(),
-      area: editExpAreaCtrl.text.trim(),
-      dataInicial: _formatDate(expDataInicial.value!),
-      dataFinal: expTrabalhoAtualmente.value
+    final body = {
+      'company': editExpEmpresaCtrl.text.trim(),
+      'position': editExpCargoCtrl.text.trim(),
+      'area': editExpAreaCtrl.text.trim(),
+      'startDate': _formatDate(expDataInicial.value!),
+      'endDate': expTrabalhoAtualmente.value
           ? null
           : (expDataFinal.value != null
                 ? _formatDate(expDataFinal.value!)
                 : null),
-      trabalhoAtualmente: expTrabalhoAtualmente.value,
-      principaisAtividades: editExpAtividadesCtrl.text.trim(),
-      principaisResultados: editExpResultadosCtrl.text.trim().isEmpty
-          ? null
-          : editExpResultadosCtrl.text.trim(),
-    );
+      'current': expTrabalhoAtualmente.value,
+      'description': editExpAtividadesCtrl.text.trim(),
+      'mainResults': _nil(editExpResultadosCtrl.text),
+    };
 
-    _updateProfile((p) {
-      final list = [...p.experiencias];
-      final index = list.indexWhere((e) => e.id == id);
-      if (index != -1) {
-        list[index] = exp;
-      } else {
-        list.insert(0, exp);
-      }
-      p.experiencias = list;
-    });
+    isSavingExperience.value = true;
+    var ok = false;
+    try {
+      final res = _editingExperienceId == null
+          ? await repo.addExperience(body)
+          : await repo.updateExperience(_editingExperienceId!, body);
 
-    resetExperienceForm();
+      await AuthStatusCode.getStatus(res, (_) {
+        final saved = ProfessionalExperienceModel.fromJson(res.body);
+        _mutateProfile((p) {
+          final list = [...p.experiencias];
+          final i = list.indexWhere((e) => e.id == saved.id);
+          if (i != -1) {
+            list[i] = saved;
+          } else {
+            list.insert(0, saved);
+          }
+          p.experiencias = list;
+        });
+        resetExperienceForm();
+        ok = true;
+      }, (err) => _showError(err));
+    } finally {
+      isSavingExperience.value = false;
+    }
+    return ok;
   }
 
-  void removeExperience(String id) {
-    _updateProfile((p) {
-      p.experiencias = p.experiencias.where((e) => e.id != id).toList();
-    });
+  Future<void> removeExperience(String id) async {
+    isSavingExperience.value = true;
+    try {
+      final res = await repo.deleteExperience(id);
+      await AuthStatusCode.getStatus(
+        res,
+        (_) => _mutateProfile(
+          (p) =>
+              p.experiencias = p.experiencias.where((e) => e.id != id).toList(),
+        ),
+        (err) => _showError(err),
+      );
+    } finally {
+      isSavingExperience.value = false;
+    }
   }
 
-  // Formação acadêmica ---------------------------------------------------
   void startAddEducation() {
     _editingEducationId = null;
     editEduInstituicaoCtrl.clear();
@@ -662,47 +686,68 @@ class JobPortalController extends GetxController {
     return true;
   }
 
-  void addEducation() => _saveEducation();
+  Future<bool> addEducation() => saveEducation();
 
-  void updateEducation() => _saveEducation();
+  Future<bool> updateEducation() => saveEducation();
 
-  void _saveEducation() {
-    if (!validateEducationForm()) return;
+  Future<bool> saveEducation() async {
+    if (!validateEducationForm()) return false;
 
-    final id = _editingEducationId ?? _generateId();
-    final edu = EducationModel(
-      id: id,
-      instituicao: editEduInstituicaoCtrl.text.trim(),
-      curso: editEduCursoCtrl.text.trim(),
-      grauFormacao: editEduGrauCtrl.text.trim(),
-      dataInicial: _formatDate(eduDataInicial.value!),
-      dataFinal: eduDataFinal.value != null
+    final body = {
+      'institution': editEduInstituicaoCtrl.text.trim(),
+      'course': editEduCursoCtrl.text.trim(),
+      'degree': editEduGrauCtrl.text.trim(),
+      'startDate': _formatDate(eduDataInicial.value!),
+      'endDate': eduDataFinal.value != null
           ? _formatDate(eduDataFinal.value!)
           : null,
-      situacao: eduSituacao.value,
-    );
+      'status': eduSituacao.value.key,
+    };
 
-    _updateProfile((p) {
-      final list = [...p.formacoes];
-      final index = list.indexWhere((e) => e.id == id);
-      if (index != -1) {
-        list[index] = edu;
-      } else {
-        list.insert(0, edu);
-      }
-      p.formacoes = list;
-    });
+    isSavingEducation.value = true;
+    var ok = false;
+    try {
+      final res = _editingEducationId == null
+          ? await repo.addEducation(body)
+          : await repo.updateEducation(_editingEducationId!, body);
 
-    resetEducationForm();
+      await AuthStatusCode.getStatus(res, (_) {
+        final saved = EducationModel.fromJson(res.body);
+        _mutateProfile((p) {
+          final list = [...p.formacoes];
+          final i = list.indexWhere((e) => e.id == saved.id);
+          if (i != -1) {
+            list[i] = saved;
+          } else {
+            list.insert(0, saved);
+          }
+          p.formacoes = list;
+        });
+        resetEducationForm();
+        ok = true;
+      }, (err) => _showError(err));
+    } finally {
+      isSavingEducation.value = false;
+    }
+    return ok;
   }
 
-  void removeEducation(String id) {
-    _updateProfile((p) {
-      p.formacoes = p.formacoes.where((e) => e.id != id).toList();
-    });
+  Future<void> removeEducation(String id) async {
+    isSavingEducation.value = true;
+    try {
+      final res = await repo.deleteEducation(id);
+      await AuthStatusCode.getStatus(
+        res,
+        (_) => _mutateProfile(
+          (p) => p.formacoes = p.formacoes.where((e) => e.id != id).toList(),
+        ),
+        (err) => _showError(err),
+      );
+    } finally {
+      isSavingEducation.value = false;
+    }
   }
 
-  // Cursos e certificações ------------------------------------------------
   void startAddCourse() {
     _editingCourseId = null;
     editCourseNomeCtrl.clear();
@@ -749,123 +794,193 @@ class JobPortalController extends GetxController {
     return true;
   }
 
-  void addCourse() => _saveCourse();
+  Future<bool> addCourse() => saveCourse();
 
-  void updateCourse() => _saveCourse();
+  Future<bool> updateCourse() => saveCourse();
 
-  void _saveCourse() {
-    if (!validateCourseForm()) return;
+  Future<bool> saveCourse() async {
+    if (!validateCourseForm()) return false;
 
-    final id = _editingCourseId ?? _generateId();
-    final course = CourseModel(
-      id: id,
-      nome: editCourseNomeCtrl.text.trim(),
-      instituicao: editCourseInstituicaoCtrl.text.trim(),
-      data: _formatDate(courseData.value!),
-      cargaHoraria: int.tryParse(editCourseCargaHorariaCtrl.text.trim()),
-      link: editCourseLinkCtrl.text.trim().isEmpty
-          ? null
-          : editCourseLinkCtrl.text.trim(),
-      possuiCertificado: coursePossuiCertificado.value,
-    );
+    final body = {
+      'name': editCourseNomeCtrl.text.trim(),
+      'institution': _nil(editCourseInstituicaoCtrl.text),
+      'completionDate': _formatDate(courseData.value!),
+      'workloadHours': int.tryParse(editCourseCargaHorariaCtrl.text.trim()),
+      'url': _nil(editCourseLinkCtrl.text),
+      'type': coursePossuiCertificado.value ? 'CERTIFICATION' : 'COURSE',
+    };
 
-    _updateProfile((p) {
-      final list = [...p.cursos];
-      final index = list.indexWhere((e) => e.id == id);
-      if (index != -1) {
-        list[index] = course;
-      } else {
-        list.insert(0, course);
-      }
-      p.cursos = list;
-    });
+    isSavingCourse.value = true;
+    var ok = false;
+    try {
+      final res = _editingCourseId == null
+          ? await repo.addCourse(body)
+          : await repo.updateCourse(_editingCourseId!, body);
 
-    resetCourseForm();
+      await AuthStatusCode.getStatus(res, (_) {
+        final saved = CourseModel.fromJson(res.body);
+        _mutateProfile((p) {
+          final list = [...p.cursos];
+          final i = list.indexWhere((e) => e.id == saved.id);
+          if (i != -1) {
+            list[i] = saved;
+          } else {
+            list.insert(0, saved);
+          }
+          p.cursos = list;
+        });
+        resetCourseForm();
+        ok = true;
+      }, (err) => _showError(err));
+    } finally {
+      isSavingCourse.value = false;
+    }
+    return ok;
   }
 
-  void removeCourse(String id) {
-    _updateProfile((p) {
-      p.cursos = p.cursos.where((e) => e.id != id).toList();
-    });
+  Future<void> removeCourse(String id) async {
+    isSavingCourse.value = true;
+    try {
+      final res = await repo.deleteCourse(id);
+      await AuthStatusCode.getStatus(
+        res,
+        (_) => _mutateProfile(
+          (p) => p.cursos = p.cursos.where((e) => e.id != id).toList(),
+        ),
+        (err) => _showError(err),
+      );
+    } finally {
+      isSavingCourse.value = false;
+    }
   }
 
-  // Competências -----------------------------------------------------------
-  void addSkill(String nome) {
+  Future<void> addSkill(String nome) async {
     final trimmed = nome.trim();
     if (trimmed.isEmpty) return;
 
     final current = careerProfile.value?.competencias ?? [];
-    final alreadyExists = current.any(
-      (e) => e.nome.toLowerCase() == trimmed.toLowerCase(),
-    );
-    if (alreadyExists) {
+    if (current.any((e) => e.nome.toLowerCase() == trimmed.toLowerCase())) {
       editSkillCtrl.clear();
       return;
     }
 
-    _updateProfile((p) {
-      p.competencias = [
-        ...p.competencias,
-        SkillModel(id: _generateId(), nome: trimmed),
-      ];
-    });
+    isSavingSkill.value = true;
+    try {
+      final res = await repo.addSkillByName({'name': trimmed});
+      await AuthStatusCode.getStatus(res, (_) {
+        final saved = SkillModel.fromJson(res.body);
+        _mutateProfile((p) {
+          if (!p.competencias.any((e) => e.id == saved.id)) {
+            p.competencias = [...p.competencias, saved];
+          }
+        });
+      }, (err) => _showError(err));
+    } finally {
+      isSavingSkill.value = false;
+    }
 
     editSkillCtrl.clear();
   }
 
-  void removeSkill(String id) {
-    _updateProfile((p) {
-      p.competencias = p.competencias.where((e) => e.id != id).toList();
-    });
+  Future<void> removeSkill(String id) async {
+    isSavingSkill.value = true;
+    try {
+      final res = await repo.deleteSkill(id);
+      await AuthStatusCode.getStatus(
+        res,
+        (_) => _mutateProfile(
+          (p) =>
+              p.competencias = p.competencias.where((e) => e.id != id).toList(),
+        ),
+        (err) => _showError(err),
+      );
+    } finally {
+      isSavingSkill.value = false;
+    }
   }
 
-  // Idiomas ------------------------------------------------------------------
-  void addLanguage() {
+  Future<void> addLanguage() async {
     final trimmed = editIdiomaCtrl.text.trim();
     if (trimmed.isEmpty) return;
 
-    _updateProfile((p) {
-      p.idiomas = [
-        ...p.idiomas,
-        LanguageModel(id: _generateId(), idioma: trimmed, nivel: idiomaNivel.value),
-      ];
-    });
-
-    editIdiomaCtrl.clear();
-    idiomaNivel.value = LanguageLevelEnum.basico;
+    isSavingLanguage.value = true;
+    try {
+      final res = await repo.addLanguage({
+        'language': trimmed,
+        'level': idiomaNivel.value.key,
+      });
+      await AuthStatusCode.getStatus(res, (_) {
+        final saved = LanguageModel.fromJson(res.body);
+        _mutateProfile((p) {
+          if (!p.idiomas.any((e) => e.id == saved.id)) {
+            p.idiomas = [...p.idiomas, saved];
+          }
+        });
+        editIdiomaCtrl.clear();
+        idiomaNivel.value = LanguageLevelEnum.basico;
+      }, (err) => _showError(err));
+    } finally {
+      isSavingLanguage.value = false;
+    }
   }
 
-  void removeLanguage(String id) {
-    _updateProfile((p) {
-      p.idiomas = p.idiomas.where((e) => e.id != id).toList();
-    });
+  Future<void> removeLanguage(String id) async {
+    isSavingLanguage.value = true;
+    try {
+      final res = await repo.deleteLanguage(id);
+      await AuthStatusCode.getStatus(
+        res,
+        (_) => _mutateProfile(
+          (p) => p.idiomas = p.idiomas.where((e) => e.id != id).toList(),
+        ),
+        (err) => _showError(err),
+      );
+    } finally {
+      isSavingLanguage.value = false;
+    }
   }
 
-  // ---------------------------------------------------------------------
-  // Interesses de carreira
-  // ---------------------------------------------------------------------
   Future<void> loadCareerInterests() async {
     isLoadingCareerInterests.value = true;
     try {
       final res = await repo.getCareerInterests();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          if (res.body != null) {
-            final interests = CareerInterestModel.fromJson(res.body);
-            careerInterests.value = interests;
-            selectedInterestAreas.value = interests.areasInteresse;
-            desiredPositions.value = interests.cargosDesejados;
-            openToOpportunities.value = interests.abertoOportunidadesInternas;
-            wantSuggestions.value = interests.desejaReceberSugestoes;
-            editCareerGoalsCtrl.text = interests.objetivosCarreira ?? '';
-          }
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        final interests = res.body != null
+            ? CareerInterestModel.fromJson(res.body)
+            : CareerInterestModel();
+        careerInterests.value = interests;
+        selectedInterestAreas.value = interests.areasInteresse;
+        desiredPositions.value = interests.cargosDesejados;
+        openToOpportunities.value = interests.abertoOportunidadesInternas;
+        wantSuggestions.value = interests.desejaReceberSugestoes;
+        editCareerGoalsCtrl.text = interests.objetivosCarreira ?? '';
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingCareerInterests.value = false;
+    }
+  }
+
+  Future<void> loadInterestOptions() async {
+    try {
+      final results = await Future.wait([
+        repo.getInterestOptions('AREA'),
+        repo.getInterestOptions('POSITION'),
+      ]);
+
+      await AuthStatusCode.getStatus(results[0], (_) {
+        final areas = (results[0].body as List?)?.cast<String>();
+        if (areas != null && areas.isNotEmpty) interestAreaOptions.value = areas;
+      }, (_) {});
+
+      await AuthStatusCode.getStatus(results[1], (_) {
+        final positions = (results[1].body as List?)?.cast<String>();
+        if (positions != null && positions.isNotEmpty) {
+          desiredPositionOptions.value = positions;
+        }
+      }, (_) {});
+    } catch (_) {
+      // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
     }
   }
 
@@ -879,64 +994,62 @@ class JobPortalController extends GetxController {
     selectedInterestAreas.value = list;
   }
 
-  void addDesiredPosition(String title) {
-    final trimmed = title.trim();
-    if (trimmed.isEmpty) return;
-
+  /// Cargos desejados agora só podem ser selecionados a partir do catálogo
+  /// cadastrado pelo RH (`desiredPositionOptions`) — sem texto livre.
+  void toggleDesiredPosition(String position) {
     final exists = desiredPositions.value.any(
-      (e) => e.titulo.toLowerCase() == trimmed.toLowerCase(),
+      (e) => e.titulo.toLowerCase() == position.toLowerCase(),
     );
     if (exists) {
-      editDesiredPositionCtrl.clear();
-      return;
+      desiredPositions.value = desiredPositions.value
+          .where((e) => e.titulo.toLowerCase() != position.toLowerCase())
+          .toList();
+    } else {
+      desiredPositions.value = [
+        ...desiredPositions.value,
+        DesiredPositionModel(id: position, titulo: position),
+      ];
     }
-
-    desiredPositions.value = [
-      ...desiredPositions.value,
-      DesiredPositionModel(id: _generateId(), titulo: trimmed),
-    ];
-    editDesiredPositionCtrl.clear();
-  }
-
-  void removeDesiredPosition(String id) {
-    desiredPositions.value = desiredPositions.value
-        .where((e) => e.id != id)
-        .toList();
   }
 
   Future<bool> saveCareerInterests() async {
-    final interests = CareerInterestModel(
-      areasInteresse: selectedInterestAreas.value,
-      cargosDesejados: desiredPositions.value,
-      abertoOportunidadesInternas: openToOpportunities.value,
-      desejaReceberSugestoes: wantSuggestions.value,
-      objetivosCarreira: editCareerGoalsCtrl.text.trim().isEmpty
-          ? null
-          : editCareerGoalsCtrl.text.trim(),
-    );
+    final body = {
+      'careerObjective': _nil(editCareerGoalsCtrl.text),
+      'openToOpportunities': openToOpportunities.value,
+      'wantsRecommendations': wantSuggestions.value,
+      'areas': selectedInterestAreas.value,
+      'sectors': careerInterests.value?.setoresInteresse ?? <String>[],
+      'desiredPositions': desiredPositions.value.map((e) => e.titulo).toList(),
+    };
 
-    final res = await repo.saveCareerInterests(interests);
+    isSavingInterests.value = true;
     var success = false;
+    try {
+      final res = await repo.updateCareerInterests(body);
 
-    await AuthStatusCode.getStatus(
-      res,
-      (message) {
-        careerInterests.value = CareerInterestModel.fromJson(res.body);
-        success = true;
-      },
-      (error) async {
-        if (Get.context != null) {
-          await SnackbarAppComponent.show(Get.context!, text: error);
-        }
-      },
-    );
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          final interests = CareerInterestModel.fromJson(res.body);
+          careerInterests.value = interests;
+          selectedInterestAreas.value = interests.areasInteresse;
+          desiredPositions.value = interests.cargosDesejados;
+          openToOpportunities.value = interests.abertoOportunidadesInternas;
+          wantSuggestions.value = interests.desejaReceberSugestoes;
+          editCareerGoalsCtrl.text = interests.objetivosCarreira ?? '';
+          success = true;
+        },
+        (error) async {
+          _showError(error);
+        },
+      );
+    } finally {
+      isSavingInterests.value = false;
+    }
 
     return success;
   }
 
-  // ---------------------------------------------------------------------
-  // Candidaturas
-  // ---------------------------------------------------------------------
   Future<void> loadApplications() async {
     isLoadingApplications.value = true;
     errorApplications.value = false;
@@ -945,7 +1058,7 @@ class JobPortalController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (message) {
-          applications.value = (res.body as List)
+          applications.value = ((res.body['content'] ?? []) as List)
               .map((e) => JobApplicationModel.fromJson(e))
               .toList();
         },
@@ -965,13 +1078,9 @@ class JobPortalController extends GetxController {
     selectedApplication.value = null;
     try {
       final res = await repo.getApplicationDetails(applicationId);
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          selectedApplication.value = JobApplicationModel.fromJson(res.body);
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        selectedApplication.value = JobApplicationModel.fromJson(res.body);
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingApplicationDetails.value = false;
@@ -981,10 +1090,6 @@ class JobPortalController extends GetxController {
   bool isJobApplied(String? jobId) =>
       applications.value.any((e) => e.job.id == jobId);
 
-  /// Ponto de entrada do fluxo de candidatura, disparado pelo botão
-  /// "Candidatar-se" na tela de detalhes da vaga. Direciona para a criação
-  /// do perfil profissional quando ele ainda não existe, ou direto para a
-  /// revisão quando o colaborador já tem currículo interno salvo.
   void applyForJob(String jobId) {
     final job =
         (selectedJobDetails.value?.job.id == jobId
@@ -1003,44 +1108,41 @@ class JobPortalController extends GetxController {
     }
   }
 
-  /// Confirma o envio da candidatura após a revisão do perfil profissional.
   Future<void> confirmApplication() async {
     final job = jobPendingApplication.value;
     if (job?.id == null) return;
 
-    final res = await repo.applyForJob(job!.id!);
+    isConfirmingApplication.value = true;
+    try {
+      final res = await repo.applyForJob(job!.id!);
 
-    await AuthStatusCode.getStatus(
-      res,
-      (message) {
-        loadApplications();
-        jobPendingApplication.value = null;
-        Get.offNamed(RoutesApp.JOBPORTAL_APPLICATION_SUCCESS);
-      },
-      (error) async {
-        if (Get.context != null) {
-          await SnackbarAppComponent.show(Get.context!, text: error);
-        }
-      },
-    );
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          loadApplications();
+          jobPendingApplication.value = null;
+          Get.offNamed(RoutesApp.JOBPORTAL_APPLICATION_SUCCESS);
+        },
+        (error) async {
+          if (Get.context != null) {
+            await SnackbarAppComponent.show(Get.context!, text: error);
+          }
+        },
+      );
+    } finally {
+      isConfirmingApplication.value = false;
+    }
   }
 
-  // ---------------------------------------------------------------------
-  // Interesse em futuras oportunidades / banco de talentos
-  // ---------------------------------------------------------------------
   Future<void> loadFutureOpportunities() async {
     isLoadingFutureOpportunities.value = true;
     try {
       final res = await repo.getFutureOpportunities();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          futureOpportunities.value = (res.body as List)
-              .map((e) => FutureOpportunityInterestModel.fromJson(e))
-              .toList();
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        futureOpportunities.value = ((res.body['content'] ?? []) as List)
+            .map((e) => FutureOpportunityInterestModel.fromJson(e))
+            .toList();
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingFutureOpportunities.value = false;
@@ -1098,20 +1200,13 @@ class JobPortalController extends GetxController {
 
   Future<void> removeFutureOpportunityInterest(String id) async {
     final res = await repo.removeFutureOpportunity(id);
-    await AuthStatusCode.getStatus(
-      res,
-      (message) {
-        futureOpportunities.value = futureOpportunities.value
-            .where((e) => e.id != id)
-            .toList();
-      },
-      (error) {},
-    );
+    await AuthStatusCode.getStatus(res, (message) {
+      futureOpportunities.value = futureOpportunities.value
+          .where((e) => e.id != id)
+          .toList();
+    }, (error) {});
   }
 
-  // ---------------------------------------------------------------------
-  // Indicadores do hub "Minha Carreira"
-  // ---------------------------------------------------------------------
   int get openJobsCount => jobs.value.where((e) => e.aberta).length;
 
   int get compatibleJobsCount => recommendedJobs.value.length;
@@ -1122,16 +1217,21 @@ class JobPortalController extends GetxController {
   int get profileCompletionPercentage =>
       careerProfile.value?.completionPercentage ?? 0;
 
-  // ---------------------------------------------------------------------
-  // Helpers
-  // ---------------------------------------------------------------------
+  /// `true` somente quando o currículo interno está 100% preenchido. Usado
+  /// para bloquear (em cinza) as telas do jobportal que não fazem parte do
+  /// próprio cadastro do currículo (vagas, candidaturas, interesses de
+  /// carreira, banco de oportunidades futuras) até que ele esteja completo.
+  bool get isCareerProfileComplete => profileCompletionPercentage == 100;
+
   List<String> _distinctValues(Iterable<String?> values) {
-    final list = values.whereType<String>().where((e) => e.isNotEmpty).toSet().toList();
+    final list = values
+        .whereType<String>()
+        .where((e) => e.isNotEmpty)
+        .toSet()
+        .toList();
     list.sort();
     return list;
   }
-
-  String _generateId() => DateTime.now().microsecondsSinceEpoch.toString();
 
   String _formatDate(DateTime date) {
     final day = date.day.toString().padLeft(2, '0');

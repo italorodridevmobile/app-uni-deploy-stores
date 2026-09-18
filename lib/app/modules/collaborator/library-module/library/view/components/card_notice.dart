@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,22 +11,17 @@ import '../../../../../utils/extensions/convert.extencion.dart';
 import '../../../../../utils/extensions/date_time_extensions.dart';
 
 class CardNotice extends StatelessWidget {
-  CardNotice({super.key, required this.data});
+  CardNotice({super.key, required this.data, required this.onPressed});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
   final NoticeResumedModel data;
+  Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Get.toNamed(
-          RoutesApp.DETALHES_NOTICIA,
-          arguments: {
-            "idNotice": data.id
-          }
-        );
+        onPressed();
       },
       child: Container(
         height: 265,
@@ -41,7 +36,8 @@ class CardNotice extends StatelessWidget {
                 color: AppColor.pantone7722C,
                 child: CachedNetworkImage(
                   filterQuality: FilterQuality.medium,
-                  imageUrl: "https://intranet.unimedjp.com.br/arquivos/fotos/${data.smallPhotoUrl}",
+                  imageUrl:
+                      "https://intranet.unimedjp.com.br/arquivos/fotos/${data.smallPhotoUrl}",
                   fit: BoxFit.cover,
                   width: double.infinity,
                   height: double.infinity,
@@ -77,15 +73,16 @@ class CardNotice extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  if (data.titleCategory != null) Text(
-                    data.titleCategory!,
-                    style: TextStyle(
-                      fontFamily: AppFont.UnimedSlab,
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.pantone382C,
-                      fontSize: 12,
+                  if (data.titleCategory != null)
+                    Text(
+                      data.titleCategory!,
+                      style: TextStyle(
+                        fontFamily: AppFont.UnimedSlab,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.pantone382C,
+                        fontSize: 12,
+                      ),
                     ),
-                  ),
                   Text(
                     data.title.toString(),
                     style: TextStyle(

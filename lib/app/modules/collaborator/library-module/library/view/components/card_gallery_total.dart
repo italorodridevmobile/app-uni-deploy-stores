@@ -1,21 +1,20 @@
 import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 import '../../../../../../config/colors/colors.dart';
 import '../../../../../../config/fonts/fonts.dart';
 import '../../../../../../data/models/collaborator/gallery_resumed.model.dart';
-import '../../../../../../routers/app_routers.dart';
 import '../../../../../utils/extensions/convert.extencion.dart';
 import '../../../../../utils/extensions/date_time_extensions.dart';
 
 class CardGalleryTotal extends StatelessWidget {
-  CardGalleryTotal({super.key, required this.data});
+  CardGalleryTotal({super.key, required this.data, required this.onPressed});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
   final GalleryResumedModel data;
+  Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +32,7 @@ class CardGalleryTotal extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
               child: InkWell(
                 onTap: () {
-                  Get.toNamed(
-                    RoutesApp.DETALHES_GALERIAS,
-                    arguments: {"idGallery": data.id},
-                  );
+                  onPressed();
                 },
                 child: CachedNetworkImage(
                   filterQuality: FilterQuality.medium,

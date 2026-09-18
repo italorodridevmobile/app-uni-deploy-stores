@@ -8,7 +8,7 @@ class CourseModel {
   int? cargaHoraria;
   String? link;
 
-  /// Indica se o curso emitiu certificação formal.
+  /// Indica se o curso emitiu certificação formal (`type == CERTIFICATION`).
   bool possuiCertificado;
 
   CourseModel({
@@ -21,24 +21,24 @@ class CourseModel {
     this.possuiCertificado = false,
   });
 
+  /// Mapeia `CareerCourseResponse` do backend `career`.
   CourseModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      nome = json['nome'],
-      instituicao = json['instituicao'],
-      data = json['data'],
-      cargaHoraria = json['cargaHoraria'],
-      link = json['link'],
-      possuiCertificado = json['possuiCertificado'] ?? false;
+    : id = '${json['id']}',
+      nome = json['name'] ?? '',
+      instituicao = json['institution'] ?? '',
+      data = json['completionDate'] ?? '',
+      cargaHoraria = json['workloadHours'],
+      link = json['url'],
+      possuiCertificado = json['type'] == 'CERTIFICATION';
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'nome': nome,
-      'instituicao': instituicao,
-      'data': data,
-      'cargaHoraria': cargaHoraria,
-      'link': link,
-      'possuiCertificado': possuiCertificado,
+      'name': nome,
+      'institution': instituicao,
+      'completionDate': data,
+      'workloadHours': cargaHoraria,
+      'url': link,
+      'type': possuiCertificado ? 'CERTIFICATION' : 'COURSE',
     };
   }
 }

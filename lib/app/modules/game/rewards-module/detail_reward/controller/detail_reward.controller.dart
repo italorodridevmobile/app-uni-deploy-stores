@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/data/models/game/historic_balance.model.dart';
 import 'package:app_colabora_unimedjp/app/data/repository/game/coins.repository.dart';
 import 'package:app_colabora_unimedjp/app/data/repository/game/reward.repository.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/alerts/snackbar_app.component.dart';
@@ -6,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../config/colors/colors.dart';
-import '../../../../../data/models/game/historic_balance.model.dart';
 import '../../../../../data/models/game/reward.model.dart';
 import '../../../../../services/coins.service.dart';
 import '../../../../utils/components/alerts/popup_app.component.dart';
@@ -15,7 +15,7 @@ class DetailRewardController extends GetxController {
   RewardRepository rewardRepo = RewardRepository();
   CoinsRepository coinsRepo = CoinsRepository();
   final CoinsService coinsService = Get.find<CoinsService>();
-  ValueNotifier<List<HistoricBalanceModel>> listPoints = ValueNotifier([]);
+  ValueNotifier<List<HistoricPurchaseModel>> listPoints = ValueNotifier([]);
 
   validRescueReward({required RewardModel reward}) async {
     if (!canRescueNow()) {

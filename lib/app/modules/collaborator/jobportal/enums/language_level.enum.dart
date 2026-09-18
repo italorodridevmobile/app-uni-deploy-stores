@@ -1,9 +1,9 @@
 enum LanguageLevelEnum {
-  basico('BASICO', 'Básico'),
-  intermediario('INTERMEDIARIO', 'Intermediário'),
-  avancado('AVANCADO', 'Avançado'),
-  fluente('FLUENTE', 'Fluente'),
-  nativo('NATIVO', 'Nativo');
+  basico('BASIC', 'Básico'),
+  intermediario('INTERMEDIATE', 'Intermediário'),
+  avancado('ADVANCED', 'Avançado'),
+  fluente('FLUENT', 'Fluente'),
+  nativo('NATIVE', 'Nativo');
 
   final String key;
   final String label;

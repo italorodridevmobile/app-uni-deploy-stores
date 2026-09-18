@@ -11,6 +11,7 @@ import '../../../utils/components/alerts/popup_app.component.dart';
 import '../../../utils/extensions/app_version_check.dart';
 import '../../../utils/extensions/secure_service.dart';
 import '../enums/login_type.enum.dart';
+import '../view/widgets/change_password.sheet.dart';
 
 class LoginController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -111,8 +112,32 @@ class LoginController extends GetxController
         : await authService.authenticate(model);
 
     if (res.statusCode == 200 || res.statusCode == 201) {
-      await authService.validLogin(userName, password);
+      var effectivePassword = password;
+
+      if (selectedLoginType == LoginTypeEnum.COOPERADO &&
+          authService.mustChangeCoopPassword) {
+        setLoading(false);
+
+        final newPassword = await ChangePasswordSheet.show(
+          Get.context!,
+          username: userName.toLowerCase(),
+          currentPassword: password,
+        );
+
+        if (newPassword == null) {
+          await authService.clearSession();
+          return;
+        }
+
+        effectivePassword = newPassword;
+        setLoading(true);
+      }
+
+      await authService.validLogin(userName, effectivePassword);
       resetForm();
+    } else if (res.statusCode == 503) {
+      setLoading(false);
+      errorEvent.value = 'Aplicativo em manutenção, volte mais tarde.';
     } else {
       setLoading(false);
       if (res.statusCode == null) {

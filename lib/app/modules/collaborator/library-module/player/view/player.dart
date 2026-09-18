@@ -13,10 +13,10 @@ import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 import '../../../../../data/models/collaborator/media.model.dart';
 import '../../../../../services/player.services.dart';
-import '../../../../utils/components/toolbars/toolbar_app.component.dart';
-import '../../library/enums/type_midia_enum.dart';
 import '../../../../utils/components/alerts/popup_double_app.component.dart';
+import '../../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../../../../utils/extensions/convert.extencion.dart';
+import '../../library/enums/type_midia_enum.dart';
 import 'components/iframe_yt.dart';
 
 const blackDegrade = Color.fromARGB(225, 0, 0, 0);
@@ -37,7 +37,7 @@ class _PlayerPageState extends State<PlayerPage> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false, // impede fechar o app diretamente
+      canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (!didPop) {
           playerService.backAndStop();
@@ -149,6 +149,9 @@ class _PlayerPageState extends State<PlayerPage> {
                                 },
                                 onReady: () {},
                                 onEnded: () {
+                                  playerService.addPointsWatchMovie(
+                                    dataMedia: dataMedia,
+                                  );
                                   playerService.stop();
                                   playerService.setPortrait();
                                 },

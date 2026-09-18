@@ -68,31 +68,6 @@ class _IframeYTState extends State<IframeYT> {
   }
 
   void listener() {
-    /*
-
-      /// Indica o estado quando o player não está carregado com nenhum vídeo.
-      unknown,
-
-      /// Indica o estado quando o player carrega o primeiro vídeo.
-      unStarted,
-
-      /// Indica o estado quando o player terminou de reproduzir um vídeo.
-      ended,
-
-      /// Indica o estado quando o player está reproduzindo vídeo.
-      playing,
-
-      /// Indica o estado quando o player está em pausa.
-      paused,
-
-      /// Indica o estado quando o player está armazenando dados (buffer) da internet.
-      buffering,
-
-      /// Indica o estado quando o player carrega o vídeo e está pronto para ser reproduzido.
-      cued,
-
-
-    */
     PlayerState playerState = _controller.value.playerState;
     isLoading.value = true;
     if (playerState == PlayerState.unknown) {

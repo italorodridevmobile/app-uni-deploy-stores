@@ -50,7 +50,7 @@ class _IntroAppModalState extends State<IntroAppModal> {
       logo: "logo_alt_green_2.png",
       title: "Prepare-se para o seu futuro",
       description:
-          "No Colabora, você pode adicionar seus certificados e conquistas. Essas informações nos ajudam a identificar e oferecer futuras oportunidades para você.",
+          "No Colabora, você pode criar seu perfil profissional. Essas informações nos ajudam a identificar e oferecer futuras oportunidades para você.",
     ),
     ItemData(
       color: Colors.white,
@@ -80,9 +80,9 @@ class _IntroAppModalState extends State<IntroAppModal> {
       color: Colors.white,
       colorTheme: AppColor.pantone7722C,
       logo: "logo_alt_green_2.png",
-      title: "Biblioteca",
+      title: "Feed de notícias",
       description:
-          "Seu espaço para ler notícias, assistir a podcasts e videocasts dos nossos especialistas, além de acessar a galeria de fotos e os destaques do mês.",
+          "Acumule pontos acompanhando notícias e assistindo os conteúdos da Unimed JP.",
     ),
     ItemData(
       color: AppColor.success.shade100,

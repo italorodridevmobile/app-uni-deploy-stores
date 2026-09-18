@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_loader_flutter/image_loader_flutter.dart';
@@ -9,18 +10,17 @@ import '../../../../../../data/models/collaborator/media.model.dart';
 import '../../../../../utils/extensions/convert.extencion.dart';
 
 class CardMusic extends StatelessWidget {
-  CardMusic({super.key, required this.onPressed, required this.data});
+  CardMusic({super.key, required this.data, required this.onPressed});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
-  final Function onPressed;
   final MediaModel data;
+  final Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        onPressed(data);
+        onPressed();
       },
       child: Container(
         height: 147,
@@ -60,10 +60,7 @@ class CardMusic extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: FractionalOffset.topCenter,
                   end: FractionalOffset.bottomCenter,
-                  colors: [
-                    Colors.black,
-                    Colors.black.withAlpha(60),
-                  ],
+                  colors: [Colors.black, Colors.black.withAlpha(60)],
                   stops: [0.0, 1.0],
                 ),
               ),

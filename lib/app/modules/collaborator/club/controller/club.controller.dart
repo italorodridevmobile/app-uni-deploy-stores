@@ -1,8 +1,11 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../data/keys/shared_preferences.keys.dart';
 import '../../../../data/models/collaborator/item_club.model.dart';
 import '../../../../data/repository/collaborator/library.repository.dart';
 import '../../../../services/player.services.dart';
@@ -11,23 +14,31 @@ import '../../../utils/components/toolbars/filter_search.dart';
 class ClubController extends GetxController {
   final LibraryRepository repo = LibraryRepository();
   final PlayerService playerService = Get.find<PlayerService>();
-
   final ValueNotifier<List<CategoryClubModel>> listCategories =
       ValueNotifier<List<CategoryClubModel>>([]);
-
   final ValueNotifier<List<EnterpriseClubModel>> listEnterprises =
       ValueNotifier<List<EnterpriseClubModel>>([]);
-
   final ValueNotifier<String> selectedCategory = ValueNotifier<String>('all');
-
+  final ValueNotifier<List<FilterItem>> categoriesFilter = ValueNotifier([]);
+  RxBool isVisibleMentalmed = false.obs;
   final RxBool isLoading = false.obs;
 
-  final ValueNotifier<List<FilterItem>> categoriesFilter = ValueNotifier([]);
+  @override
+  void onInit() {
+    isVisible();
+    super.onInit();
+  }
 
   @override
   void onReady() async {
     await loadData();
     super.onReady();
+  }
+
+  isVisible() async {
+    SharedPreferences sp = await SharedPreferences.getInstance();
+    bool res = sp.getBool(MENTALMED_VIEW_KEY) ?? false;
+    isVisibleMentalmed.value = res;
   }
 
   Future<void> loadData() async {
@@ -65,7 +76,6 @@ class ClubController extends GetxController {
   }
 
   void filterByCategory() {
-
     if (selectedCategory.value == 'all') {
       listEnterprises.value = listCategories.value
           .expand((c) => c.empresas)

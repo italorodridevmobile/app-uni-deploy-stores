@@ -4,9 +4,12 @@ import 'package:get/get.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../data/models/collaborator/media.model.dart';
+import '../data/repository/collaborator/library.repository.dart';
 import '../modules/collaborator/library-module/library/enums/type_midia_enum.dart';
+import '../modules/utils/components/alerts/popup_app.component.dart';
 
 class PlayerService extends GetxService {
+  LibraryRepository libraryRepo = LibraryRepository();
   ValueNotifier<bool> isPlaying = ValueNotifier(false);
   ValueNotifier<YoutubeMetaData?> currentMetaData =
       ValueNotifier<YoutubeMetaData?>(null);
@@ -74,6 +77,22 @@ class PlayerService extends GetxService {
         return playListMusic.value;
       default:
         return [];
+    }
+  }
+
+  Future<void> addPointsWatchMovie({required MediaModel dataMedia}) async {
+    Response res = await libraryRepo.postWatchMedia(id: dataMedia.id!);
+    if (res.statusCode == 204) {
+      await PopupAppComponent.show(
+        Get.context!,
+        titleText: 'Você acaba de ganhar 10 pontos!',
+        contentText:
+            'Continue acompanhando as novidades da Unimed JP e fique por dentro das nossas iniciativas. A sua participação faz a diferença!',
+        titleButton: 'Continuar',
+        onPressedConfirm: () {},
+      );
+    } else if (res.statusCode == 409) {
+      print('Você já recebeu pontos por acessar esse conteúdo.');
     }
   }
 

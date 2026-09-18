@@ -1,7 +1,7 @@
 enum EducationStatusEnum {
-  emAndamento('EM_ANDAMENTO', 'Em andamento'),
-  concluido('CONCLUIDO', 'Concluído'),
-  trancado('TRANCADO', 'Trancado');
+  emAndamento('IN_PROGRESS', 'Em andamento'),
+  concluido('COMPLETED', 'Concluído'),
+  trancado('INTERRUPTED', 'Trancado');
 
   final String key;
   final String label;

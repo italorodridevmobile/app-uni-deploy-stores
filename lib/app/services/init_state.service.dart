@@ -1,11 +1,12 @@
+import 'package:app_colabora_unimedjp/app/modules/collaborator/home/controller/home_collaborator.controller.dart';
 import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
 import 'package:app_colabora_unimedjp/app/services/biometric.service.dart';
 import 'package:app_colabora_unimedjp/app/services/calendar.service.dart';
-import 'package:app_colabora_unimedjp/app/modules/collaborator/home/controller/home_collaborator.controller.dart';
 import 'package:app_colabora_unimedjp/app/services/checkin.services.dart';
 import 'package:app_colabora_unimedjp/app/services/coins.service.dart';
 import 'package:app_colabora_unimedjp/app/services/config.service.dart';
 import 'package:app_colabora_unimedjp/app/services/face_scanner.service.dart';
+import 'package:app_colabora_unimedjp/app/services/feed_notices.service.dart';
 import 'package:app_colabora_unimedjp/app/services/mentalmed.service.dart';
 import 'package:app_colabora_unimedjp/app/services/notifications.service.dart';
 import 'package:app_colabora_unimedjp/app/services/ocr_service.service.dart';
@@ -65,6 +66,9 @@ class InitStateService extends GetxService {
       await Get.putAsync<OcrService>(() async => await OcrService().init());
       await Get.putAsync<MentalMedService>(
         () async => await MentalMedService().init(),
+      );
+      await Get.putAsync<FeedNoticeService>(
+        () async => await FeedNoticeService().init(),
       );
       await NotificationService.initialize();
     } catch (e) {

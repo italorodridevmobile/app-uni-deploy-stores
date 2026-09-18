@@ -26,15 +26,19 @@ class CardRankingIndividual extends StatelessWidget {
   bool isVisibleLevel;
 
   Color? getColorPosition() {
-    switch (position) {
-      case 1:
-        return AppColor.success;
-      case 2:
-        return AppColor.primary;
-      case 3:
-        return AppColor.secondary;
-      default:
-        return null;
+    if (score >= LevelRankingEnum.fromKey('INICIANTE').minPoints) {
+      return null;
+    }
+    if (score >= LevelRankingEnum.fromKey('BRONZE').minPoints) {
+      return AppColor.secondary;
+    }
+
+    if (score >= LevelRankingEnum.fromKey('PRATA').minPoints) {
+      return AppColor.primary;
+    }
+
+    if (score >= LevelRankingEnum.fromKey('OURO').minPoints) {
+      return AppColor.success;
     }
   }
 
@@ -52,8 +56,8 @@ class CardRankingIndividual extends StatelessWidget {
           ),
           child: Center(
             child: Text(
-              position.toString(),
-              style: position < 4
+              "$position",
+              style: score <= LevelRankingEnum.fromKey('INICIANTE').minPoints
                   ? TextStyle(
                       color: AppColor.background,
                       fontFamily: AppFont.UnimedSlab,

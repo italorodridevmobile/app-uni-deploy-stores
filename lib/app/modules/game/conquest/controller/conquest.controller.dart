@@ -222,26 +222,17 @@ class ConquestController extends GetxController {
     final result = await processImageService.getPhotoFromGallery();
 
     if (result != null) {
-      final inputImage = InputImage.fromFile(File(result.previewFile.path));
-      final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
-      final recognizedText = await recognizer.processImage(inputImage);
-      final resultText = TextRecognizerVerify.validateCertificate(
-        recognizedText.text,
+      photoBase64.value = result.base64;
+      previewPhotoFile.value = result.previewFile;
+    } else {
+      await PopupAppComponent.show(
+        Get.context!,
+        titleText: 'Certificado inválido',
+        contentText:
+            'O certificado precisa ter carga horária de 2 (duas) ou mais horas.',
+        imageUrl: '',
+        titleButton: 'Entendi',
       );
-
-      if (resultText.valid) {
-        photoBase64.value = result.base64;
-        previewPhotoFile.value = result.previewFile;
-      } else {
-        await PopupAppComponent.show(
-          Get.context!,
-          titleText: 'Certificado inválido',
-          contentText:
-              'O certificado precisa ter carga horária de 2 (duas) ou mais horas.',
-          imageUrl: '',
-          titleButton: 'Entendi',
-        );
-      }
     }
   }
 

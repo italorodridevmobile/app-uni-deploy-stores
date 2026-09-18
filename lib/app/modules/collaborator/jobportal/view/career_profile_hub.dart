@@ -34,84 +34,110 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
             return const Center(child: ProgressAppComponent());
           }
 
-          return ValueListenableBuilder(
-            valueListenable: controller.careerProfile,
-            builder: (context, CareerProfileModel? profile, __) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TextAppComponent(
-                      value:
-                          'Este é o seu currículo interno permanente. Preencha uma vez e utilize em todas as suas candidaturas.',
-                      fontSize: 13,
-                      color: AppColor.neutral1,
-                    ),
-                    const SizedBox(height: 16),
-                    _buildProgressBar(controller.profileCompletionPercentage),
-                    const SizedBox(height: 20),
-                    SectionProgressTileComponent(
-                      icon: Icons.person_outline,
-                      title: 'Dados pessoais e resumo profissional',
-                      subtitle: 'Contato, links e um resumo sobre você',
-                      filled: profile?.hasPersonalDataFilled ?? false,
-                      onTap: () =>
-                          Get.toNamed(RoutesApp.JOBPORTAL_PROFILE_PERSONAL_FORM),
-                    ),
-                    const SizedBox(height: 10),
-                    SectionProgressTileComponent(
-                      icon: Icons.work_history_outlined,
-                      title: 'Experiência profissional',
-                      subtitle:
-                          '${profile?.experiencias.length ?? 0} experiência(s) cadastrada(s)',
-                      filled: (profile?.experiencias.isNotEmpty ?? false),
-                      onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_EXPERIENCE_LIST),
-                    ),
-                    const SizedBox(height: 10),
-                    SectionProgressTileComponent(
-                      icon: Icons.school_outlined,
-                      title: 'Formação acadêmica',
-                      subtitle:
-                          '${profile?.formacoes.length ?? 0} formação(ões) cadastrada(s)',
-                      filled: (profile?.formacoes.isNotEmpty ?? false),
-                      onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_EDUCATION_LIST),
-                    ),
-                    const SizedBox(height: 10),
-                    SectionProgressTileComponent(
-                      icon: Icons.workspace_premium_outlined,
-                      title: 'Cursos e certificações',
-                      subtitle:
-                          '${profile?.cursos.length ?? 0} curso(s) cadastrado(s)',
-                      filled: (profile?.cursos.isNotEmpty ?? false),
-                      onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_COURSES_LIST),
-                    ),
-                    const SizedBox(height: 10),
-                    SectionProgressTileComponent(
-                      icon: Icons.psychology_outlined,
-                      title: 'Minhas Competências',
-                      subtitle:
-                          '${profile?.competencias.length ?? 0} competência(s) adicionada(s)',
-                      filled: (profile?.competencias.isNotEmpty ?? false),
-                      onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_SKILLS),
-                    ),
-                    const SizedBox(height: 10),
-                    SectionProgressTileComponent(
-                      icon: Icons.language_outlined,
-                      title: 'Idiomas',
-                      subtitle:
-                          '${profile?.idiomas.length ?? 0} idioma(s) cadastrado(s)',
-                      filled: (profile?.idiomas.isNotEmpty ?? false),
-                      onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_LANGUAGES),
-                    ),
-                  ],
-                ),
-              );
-            },
-          );
-        }),
-      ),
-    );
+            return ValueListenableBuilder(
+              valueListenable: controller.careerProfile,
+              builder: (context, CareerProfileModel? profile, __) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextAppComponent(
+                        value:
+                            'Este é o seu currículo interno permanente. Preencha uma vez e utilize em todas as suas candidaturas.',
+                        fontSize: 13,
+                        color: AppColor.neutral1,
+                      ),
+                      const SizedBox(height: 16),
+                      _buildProgressBar(controller.profileCompletionPercentage),
+                      const SizedBox(height: 20),
+                      SectionProgressTileComponent(
+                        icon: Icons.person_outline,
+                        title: 'Dados pessoais e resumo profissional',
+                        subtitle: 'Contato, links e um resumo sobre você',
+                        filled: profile?.hasPersonalDataFilled ?? false,
+                        onTap: () => Get.toNamed(
+                          RoutesApp.JOBPORTAL_PROFILE_PERSONAL_FORM,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      SectionProgressTileComponent(
+                        icon: Icons.work_history_outlined,
+                        title: 'Experiência profissional',
+                        subtitle:
+                            '${profile?.experiencias.length ?? 0} experiência(s) cadastrada(s)',
+                        filled: (profile?.experiencias.isNotEmpty ?? false),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_EXPERIENCE_LIST);
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      SectionProgressTileComponent(
+                        icon: Icons.school_outlined,
+                        title: 'Formação acadêmica',
+                        subtitle:
+                            '${profile?.formacoes.length ?? 0} formação(ões) cadastrada(s)',
+                        filled: (profile?.formacoes.isNotEmpty ?? false),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_EDUCATION_LIST);
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      SectionProgressTileComponent(
+                        icon: Icons.workspace_premium_outlined,
+                        title: 'Cursos e certificações',
+                        subtitle:
+                            '${profile?.cursos.length ?? 0} curso(s) cadastrado(s)',
+                        filled: (profile?.cursos.isNotEmpty ?? false),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_COURSES_LIST);
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      SectionProgressTileComponent(
+                        icon: Icons.psychology_outlined,
+                        title: 'Minhas Competências',
+                        subtitle:
+                            '${profile?.competencias.length ?? 0} competência(s) adicionada(s)',
+                        filled: (profile?.competencias.isNotEmpty ?? false),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_SKILLS);
+                        },
+                      ),
+                      const SizedBox(height: 10),
+                      SectionProgressTileComponent(
+                        icon: Icons.language_outlined,
+                        title: 'Idiomas',
+                        subtitle:
+                            '${profile?.idiomas.length ?? 0} idioma(s) cadastrado(s)',
+                        filled: (profile?.idiomas.isNotEmpty ?? false),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_LANGUAGES);
+                        },
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          }),
+        ),
+      );
   }
 
   Widget _buildProgressBar(int percentage) {

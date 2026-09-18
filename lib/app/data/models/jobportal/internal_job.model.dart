@@ -35,42 +35,55 @@ class InternalJobModel {
     this.aberta = true,
   });
 
+  /// Mapeia `JobSummaryResponse` (lista de vagas / vaga aninhada em recomendadas).
   InternalJobModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      cargo = json['cargo'],
+    : id = json['id']?.toString(),
+      cargo = json['title'],
       area = json['area'],
-      setor = json['setor'],
-      unidade = json['unidade'],
-      local = json['local'],
-      modalidade = json['modalidade'] != null
-          ? JobModalityEnum.fromKey(json['modalidade'])
+      setor = json['sector'],
+      unidade = json['unit'],
+      local = json['location'],
+      modalidade = json['modality'] != null
+          ? JobModalityEnum.fromKey(json['modality'])
           : null,
-      tipoVaga = json['tipoVaga'] != null
-          ? JobTypeEnum.fromKey(json['tipoVaga'])
+      tipoVaga = json['type'] != null ? JobTypeEnum.fromKey(json['type']) : null,
+      dataPublicacao = json['publishedAt'],
+      prazoCandidatura = json['applicationDeadline'],
+      descricaoResumida = null,
+      principaisRequisitos = const [],
+      aberta = json['status'] == 'OPEN';
+
+  /// Mapeia o payload FLAT de `JobDetailsResponse` (não tem `job` aninhado).
+  InternalJobModel.fromFlatDetails(Map<String, dynamic> json)
+    : id = json['id']?.toString(),
+      cargo = json['title'],
+      area = json['area'],
+      setor = json['sector'],
+      unidade = json['unit'],
+      local = json['location'],
+      modalidade = json['modality'] != null
+          ? JobModalityEnum.fromKey(json['modality'])
           : null,
-      dataPublicacao = json['dataPublicacao'],
-      prazoCandidatura = json['prazoCandidatura'],
-      descricaoResumida = json['descricaoResumida'],
-      principaisRequisitos = json['principaisRequisitos'] != null
-          ? List<String>.from(json['principaisRequisitos'])
-          : [],
-      aberta = json['aberta'] ?? true;
+      tipoVaga = json['type'] != null ? JobTypeEnum.fromKey(json['type']) : null,
+      dataPublicacao = json['publishedAt'],
+      prazoCandidatura = json['applicationDeadline'],
+      descricaoResumida = json['description'],
+      principaisRequisitos = const [],
+      aberta = json['status'] == 'OPEN';
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'cargo': cargo,
+      'title': cargo,
       'area': area,
-      'setor': setor,
-      'unidade': unidade,
-      'local': local,
-      'modalidade': modalidade?.key,
-      'tipoVaga': tipoVaga?.key,
-      'dataPublicacao': dataPublicacao,
-      'prazoCandidatura': prazoCandidatura,
-      'descricaoResumida': descricaoResumida,
-      'principaisRequisitos': principaisRequisitos,
-      'aberta': aberta,
+      'sector': setor,
+      'unit': unidade,
+      'location': local,
+      'modality': modalidade?.key,
+      'type': tipoVaga?.key,
+      'publishedAt': dataPublicacao,
+      'applicationDeadline': prazoCandidatura,
+      'status': aberta ? 'OPEN' : 'CLOSED',
     };
   }
 }

@@ -11,18 +11,17 @@ import '../../../../../utils/extensions/convert.extencion.dart';
 import '../../../../../utils/extensions/date_time_extensions.dart';
 
 class CardGallery extends StatelessWidget {
-  CardGallery({super.key, required this.onPressed, required this.data});
+  CardGallery({super.key, required this.data, required this.onPressed});
 
   final double PROPORTION_CARD_VIDEO = 0.409669211;
-
-  final Function onPressed;
   final GalleryResumedModel data;
+  final Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        onPressed(data);
+        onPressed();
       },
       child: Container(
         height: 265,
@@ -36,7 +35,8 @@ class CardGallery extends StatelessWidget {
               child: Container(
                 color: AppColor.pantone7722C,
                 child: CachedNetworkImage(
-                  imageUrl: "https://intranet.unimedjp.com.br/arquivos/galeria/${data.smallPhotoUrl}",
+                  imageUrl:
+                      "https://intranet.unimedjp.com.br/arquivos/galeria/${data.smallPhotoUrl}",
                   fit: BoxFit.cover,
                   width: double.infinity,
                   height: double.infinity,
@@ -72,15 +72,16 @@ class CardGallery extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  if (data.titleCategory != null) Text(
-                    data.titleCategory!,
-                    style: TextStyle(
-                      fontFamily: AppFont.UnimedSlab,
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.pantone382C,
-                      fontSize: 12,
+                  if (data.titleCategory != null)
+                    Text(
+                      data.titleCategory!,
+                      style: TextStyle(
+                        fontFamily: AppFont.UnimedSlab,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.pantone382C,
+                        fontSize: 12,
+                      ),
                     ),
-                  ),
                   Text(
                     data.title.toString(),
                     style: TextStyle(

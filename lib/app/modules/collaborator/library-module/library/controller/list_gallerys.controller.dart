@@ -7,7 +7,6 @@ import '../../../../../data/utils/statuscode_validator.dart';
 import '../../../../../services/config.service.dart';
 
 class ListGallerysController extends GetxController {
-
   final ConfigService configService = Get.find<ConfigService>();
   final GalleryRepository _galleryRepository = GalleryRepository();
   ScrollController scrollController = ScrollController();
@@ -26,7 +25,8 @@ class ListGallerysController extends GetxController {
 
   detectEndReachInScroll() {
     scrollController.addListener(() {
-      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent &&
+      if (scrollController.position.pixels >=
+              scrollController.position.maxScrollExtent &&
           !scrollController.position.outOfRange) {
         if (!configService.isLoading && currentPage.value < totalPages) {
           loadNextGalleryPhotos();
@@ -36,32 +36,23 @@ class ListGallerysController extends GetxController {
   }
 
   Future<void> loadNextGalleryPhotos() async {
-
     try {
       final res = await _galleryRepository.getGallery(currentPage.value);
 
-      AuthStatusCode.getStatus(
-        res, 
-        (message) {
+      AuthStatusCode.getStatus(res, (message) {
+        final list = (res.body['content'] as List)
+            .map((i) => GalleryResumedModel.fromMap(i))
+            .toList();
 
-          final list = (res.body['content'] as List)
-                .map((i) => GalleryResumedModel.fromMap(i))
-                .toList();
+        listGallery.addAll(list);
+        listGallery.refresh();
+        totalPages = res.body['totalPages'];
 
-          listGallery.addAll(list);
-          listGallery.refresh();
-          totalPages = res.body['totalPages'];
-
-          currentPage.value = currentPage.value + 1;
-        },
-        (error) {
-        } 
-      );
+        currentPage.value = currentPage.value + 1;
+      }, (error) {});
     } catch (e) {
-
     } finally {
       firstLoad.value = true;
     }
   }
-
 }

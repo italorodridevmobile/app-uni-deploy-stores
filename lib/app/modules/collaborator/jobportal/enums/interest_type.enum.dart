@@ -1,6 +1,8 @@
 enum InterestTypeEnum {
-  area('AREA', 'Área de interesse'),
-  vaga('VAGA', 'Vaga específica');
+  area('CAREER_AREA', 'Área de interesse'),
+  vaga('JOB', 'Vaga específica'),
+  cargo('POSITION', 'Cargo de interesse'),
+  similares('SIMILAR_OPPORTUNITIES', 'Oportunidades semelhantes');
 
   final String key;
   final String label;

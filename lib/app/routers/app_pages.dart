@@ -1,3 +1,7 @@
+import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/bindings/create_post.binding.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/bindings/feed.binding.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/create_post.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/feed.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/tabs-home/bidings/tabs_home_collaborator.bind.dart';
 import 'package:get/get.dart';
 
@@ -22,6 +26,27 @@ import '../modules/collaborator/faq/bindings/faq.bind.dart';
 import '../modules/collaborator/faq/view/faq.dart';
 import '../modules/collaborator/home/bindings/home_colaborator.bind.dart';
 import '../modules/collaborator/home/view/home_collaborator.dart';
+import '../modules/collaborator/jobportal/bindings/jobportal.bind.dart';
+import '../modules/collaborator/jobportal/view/application_details.dart';
+import '../modules/collaborator/jobportal/view/application_review.dart';
+import '../modules/collaborator/jobportal/view/application_success.dart';
+import '../modules/collaborator/jobportal/view/applications_list.dart';
+import '../modules/collaborator/jobportal/view/career_course_form.dart';
+import '../modules/collaborator/jobportal/view/career_courses_list.dart';
+import '../modules/collaborator/jobportal/view/career_education_form.dart';
+import '../modules/collaborator/jobportal/view/career_education_list.dart';
+import '../modules/collaborator/jobportal/view/career_experience_form.dart';
+import '../modules/collaborator/jobportal/view/career_experience_list.dart';
+import '../modules/collaborator/jobportal/view/career_interests.dart';
+import '../modules/collaborator/jobportal/view/career_languages.dart';
+import '../modules/collaborator/jobportal/view/career_profile_hub.dart';
+import '../modules/collaborator/jobportal/view/career_profile_personal_form.dart';
+import '../modules/collaborator/jobportal/view/career_skills.dart';
+import '../modules/collaborator/jobportal/view/future_opportunities.dart';
+import '../modules/collaborator/jobportal/view/job_details.dart';
+import '../modules/collaborator/jobportal/view/job_list.dart';
+import '../modules/collaborator/jobportal/view/jobportal_home.dart';
+import '../modules/collaborator/jobportal/view/recommended_jobs.dart';
 import '../modules/collaborator/library-module/detail-gallery/bindings/detail_gallery.bind.dart';
 import '../modules/collaborator/library-module/detail-gallery/view/detail_gallery.dart';
 import '../modules/collaborator/library-module/detail-notice/bindings/detail_notice.bind.dart';
@@ -85,27 +110,6 @@ import '../modules/game/rewards-module/rewards/bindings/rewards.bind.dart';
 import '../modules/game/rewards-module/rewards/view/rewards.dart';
 import '../modules/game/share-idea/bindings/share_your_idea.bind.dart';
 import '../modules/game/share-idea/view/share_your_idea.dart';
-import '../modules/collaborator/jobportal/bindings/jobportal.bind.dart';
-import '../modules/collaborator/jobportal/view/application_details.dart';
-import '../modules/collaborator/jobportal/view/application_review.dart';
-import '../modules/collaborator/jobportal/view/application_success.dart';
-import '../modules/collaborator/jobportal/view/applications_list.dart';
-import '../modules/collaborator/jobportal/view/career_courses_list.dart';
-import '../modules/collaborator/jobportal/view/career_course_form.dart';
-import '../modules/collaborator/jobportal/view/career_education_form.dart';
-import '../modules/collaborator/jobportal/view/career_education_list.dart';
-import '../modules/collaborator/jobportal/view/career_experience_form.dart';
-import '../modules/collaborator/jobportal/view/career_experience_list.dart';
-import '../modules/collaborator/jobportal/view/career_interests.dart';
-import '../modules/collaborator/jobportal/view/career_languages.dart';
-import '../modules/collaborator/jobportal/view/career_profile_hub.dart';
-import '../modules/collaborator/jobportal/view/career_profile_personal_form.dart';
-import '../modules/collaborator/jobportal/view/career_skills.dart';
-import '../modules/collaborator/jobportal/view/future_opportunities.dart';
-import '../modules/collaborator/jobportal/view/job_details.dart';
-import '../modules/collaborator/jobportal/view/job_list.dart';
-import '../modules/collaborator/jobportal/view/jobportal_home.dart';
-import '../modules/collaborator/jobportal/view/recommended_jobs.dart';
 import '../routers/app_routers.dart';
 
 const animation = Transition.circularReveal;
@@ -160,6 +164,7 @@ class AppPages {
         ProfileBinding(),
         QuestionnaireBinding(),
         LibraryBinding(),
+        FeedBinding(),
       ],
       page: () {
         return TabsController(
@@ -173,14 +178,14 @@ class AppPages {
               page: HomeCollaboratorPage(),
             ),
             TabItemData(
+              icon: 'tab_biblioteca.svg',
+              label: 'Feed',
+              page: FeedPage(),
+            ),
+            TabItemData(
               icon: 'tab_questionario.svg',
               label: 'Questionário',
               page: QuestionnairePage(),
-            ),
-            TabItemData(
-              icon: 'tab_biblioteca.svg',
-              label: 'Biblioteca',
-              page: LibraryPage(hiddenToolbar: false),
             ),
             TabItemData(
               icon: 'tab_perfil.svg',
@@ -206,6 +211,7 @@ class AppPages {
         ListMoviesBinding(),
         ListGallerysBinding(),
         DetailGalleryBinding(),
+        FeedBinding(),
       ],
       page: () {
         return TabsController(
@@ -214,9 +220,9 @@ class AppPages {
           backgroundColor: AppColor.background,
           items: [
             TabItemData(
-              icon: 'tab_home.svg',
-              label: 'Início',
-              page: LibraryPage(hiddenToolbar: true),
+              icon: 'tab_biblioteca.svg',
+              label: 'Feed',
+              page: FeedPage(),
             ),
             TabItemData(
               icon: 'tab_perfil.svg',
@@ -229,6 +235,27 @@ class AppPages {
       transition: Transition.circularReveal,
       transitionDuration: const Duration(milliseconds: 1000),
       preventDuplicates: true,
+    ),
+    GetPage(
+      name: RoutesApp.FEED,
+      page: () => FeedPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: FeedBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.CREATE_POST_FEED,
+      page: () => CreatePostPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: CreatePostBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.BIBLIOTECA,
+      page: () => LibraryPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: LibraryBinding(),
     ),
     GetPage(
       name: RoutesApp.VACINAS,

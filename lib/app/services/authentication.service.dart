@@ -41,6 +41,11 @@ class AuthenticationService extends GetxService {
   final userSession = ValueNotifier<UserSession?>(null);
   final isLoading = ValueNotifier<bool>(false);
 
+  /// `true` quando o cooperado autenticou com senha temporária e ainda não a
+  /// trocou nesta sessão. Transitório: definido a cada `authenticateCoop` e
+  /// zerado ao concluir a troca ou ao limpar a sessão.
+  bool mustChangeCoopPassword = false;
+
   Future<AuthenticationService> init() async {
     sp = await SharedPreferences.getInstance();
     _loadToken();
@@ -81,7 +86,29 @@ class AuthenticationService extends GetxService {
 
     if (_isSuccess(res.statusCode)) {
       tokenObject = AuthenticationResponseModel.fromJson(res.body);
+      mustChangeCoopPassword = tokenObject!.mustChangePassword;
       await _persistToken();
+    }
+
+    return res;
+  }
+
+  /// Troca obrigatória de senha do cooperado. Deve ser chamada logo após
+  /// `authenticateCoop` (o token já está persistido). No sucesso zera
+  /// [mustChangeCoopPassword]; o backend zera `precisa_trocar_senha`.
+  Future<Response> changeCooperadoPassword({
+    required String username,
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final res = await _repo.changeCooperadoPassword(
+      username: username.toLowerCase(),
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+
+    if (_isSuccess(res.statusCode)) {
+      mustChangeCoopPassword = false;
     }
 
     return res;
@@ -106,6 +133,7 @@ class AuthenticationService extends GetxService {
 
   Future<void> clearSession() async {
     tokenObject = null;
+    mustChangeCoopPassword = false;
     await sp.remove(TOKEN_KEY);
     await sp.remove(USER_KEY);
 

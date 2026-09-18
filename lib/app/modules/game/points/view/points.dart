@@ -15,6 +15,7 @@ import '../controller/points.controller.dart';
 import 'components/card_cicle.component.dart';
 import 'components/info_title_cicle.component.dart';
 import 'components/list_points.component.dart';
+import 'components/list_purchase.component.dart';
 
 class PointsPage extends GetView<PointsController> {
   final ConfigService configService = Get.find<ConfigService>();
@@ -36,7 +37,7 @@ class PointsPage extends GetView<PointsController> {
                 child: Row(
                   children: [
                     ValueListenableBuilder(
-                      valueListenable: controller.listPoints,
+                      valueListenable: controller.listHistoricPoints,
                       builder: (context, list, child) {
                         if (list.isNotEmpty) {
                           return TextAppComponent(
@@ -54,11 +55,15 @@ class PointsPage extends GetView<PointsController> {
                   ],
                 ),
               ),
-              
+
               TabsAppComponent(
                 fontSize: 18,
-                titlesTabs: ['Sobre', 'Resgates'],
-                contentTabs: [buildInfo(), buildBuys()],
+                titlesTabs: ['Sobre', 'Resgates', 'Histórico'],
+                contentTabs: [
+                  buildInfo(),
+                  buildPurchases(),
+                  buildHistoricPoints(),
+                ],
                 onChangeIndex: (index) {},
               ),
               const SizedBox(height: 15),
@@ -103,15 +108,15 @@ class PointsPage extends GetView<PointsController> {
         ),
         */
         Padding(
-              padding: EdgeInsets.all(16),
-              child: TextAppComponent(
-                value: 'Pontuação necessária para alcançar cada nível',
-                fontSize: 18,
-                textAlign: TextAlign.center,
-                fontWeight: FontWeight.bold,
-                color: AppColor.pantone348C,
-              ),
-            ),
+          padding: EdgeInsets.all(16),
+          child: TextAppComponent(
+            value: 'Pontuação necessária para alcançar cada nível',
+            fontSize: 18,
+            textAlign: TextAlign.center,
+            fontWeight: FontWeight.bold,
+            color: AppColor.pantone348C,
+          ),
+        ),
         SizedBox(height: 10),
         Divider(height: 0, color: AppColor.neutral3),
         buildCardInfoLevel(2060),
@@ -120,7 +125,7 @@ class PointsPage extends GetView<PointsController> {
         Divider(height: 0, color: AppColor.neutral3),
         buildCardInfoLevel(3296),
         Divider(height: 0, color: AppColor.neutral3),
-        
+
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -160,7 +165,7 @@ class PointsPage extends GetView<PointsController> {
                 ],
               ),
             ),
-           
+
             SizedBox(height: 16),
             InfoTile(
               icon: Icons.refresh_outlined,
@@ -191,20 +196,20 @@ class PointsPage extends GetView<PointsController> {
     );
   }
 
-  buildBuys() {
+  Widget buildPurchases() {
     return Column(
       children: [
         Divider(height: 0, color: AppColor.neutral2),
         SizedBox(
           height: 600,
           child: ValueListenableBuilder(
-            valueListenable: controller.listPoints,
+            valueListenable: controller.listHistoricPurchase,
             builder: (context, list, child) {
               return list.isNotEmpty
                   ? Padding(
                       padding: EdgeInsets.only(left: 18, right: 18),
-                      child: CardsListPoints(
-                        points: list,
+                      child: CardsListPurchase(
+                        purchases: list,
                         numberItems: list.length,
                       ),
                     )
@@ -220,6 +225,61 @@ class PointsPage extends GetView<PointsController> {
                               ),
                       );
                     });
+            },
+          ),
+        ),
+        Divider(height: 0, color: AppColor.neutral2),
+      ],
+    );
+  }
+
+  Widget buildHistoricPoints() {
+    return Column(
+      children: [
+        Divider(height: 0, color: AppColor.neutral2),
+        SizedBox(
+          height: 600,
+          child: ValueListenableBuilder(
+            valueListenable: controller.listHistoricPoints,
+            builder: (context, list, child) {
+              if (list.isEmpty) {
+                return Obx(() {
+                  final isLoading = configService.isLoading;
+                  return Padding(
+                    padding: EdgeInsetsGeometry.all(10),
+                    child: isLoading
+                        ? ProgressAppComponent()
+                        : InfoListClearAppComponent(
+                            message: 'Nenhum ponto resgatado\n até o momento',
+                          ),
+                  );
+                });
+              }
+
+              return NotificationListener<ScrollNotification>(
+                onNotification: (scrollInfo) {
+                  if (scrollInfo.metrics.axis == Axis.vertical &&
+                      scrollInfo.metrics.pixels >=
+                          scrollInfo.metrics.maxScrollExtent - 200) {
+                    controller.loadMoreHistoricPoints();
+                  }
+                  return false;
+                },
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: controller.isLoadingMorePointsEvent,
+                  builder: (context, isLoadingMore, _) {
+                    return Padding(
+                      padding: EdgeInsets.only(left: 18, right: 18),
+                      child: CardsListPoints(
+                        points: list,
+                        numberItems: list.length,
+                        paginated: true,
+                        isLoadingMore: isLoadingMore,
+                      ),
+                    );
+                  },
+                ),
+              );
             },
           ),
         ),

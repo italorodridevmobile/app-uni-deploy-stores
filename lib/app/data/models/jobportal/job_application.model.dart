@@ -7,14 +7,13 @@ class JobApplicationModel {
   String id;
   InternalJobModel job;
 
-  /// Data no formato ISO 8601 (yyyy-MM-dd).
+  /// Data/hora ISO 8601 (LocalDateTime) da candidatura.
   String dataCandidatura;
   ApplicationStatusEnum status;
   List<ApplicationTimelineModel> timeline;
   ApplicationFeedbackModel? feedback;
 
-  /// Rótulo do currículo interno enviado junto com a candidatura
-  /// (ex.: "Perfil profissional enviado em 20/07/2026").
+  /// Observações enviadas na candidatura (só vem no detalhe).
   String? curriculoEnviadoResumo;
 
   JobApplicationModel({
@@ -27,32 +26,36 @@ class JobApplicationModel {
     this.curriculoEnviadoResumo,
   });
 
+  /// Mapeia `JobApplicationResponse` (lista) e `JobApplicationDetailsResponse`
+  /// (detalhe, com `timeline`/`feedback`/`notes`). O backend não devolve a vaga
+  /// completa — só `jobId` + `jobTitle`.
   JobApplicationModel.fromJson(Map<String, dynamic> json)
-    : id = json['id'],
-      job = InternalJobModel.fromJson(json['job']),
-      dataCandidatura = json['dataCandidatura'],
-      status = ApplicationStatusEnum.fromKey(json['status']),
-      timeline = json['timeline'] != null
-          ? List<ApplicationTimelineModel>.from(
-              (json['timeline'] as List).map(
-                (e) => ApplicationTimelineModel.fromJson(e),
-              ),
-            )
-          : [],
+    : id = '${json['id']}',
+      job = InternalJobModel(
+        id: json['jobId']?.toString(),
+        cargo: json['jobTitle'],
+      ),
+      dataCandidatura = json['applicationDate'] ?? '',
+      status = ApplicationStatusEnum.fromKey(json['status'] ?? ''),
+      timeline = (json['timeline'] as List?)
+              ?.map((e) => ApplicationTimelineModel.fromJson(e))
+              .toList() ??
+          const [],
       feedback = json['feedback'] != null
           ? ApplicationFeedbackModel.fromJson(json['feedback'])
           : null,
-      curriculoEnviadoResumo = json['curriculoEnviadoResumo'];
+      curriculoEnviadoResumo = json['notes'];
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'job': job.toJson(),
-      'dataCandidatura': dataCandidatura,
+      'jobId': job.id,
+      'jobTitle': job.cargo,
+      'applicationDate': dataCandidatura,
       'status': status.key,
       'timeline': timeline.map((e) => e.toJson()).toList(),
       'feedback': feedback?.toJson(),
-      'curriculoEnviadoResumo': curriculoEnviadoResumo,
+      'notes': curriculoEnviadoResumo,
     };
   }
 }

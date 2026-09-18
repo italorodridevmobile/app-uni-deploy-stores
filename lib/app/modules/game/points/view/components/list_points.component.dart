@@ -1,30 +1,33 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
-import 'package:app_colabora_unimedjp/app/data/models/game/historic_balance.model.dart';
+import 'package:app_colabora_unimedjp/app/data/models/game/historic_points.model.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/extensions/date_time_extensions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../config/fonts/fonts.dart';
 
 class CardsListPoints extends StatelessWidget {
-  final List<HistoricBalanceModel> points;
+  final List<HistoricPointsModel> points;
   final int numberItems;
+
+  /// Quando `true`, a lista rola por conta própria (scroll infinito) em vez de
+  /// herdar a rolagem do pai.
+  final bool paginated;
+
+  /// Exibe um indicador de carregamento no rodapé enquanto a próxima página
+  /// do histórico é buscada.
+  final bool isLoadingMore;
 
   const CardsListPoints({
     super.key,
     required this.points,
     required this.numberItems,
+    this.paginated = false,
+    this.isLoadingMore = false,
   });
 
-  Widget _buildCard({required HistoricBalanceModel point}) {
-    Uint8List? iconBytes = point.icon == null
-        ? null
-        : base64Decode(point.icon!);
-
+  Widget _buildCard({required HistoricPointsModel point}) {
     return Container(
-      margin: EdgeInsets.only(bottom: 16),
+      margin: EdgeInsets.only(bottom: 8, top: 8),
       child: Material(
         color: Colors.transparent,
         child: Container(
@@ -40,18 +43,13 @@ class CardsListPoints extends StatelessWidget {
                   spacing: 10,
                   children: [
                     Container(
-                      height: 44,
-                      width: 44,
+                      height: 25,
+                      width: 25,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(30),
-                        color: AppColor.highlight4,
+                        color: AppColor.pantone382C,
                       ),
-                      child: iconBytes == null
-                          ? null
-                          : ClipRRect(
-                              borderRadius: BorderRadius.circular(30),
-                              child: Image.memory(iconBytes, fit: BoxFit.cover),
-                            ),
+                      child: Icon(Icons.check, color: AppColor.pantone7722C, size: 13)
                     ),
                     Expanded(
                       child: Column(
@@ -59,7 +57,7 @@ class CardsListPoints extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            point.title,
+                            point.reason.toString(),
                             maxLines: 2,
                             style: TextStyle(
                               color: AppColor.highlight9,
@@ -70,7 +68,7 @@ class CardsListPoints extends StatelessWidget {
                           ),
                           Text(
                             DateTimeExtensions.formatDate(
-                              point.purchaseDate.toString(),
+                              point.timestamp.toString(),
                               'dd/MM/yyyy HH:mm',
                             ),
                             style: TextStyle(
@@ -89,9 +87,9 @@ class CardsListPoints extends StatelessWidget {
 
               Row(
                 children: [
-                  Icon(Icons.arrow_drop_down, size: 20, color: AppColor.danger),
+                  Icon(Icons.add, size: 20, color: AppColor.pantone348C),
                   Text(
-                    point.totalValue.toString(),
+                    point.amount.toString(),
                     style: TextStyle(
                       color: AppColor.dark,
                       fontSize: 16,
@@ -110,10 +108,20 @@ class CardsListPoints extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: numberItems,
+      shrinkWrap: !paginated,
+      physics: paginated
+          ? const AlwaysScrollableScrollPhysics()
+          : const NeverScrollableScrollPhysics(),
+      itemCount: numberItems + (isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
+        if (index >= numberItems) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 16),
+            child: Center(
+              child: CircularProgressIndicator(color: AppColor.pantone348C),
+            ),
+          );
+        }
         final data = points[index];
         return _buildCard(point: data);
       },

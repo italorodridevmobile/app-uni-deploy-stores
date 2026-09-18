@@ -1,8 +1,8 @@
 enum SkillLevelEnum {
-  basico('BASICO', 'Básico'),
-  intermediario('INTERMEDIARIO', 'Intermediário'),
-  avancado('AVANCADO', 'Avançado'),
-  especialista('ESPECIALISTA', 'Especialista');
+  basico('BASIC', 'Básico'),
+  intermediario('INTERMEDIATE', 'Intermediário'),
+  avancado('ADVANCED', 'Avançado'),
+  especialista('EXPERT', 'Especialista');
 
   final String key;
   final String label;
