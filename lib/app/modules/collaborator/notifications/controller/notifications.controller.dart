@@ -7,15 +7,37 @@ import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../services/authentication.service.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 
+/// Abas: 0 = "Minhas" (endereçadas ao colaborador), 1 = "Geral" (broadcast).
+/// O backend já filtra por aba, mês e página; aqui só acumulamos as páginas.
 class NotificationsController extends GetxController {
+  static const int _pageSize = 20;
+  static const int _tabMine = 0;
+  static const int _tabGeneral = 1;
+
   NotificationsRepository repo = NotificationsRepository();
-  ValueNotifier<List<NotificationModel>> listNotifications = ValueNotifier([]);
+
+  /// Lista exibida (da aba selecionada).
   ValueNotifier<List<NotificationModel>> listNotificationsFilter =
       ValueNotifier([]);
+  ValueNotifier<DateTime> selectedMonth = ValueNotifier(_currentMonth());
+  ValueNotifier<bool> isLoadingMore = ValueNotifier(false);
+
+  int _tabIndex = _tabMine;
+  int _generation = 0; // invalida respostas de um mês anterior
+  final List<List<NotificationModel>> _items = [[], []];
+  final List<int> _currentPage = [0, 0];
+  final List<bool> _isLast = [false, false];
+  final List<bool> _loaded = [false, false];
+  final List<bool> _loading = [false, false];
+
+  static DateTime _currentMonth() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month);
+  }
 
   @override
   void onReady() {
-    getNotifications();
+    _loadPage(_tabIndex, 0);
     super.onReady();
   }
 
@@ -23,63 +45,104 @@ class NotificationsController extends GetxController {
     return Get.find<AuthenticationService>();
   }
 
-  getNotifications() async {
-    Response res = await repo.getNotifications();
-    await AuthStatusCode.getStatus(
-      res,
-      (success) {
-        List<NotificationModel> list = [];
-        if (res.body != null) {
-          for (var i in res.body['content']) {
-            NotificationModel data = NotificationModel.fromJson(i);
-            list.add(data);
-          }
-          listNotifications.value = list;
-          filterNotificationsUser();
-        }
-      },
-      (error) async {
-        await SnackbarAppComponent.show(Get.context!, text: error);
-      },
-    );
+  bool get canGoToNextMonth => selectedMonth.value.isBefore(_currentMonth());
+
+  String get _monthKey {
+    final m = selectedMonth.value;
+    return '${m.year}-${m.month.toString().padLeft(2, '0')}';
   }
 
-  filterNotificationsUser() {
-    String userId = getUser().userSession.value!.userId;
-    List<NotificationModel> filtered = filterBySegmentId(
-      listNotifications.value,
-      userId,
-    );
-    listNotificationsFilter.value = filtered;
+  void onChangeTab(int index) {
+    _tabIndex = index;
+    _publish();
+    if (!_loaded[index]) _loadPage(index, 0);
   }
 
-  filterGeneralNotifications() {
-    List<NotificationModel> filtered = filterByGeneral(listNotifications.value);
-    listNotificationsFilter.value = filtered;
+  void previousMonth() {
+    final m = selectedMonth.value;
+    _changeMonth(DateTime(m.year, m.month - 1));
   }
 
-  List<NotificationModel> filterBySegmentId(
-    List<NotificationModel> notifications,
-    String segmentId,
-  ) {
-    final result = notifications
-        .where((notification) => notification.segments.contains(segmentId))
-        .toList();
-
-    result.sort((a, b) => b.date.compareTo(a.date));
-
-    return result;
+  void nextMonth() {
+    if (!canGoToNextMonth) return;
+    final m = selectedMonth.value;
+    _changeMonth(DateTime(m.year, m.month + 1));
   }
 
-  List<NotificationModel> filterByGeneral(
-    List<NotificationModel> notifications,
-  ) {
-    final result = notifications
-        .where((notification) => notification.segments.isEmpty)
-        .toList();
+  Future<void> loadMore() async {
+    if (_isLast[_tabIndex] || _loading[_tabIndex]) return;
+    await _loadPage(_tabIndex, _currentPage[_tabIndex] + 1);
+  }
 
-    result.sort((a, b) => b.date.compareTo(a.date));
+  void _changeMonth(DateTime month) {
+    selectedMonth.value = month;
+    _generation++;
+    for (var i = 0; i < _items.length; i++) {
+      _items[i] = [];
+      _currentPage[i] = 0;
+      _isLast[i] = false;
+      _loaded[i] = false;
+      _loading[i] = false;
+    }
+    isLoadingMore.value = false;
+    _publish();
+    _loadPage(_tabIndex, 0);
+  }
 
-    return result;
+  void _publish() {
+    listNotificationsFilter.value = List.of(_items[_tabIndex]);
+  }
+
+  Future<void> _loadPage(int tab, int page) async {
+    if (_loading[tab]) return;
+
+    // Sem userId a aba "Minhas" cairia no broadcast do backend.
+    if (tab == _tabMine && (getUser().userSession.value?.userId ?? '').isEmpty) {
+      _loaded[tab] = true;
+      _isLast[tab] = true;
+      return;
+    }
+
+    final generation = _generation;
+    _loading[tab] = true;
+    if (page > 0) isLoadingMore.value = true;
+
+    try {
+      Response res = await repo.getNotifications(
+        general: tab == _tabGeneral,
+        month: _monthKey,
+        page: page,
+        size: _pageSize,
+      );
+
+      if (generation != _generation) return;
+
+      await AuthStatusCode.getStatus(
+        res,
+        (success) {
+          if (res.body == null) return;
+
+          final List<NotificationModel> list = [
+            for (var i in res.body['content'] ?? [])
+              NotificationModel.fromJson(i),
+          ];
+
+          _items[tab] = page == 0 ? list : [..._items[tab], ...list];
+          _currentPage[tab] = page;
+          _isLast[tab] = page + 1 >= (res.body['totalPages'] ?? 0);
+          _loaded[tab] = true;
+
+          if (tab == _tabIndex) _publish();
+        },
+        (error) async {
+          await SnackbarAppComponent.show(Get.context!, text: error);
+        },
+      );
+    } finally {
+      if (generation == _generation) {
+        _loading[tab] = false;
+        isLoadingMore.value = false;
+      }
+    }
   }
 }

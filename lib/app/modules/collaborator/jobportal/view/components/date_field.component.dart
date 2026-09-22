@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../config/colors/colors.dart';
+import '../../../../../config/fonts/fonts.dart';
 import '../../../../utils/components/text_app.component.dart';
 import '../../../../utils/extensions/date_time_extensions.dart';
 
@@ -49,7 +50,9 @@ class DateFieldComponent extends StatelessWidget {
               onSurface: AppColor.pantone7722C,
             ),
             textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(foregroundColor: AppColor.pantone348C),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColor.pantone348C,
+              ),
             ),
           ),
           child: child!,
@@ -62,32 +65,46 @@ class DateFieldComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: enabled ? () => _pick(context) : null,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: BoxDecoration(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextAppComponent(
+          value: label,
+          fontWeight: FontWeight.w700,
+          fontFamily: AppFont.UnimedSans,
+          color: AppColor.pantone7722C,
+        ),
+        const SizedBox(height: 6),
+        InkWell(
+          onTap: enabled ? () => _pick(context) : null,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColor.neutral2),
-          color: enabled ? Colors.white : AppColor.neutral4,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            TextAppComponent(
-              value: date != null ? date!.formatDatePT() : label,
-              fontSize: 13,
-              color: date != null ? AppColor.pantone7722C : AppColor.neutral1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColor.neutral2),
+              color: enabled ? Colors.white : AppColor.neutral4,
             ),
-            Icon(
-              Icons.calendar_today_outlined,
-              size: 16,
-              color: enabled ? AppColor.pantone348C : AppColor.neutral2,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextAppComponent(
+                  value: date != null ? date!.formatDatePT() : 'Selecionar',
+                  fontSize: 13,
+                  color: date != null
+                      ? AppColor.pantone7722C
+                      : Colors.black.withAlpha(80),
+                ),
+                Icon(
+                  Icons.calendar_today_outlined,
+                  size: 16,
+                  color: enabled ? AppColor.pantone348C : AppColor.neutral2,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

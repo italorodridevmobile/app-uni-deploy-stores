@@ -32,9 +32,20 @@ class JobPortalController extends GetxController {
 
   ProfileService get profileService => Get.find<ProfileService>();
 
-  List<String> get areasInteresseSugeridas => JobPortalSuggestions.areasInteresse;
-  List<String> get cargosDesejadosSugeridos =>
-      JobPortalSuggestions.cargosDesejados;
+  /// Sugestões de "Meus Interesses" — cadastráveis no painel admin
+  /// (`/api/admin/career/interest-options`). Os notifiers começam com o
+  /// fallback estático de [JobPortalSuggestions] e são substituídos pelo
+  /// catálogo do backend assim que [loadInterestOptions] retorna; se a
+  /// chamada falhar, o fallback permanece.
+  final ValueNotifier<List<String>> interestAreaOptions = ValueNotifier(
+    JobPortalSuggestions.areasInteresse,
+  );
+  final ValueNotifier<List<String>> desiredPositionOptions = ValueNotifier(
+    JobPortalSuggestions.cargosDesejados,
+  );
+
+  List<String> get areasInteresseSugeridas => interestAreaOptions.value;
+  List<String> get cargosDesejadosSugeridos => desiredPositionOptions.value;
   List<String> get competenciasSugeridas => JobPortalSuggestions.competencias;
 
   final ValueNotifier<List<InternalJobModel>> jobs = ValueNotifier([]);
@@ -59,15 +70,14 @@ class JobPortalController extends GetxController {
   final ValueNotifier<JobTypeEnum?> filterTipo = ValueNotifier(null);
   final ValueNotifier<bool> onlyCompatible = ValueNotifier(false);
 
-  List<String> get availableAreas => _distinctValues(jobs.value.map((e) => e.area));
+  List<String> get availableAreas =>
+      _distinctValues(jobs.value.map((e) => e.area));
   List<String> get availableSetores =>
       _distinctValues(jobs.value.map((e) => e.setor));
   List<String> get availableUnidades =>
       _distinctValues(jobs.value.map((e) => e.unidade));
 
-  final ValueNotifier<CareerProfileModel?> careerProfile = ValueNotifier(
-    null,
-  );
+  final ValueNotifier<CareerProfileModel?> careerProfile = ValueNotifier(null);
   final RxBool isLoadingCareerProfile = false.obs;
   final RxBool errorCareerProfile = false.obs;
   final RxBool isSavingProfile = false.obs;
@@ -94,6 +104,24 @@ class JobPortalController extends GetxController {
 
   bool get hasCareerProfile =>
       careerProfile.value != null && careerProfile.value!.hasPersonalDataFilled;
+
+  /// Bloqueia o acesso às demais seções (experiências, formações, cursos,
+  /// competências, idiomas, interesses de carreira etc.) até que os dados
+  /// pessoais do currículo interno tenham sido preenchidos. Retorna `true`
+  /// quando o acesso é permitido; caso contrário, redireciona o usuário para
+  /// o formulário de dados pessoais e retorna `false`.
+  bool ensureCareerProfileCompleted() {
+    if (hasCareerProfile) return true;
+
+    if (Get.context != null) {
+      SnackbarAppComponent.show(
+        Get.context!,
+        text: 'Preencha primeiro os dados do seu currículo para continuar.',
+      );
+    }
+    Get.toNamed(RoutesApp.JOBPORTAL_PROFILE_PERSONAL_FORM);
+    return false;
+  }
 
   final ValueNotifier<String?> errorExperienceForm = ValueNotifier(null);
   final TextEditingController editExpEmpresaCtrl = TextEditingController();
@@ -145,7 +173,6 @@ class JobPortalController extends GetxController {
   final ValueNotifier<List<String>> selectedInterestAreas = ValueNotifier([]);
   final ValueNotifier<List<DesiredPositionModel>> desiredPositions =
       ValueNotifier([]);
-  final TextEditingController editDesiredPositionCtrl = TextEditingController();
   final ValueNotifier<bool> openToOpportunities = ValueNotifier(true);
   final ValueNotifier<bool> wantSuggestions = ValueNotifier(true);
   final TextEditingController editCareerGoalsCtrl = TextEditingController();
@@ -153,8 +180,9 @@ class JobPortalController extends GetxController {
   final ValueNotifier<List<JobApplicationModel>> applications = ValueNotifier(
     [],
   );
-  final ValueNotifier<JobApplicationModel?> selectedApplication =
-      ValueNotifier(null);
+  final ValueNotifier<JobApplicationModel?> selectedApplication = ValueNotifier(
+    null,
+  );
   final RxBool isLoadingApplications = false.obs;
   final RxBool errorApplications = false.obs;
   final RxBool isLoadingApplicationDetails = false.obs;
@@ -173,6 +201,7 @@ class JobPortalController extends GetxController {
     loadRecommendedJobs();
     loadCareerProfile();
     loadCareerInterests();
+    loadInterestOptions();
     loadApplications();
     loadFutureOpportunities();
     super.onInit();
@@ -205,7 +234,6 @@ class JobPortalController extends GetxController {
     editCourseLinkCtrl.dispose();
     editSkillCtrl.dispose();
     editIdiomaCtrl.dispose();
-    editDesiredPositionCtrl.dispose();
     editCareerGoalsCtrl.dispose();
     super.onClose();
   }
@@ -239,15 +267,11 @@ class JobPortalController extends GetxController {
     isLoadingRecommendedJobs.value = true;
     try {
       final res = await repo.getRecommendedJobs();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          recommendedJobs.value = ((res.body['content'] ?? []) as List)
-              .map((e) => RecommendedJobModel.fromJson(e))
-              .toList();
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        recommendedJobs.value = ((res.body['content'] ?? []) as List)
+            .map((e) => RecommendedJobModel.fromJson(e))
+            .toList();
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingRecommendedJobs.value = false;
@@ -289,13 +313,15 @@ class JobPortalController extends GetxController {
           (job.area ?? '').toLowerCase().contains(q) ||
           (job.setor ?? '').toLowerCase().contains(q);
 
-      final matchesArea = filterArea.value == null || job.area == filterArea.value;
+      final matchesArea =
+          filterArea.value == null || job.area == filterArea.value;
       final matchesSetor =
           filterSetor.value == null || job.setor == filterSetor.value;
       final matchesUnidade =
           filterUnidade.value == null || job.unidade == filterUnidade.value;
       final matchesModalidade =
-          filterModalidade.value == null || job.modalidade == filterModalidade.value;
+          filterModalidade.value == null ||
+          job.modalidade == filterModalidade.value;
       final matchesTipo =
           filterTipo.value == null || job.tipoVaga == filterTipo.value;
       final matchesCompatible =
@@ -527,7 +553,8 @@ class JobPortalController extends GetxController {
           start: expDataInicial.value,
           end: expDataFinal.value,
         )) {
-      errorExperienceForm.value = 'A data final não pode ser anterior à inicial';
+      errorExperienceForm.value =
+          'A data final não pode ser anterior à inicial';
       return false;
     }
     if (!FormValidators.isRequired(editExpAtividadesCtrl.text)) {
@@ -553,8 +580,8 @@ class JobPortalController extends GetxController {
       'endDate': expTrabalhoAtualmente.value
           ? null
           : (expDataFinal.value != null
-              ? _formatDate(expDataFinal.value!)
-              : null),
+                ? _formatDate(expDataFinal.value!)
+                : null),
       'current': expTrabalhoAtualmente.value,
       'description': editExpAtividadesCtrl.text.trim(),
       'mainResults': _nil(editExpResultadosCtrl.text),
@@ -595,7 +622,8 @@ class JobPortalController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (_) => _mutateProfile(
-          (p) => p.experiencias = p.experiencias.where((e) => e.id != id).toList(),
+          (p) =>
+              p.experiencias = p.experiencias.where((e) => e.id != id).toList(),
         ),
         (err) => _showError(err),
       );
@@ -861,7 +889,8 @@ class JobPortalController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (_) => _mutateProfile(
-          (p) => p.competencias = p.competencias.where((e) => e.id != id).toList(),
+          (p) =>
+              p.competencias = p.competencias.where((e) => e.id != id).toList(),
         ),
         (err) => _showError(err),
       );
@@ -915,24 +944,43 @@ class JobPortalController extends GetxController {
     isLoadingCareerInterests.value = true;
     try {
       final res = await repo.getCareerInterests();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          final interests = res.body != null
-              ? CareerInterestModel.fromJson(res.body)
-              : CareerInterestModel();
-          careerInterests.value = interests;
-          selectedInterestAreas.value = interests.areasInteresse;
-          desiredPositions.value = interests.cargosDesejados;
-          openToOpportunities.value = interests.abertoOportunidadesInternas;
-          wantSuggestions.value = interests.desejaReceberSugestoes;
-          editCareerGoalsCtrl.text = interests.objetivosCarreira ?? '';
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        final interests = res.body != null
+            ? CareerInterestModel.fromJson(res.body)
+            : CareerInterestModel();
+        careerInterests.value = interests;
+        selectedInterestAreas.value = interests.areasInteresse;
+        desiredPositions.value = interests.cargosDesejados;
+        openToOpportunities.value = interests.abertoOportunidadesInternas;
+        wantSuggestions.value = interests.desejaReceberSugestoes;
+        editCareerGoalsCtrl.text = interests.objetivosCarreira ?? '';
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingCareerInterests.value = false;
+    }
+  }
+
+  Future<void> loadInterestOptions() async {
+    try {
+      final results = await Future.wait([
+        repo.getInterestOptions('AREA'),
+        repo.getInterestOptions('POSITION'),
+      ]);
+
+      await AuthStatusCode.getStatus(results[0], (_) {
+        final areas = (results[0].body as List?)?.cast<String>();
+        if (areas != null && areas.isNotEmpty) interestAreaOptions.value = areas;
+      }, (_) {});
+
+      await AuthStatusCode.getStatus(results[1], (_) {
+        final positions = (results[1].body as List?)?.cast<String>();
+        if (positions != null && positions.isNotEmpty) {
+          desiredPositionOptions.value = positions;
+        }
+      }, (_) {});
+    } catch (_) {
+      // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
     }
   }
 
@@ -946,29 +994,22 @@ class JobPortalController extends GetxController {
     selectedInterestAreas.value = list;
   }
 
-  void addDesiredPosition(String title) {
-    final trimmed = title.trim();
-    if (trimmed.isEmpty) return;
-
+  /// Cargos desejados agora só podem ser selecionados a partir do catálogo
+  /// cadastrado pelo RH (`desiredPositionOptions`) — sem texto livre.
+  void toggleDesiredPosition(String position) {
     final exists = desiredPositions.value.any(
-      (e) => e.titulo.toLowerCase() == trimmed.toLowerCase(),
+      (e) => e.titulo.toLowerCase() == position.toLowerCase(),
     );
     if (exists) {
-      editDesiredPositionCtrl.clear();
-      return;
+      desiredPositions.value = desiredPositions.value
+          .where((e) => e.titulo.toLowerCase() != position.toLowerCase())
+          .toList();
+    } else {
+      desiredPositions.value = [
+        ...desiredPositions.value,
+        DesiredPositionModel(id: position, titulo: position),
+      ];
     }
-
-    desiredPositions.value = [
-      ...desiredPositions.value,
-      DesiredPositionModel(id: trimmed, titulo: trimmed),
-    ];
-    editDesiredPositionCtrl.clear();
-  }
-
-  void removeDesiredPosition(String id) {
-    desiredPositions.value = desiredPositions.value
-        .where((e) => e.id != id)
-        .toList();
   }
 
   Future<bool> saveCareerInterests() async {
@@ -1037,13 +1078,9 @@ class JobPortalController extends GetxController {
     selectedApplication.value = null;
     try {
       final res = await repo.getApplicationDetails(applicationId);
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          selectedApplication.value = JobApplicationModel.fromJson(res.body);
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        selectedApplication.value = JobApplicationModel.fromJson(res.body);
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingApplicationDetails.value = false;
@@ -1101,15 +1138,11 @@ class JobPortalController extends GetxController {
     isLoadingFutureOpportunities.value = true;
     try {
       final res = await repo.getFutureOpportunities();
-      await AuthStatusCode.getStatus(
-        res,
-        (message) {
-          futureOpportunities.value = ((res.body['content'] ?? []) as List)
-              .map((e) => FutureOpportunityInterestModel.fromJson(e))
-              .toList();
-        },
-        (error) {},
-      );
+      await AuthStatusCode.getStatus(res, (message) {
+        futureOpportunities.value = ((res.body['content'] ?? []) as List)
+            .map((e) => FutureOpportunityInterestModel.fromJson(e))
+            .toList();
+      }, (error) {});
     } catch (_) {
     } finally {
       isLoadingFutureOpportunities.value = false;
@@ -1167,15 +1200,11 @@ class JobPortalController extends GetxController {
 
   Future<void> removeFutureOpportunityInterest(String id) async {
     final res = await repo.removeFutureOpportunity(id);
-    await AuthStatusCode.getStatus(
-      res,
-      (message) {
-        futureOpportunities.value = futureOpportunities.value
-            .where((e) => e.id != id)
-            .toList();
-      },
-      (error) {},
-    );
+    await AuthStatusCode.getStatus(res, (message) {
+      futureOpportunities.value = futureOpportunities.value
+          .where((e) => e.id != id)
+          .toList();
+    }, (error) {});
   }
 
   int get openJobsCount => jobs.value.where((e) => e.aberta).length;
@@ -1188,8 +1217,18 @@ class JobPortalController extends GetxController {
   int get profileCompletionPercentage =>
       careerProfile.value?.completionPercentage ?? 0;
 
+  /// `true` somente quando o currículo interno está 100% preenchido. Usado
+  /// para bloquear (em cinza) as telas do jobportal que não fazem parte do
+  /// próprio cadastro do currículo (vagas, candidaturas, interesses de
+  /// carreira, banco de oportunidades futuras) até que ele esteja completo.
+  bool get isCareerProfileComplete => profileCompletionPercentage == 100;
+
   List<String> _distinctValues(Iterable<String?> values) {
-    final list = values.whereType<String>().where((e) => e.isNotEmpty).toSet().toList();
+    final list = values
+        .whereType<String>()
+        .where((e) => e.isNotEmpty)
+        .toSet()
+        .toList();
     list.sort();
     return list;
   }

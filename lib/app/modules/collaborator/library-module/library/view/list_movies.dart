@@ -7,7 +7,6 @@ import '../../../../../services/config.service.dart';
 import '../../../../utils/components/progress_app.component.dart';
 import '../../../../utils/components/toolbars/filter_search.dart';
 import '../../../../utils/components/toolbars/toolbar_app.component.dart';
-import '../../player/view/player.dart';
 import '../controller/list_movies.controller.dart';
 import '../enums/categories_movie.enum.dart';
 import 'components/card_movie.dart';
@@ -86,7 +85,7 @@ class ListMoviesPage extends GetView<ListMoviesController> {
                                     return CardMovie(
                                       data: data,
                                       onPressed: (data) {
-                                        toPlayer(context, controller, data);
+                                        controller.toPlayer(context, data);
                                       },
                                     );
                                   },
@@ -105,13 +104,6 @@ class ListMoviesPage extends GetView<ListMoviesController> {
           }),
         ),
       ),
-    );
-  }
-
-  toPlayer(BuildContext context, ctrl, MediaModel data) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => PlayerPage(data: data)),
     );
   }
 }

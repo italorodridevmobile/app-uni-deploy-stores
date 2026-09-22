@@ -49,6 +49,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Este aplicativo precisa acessar a câmera para capturar sua foto durante a atualização cadastral.</string>
 
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Este aplicativo pode acessar o microfone durante a gravação de vídeos.</string>
+
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Este aplicativo pode solicitar sua localização quando necessário para funcionalidades específicas.</string>
 

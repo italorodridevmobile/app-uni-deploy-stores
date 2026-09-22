@@ -223,6 +223,15 @@ class JobPortalRepository {
         logDebug: 'updateCareerInterests',
       );
 
+  Future<Response> getInterestOptions(String type) => AsyncExtension.retry(
+        () => api.sendGet(
+          router: '/career/interests/options',
+          query: {'type': type},
+          skipLoading: true,
+        ),
+        logDebug: 'getInterestOptions',
+      );
+
   // -------------------------------------- Interesse em futuras oportunidades
   Future<Response> getFutureOpportunities({int page = 0, int size = 50}) =>
       AsyncExtension.retry(

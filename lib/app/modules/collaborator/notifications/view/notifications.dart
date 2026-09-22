@@ -9,6 +9,7 @@ import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/tab_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
+import '../../../utils/extensions/date_time_extensions.dart';
 import '../controller/notifications.controller.dart';
 import 'components/card_notification.component.dart';
 
@@ -48,23 +49,55 @@ class NotificationsPage extends GetView<NotificationsController> {
                   color: AppColor.pantone348C,
                 ),
               ),
-              SizedBox(height: 30),
+              SizedBox(height: 20),
+              buildMonthSelector(),
+              SizedBox(height: 20),
               TabsAppComponent(
                 fontSize: 18,
                 titlesTabs: ['Minhas', 'Geral'],
                 contentTabs: [buildNotifications(), buildNotifications()],
-                onChangeIndex: (index) {
-                  if (index == 0) {
-                    controller.filterNotificationsUser();
-                  } else {
-                    controller.filterGeneralNotifications();
-                  }
-                },
+                onChangeIndex: controller.onChangeTab,
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  buildMonthSelector() {
+    return ValueListenableBuilder<DateTime>(
+      valueListenable: controller.selectedMonth,
+      builder: (context, month, child) {
+        final canGoNext = controller.canGoToNextMonth;
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              onPressed: controller.previousMonth,
+              icon: Icon(Icons.chevron_left, color: AppColor.pantone348C),
+            ),
+            SizedBox(
+              width: 180,
+              child: TextAppComponent(
+                value:
+                    '${DateTimeExtensions.getMonthLabel(month.month)} de ${month.year}',
+                textAlign: TextAlign.center,
+                fontWeight: FontWeight.w800,
+                color: AppColor.pantone7722C,
+                fontSize: 16,
+              ),
+            ),
+            IconButton(
+              onPressed: canGoNext ? controller.nextMonth : null,
+              icon: Icon(
+                Icons.chevron_right,
+                color: canGoNext ? AppColor.pantone348C : AppColor.neutral2,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -78,12 +111,21 @@ class NotificationsPage extends GetView<NotificationsController> {
             valueListenable: controller.listNotificationsFilter,
             builder: (context, items, child) {
               return items.isNotEmpty
-                  ? ListView.builder(
-                      itemCount: items.length,
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return CardNotificationComponent(data: item);
+                  ? NotificationListener<ScrollNotification>(
+                      onNotification: (notification) {
+                        if (notification.metrics.pixels >=
+                            notification.metrics.maxScrollExtent - 200) {
+                          controller.loadMore();
+                        }
+                        return false;
                       },
+                      child: ListView.builder(
+                        itemCount: items.length,
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return CardNotificationComponent(data: item);
+                        },
+                      ),
                     )
                   : Obx(() {
                       final isLoading = configService.isLoading;
@@ -100,7 +142,12 @@ class NotificationsPage extends GetView<NotificationsController> {
             },
           ),
         ),
-        Divider(height: 0, color: AppColor.neutral2),
+        ValueListenableBuilder<bool>(
+          valueListenable: controller.isLoadingMore,
+          builder: (context, loading, child) => loading
+              ? LinearProgressIndicator(color: AppColor.pantone348C)
+              : Divider(height: 0, color: AppColor.neutral2),
+        ),
       ],
     );
   }

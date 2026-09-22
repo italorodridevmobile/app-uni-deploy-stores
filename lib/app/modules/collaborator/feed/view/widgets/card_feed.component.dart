@@ -54,8 +54,6 @@ class _CardFeedComponentState extends State<CardFeedComponent> {
   late int _likeCount;
   late int _commentCount;
 
-  ValueNotifier<bool> showMoreEvent = ValueNotifier(false);
-
   @override
   void initState() {
     super.initState();
@@ -218,27 +216,21 @@ class _CardFeedComponentState extends State<CardFeedComponent> {
               ),
             ),
           if ((post.text ?? '').isNotEmpty)
-            ValueListenableBuilder(
-              valueListenable: showMoreEvent,
-              builder: (context, showMore, child) {
-                return buildText(post.text.toString(), showMore);
+            buildText(post.text.toString(), false),
+          Container(
+            margin: EdgeInsets.only(left: 2),
+            child: InkWell(
+              onTap: () {
+                toDetailsPage(post);
               },
+              child: TextAppComponent(
+                value: 'Continuar lendo...',
+                fontWeight: FontWeight.w600,
+                color: AppColor.pantone348C,
+              ),
             ),
-          ValueListenableBuilder(
-            valueListenable: showMoreEvent,
-            builder: (context, showMore, child) {
-              return TextButton(
-                onPressed: () {
-                  toDetailsPage(post);
-                },
-                child: TextAppComponent(
-                  value: showMore == false ? 'Continuar lendo' : 'Ver menos',
-                  color: AppColor.neutral2,
-                ),
-              );
-            },
           ),
-          SizedBox(height: 6),
+          SizedBox(height: 16),
           if (post.type == TypePost.NOTICIA) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(16),

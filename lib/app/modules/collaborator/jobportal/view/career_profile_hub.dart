@@ -67,8 +67,12 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
                         subtitle:
                             '${profile?.experiencias.length ?? 0} experiência(s) cadastrada(s)',
                         filled: (profile?.experiencias.isNotEmpty ?? false),
-                        onTap: () =>
-                            Get.toNamed(RoutesApp.JOBPORTAL_EXPERIENCE_LIST),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_EXPERIENCE_LIST);
+                        },
                       ),
                       const SizedBox(height: 10),
                       SectionProgressTileComponent(
@@ -77,8 +81,12 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
                         subtitle:
                             '${profile?.formacoes.length ?? 0} formação(ões) cadastrada(s)',
                         filled: (profile?.formacoes.isNotEmpty ?? false),
-                        onTap: () =>
-                            Get.toNamed(RoutesApp.JOBPORTAL_EDUCATION_LIST),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_EDUCATION_LIST);
+                        },
                       ),
                       const SizedBox(height: 10),
                       SectionProgressTileComponent(
@@ -87,8 +95,12 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
                         subtitle:
                             '${profile?.cursos.length ?? 0} curso(s) cadastrado(s)',
                         filled: (profile?.cursos.isNotEmpty ?? false),
-                        onTap: () =>
-                            Get.toNamed(RoutesApp.JOBPORTAL_COURSES_LIST),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_COURSES_LIST);
+                        },
                       ),
                       const SizedBox(height: 10),
                       SectionProgressTileComponent(
@@ -97,7 +109,12 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
                         subtitle:
                             '${profile?.competencias.length ?? 0} competência(s) adicionada(s)',
                         filled: (profile?.competencias.isNotEmpty ?? false),
-                        onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_SKILLS),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_SKILLS);
+                        },
                       ),
                       const SizedBox(height: 10),
                       SectionProgressTileComponent(
@@ -106,7 +123,12 @@ class CareerProfileHubPage extends GetView<JobPortalController> {
                         subtitle:
                             '${profile?.idiomas.length ?? 0} idioma(s) cadastrado(s)',
                         filled: (profile?.idiomas.isNotEmpty ?? false),
-                        onTap: () => Get.toNamed(RoutesApp.JOBPORTAL_LANGUAGES),
+                        onTap: () {
+                          if (!controller.ensureCareerProfileCompleted()) {
+                            return;
+                          }
+                          Get.toNamed(RoutesApp.JOBPORTAL_LANGUAGES);
+                        },
                       ),
                     ],
                   ),

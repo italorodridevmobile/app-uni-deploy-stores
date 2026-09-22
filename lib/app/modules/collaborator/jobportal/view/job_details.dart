@@ -6,6 +6,7 @@ import '../../../../config/fonts/fonts.dart';
 import '../../../../data/models/jobportal/job_details.model.dart';
 import '../../../utils/components/alerts/error_screen.dart';
 import '../../../utils/components/button_app.component.dart';
+import '../../../utils/components/locked_feature_overlay.component.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
@@ -29,32 +30,38 @@ class JobDetailsPage extends GetView<JobPortalController> {
           ),
         ),
       ),
-      body: SafeArea(
-        child: Obx(() {
-            if (controller.errorJobDetails.value) {
-              return ErrorScreen(
-                tryAgainFunction: () {
-                  final job = controller.selectedJobDetails.value?.job;
-                  if (job?.id != null) controller.loadJobDetails(job!.id!);
+      body: ValueListenableBuilder(
+        valueListenable: controller.careerProfile,
+        builder: (context, _, __) => LockedFeatureOverlayComponent(
+          isLocked: !controller.isCareerProfileComplete,
+          child: SafeArea(
+            child: Obx(() {
+              if (controller.errorJobDetails.value) {
+                return ErrorScreen(
+                  tryAgainFunction: () {
+                    final job = controller.selectedJobDetails.value?.job;
+                    if (job?.id != null) controller.loadJobDetails(job!.id!);
+                  },
+                  showButtonBack: true,
+                );
+              }
+
+              if (controller.isLoadingJobDetails.value) {
+                return const Center(child: ProgressAppComponent());
+              }
+
+              return ValueListenableBuilder(
+                valueListenable: controller.selectedJobDetails,
+                builder: (context, JobDetailsModel? details, __) {
+                  if (details == null) return const SizedBox.shrink();
+                  return _buildContent(details);
                 },
-                showButtonBack: true,
               );
-            }
-
-            if (controller.isLoadingJobDetails.value) {
-              return const Center(child: ProgressAppComponent());
-            }
-
-            return ValueListenableBuilder(
-              valueListenable: controller.selectedJobDetails,
-              builder: (context, JobDetailsModel? details, __) {
-                if (details == null) return const SizedBox.shrink();
-                return _buildContent(details);
-              },
-            );
-          }),
+            }),
+          ),
         ),
-      );
+      ),
+    );
   }
 
   Widget _buildContent(JobDetailsModel details) {

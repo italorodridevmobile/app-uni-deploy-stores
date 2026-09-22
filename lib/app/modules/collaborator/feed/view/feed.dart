@@ -3,6 +3,7 @@ import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_feed.mod
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_multiplicate.model.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/widgets/card_collaborator_action.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/widgets/card_feed.component.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/widgets/stories_row.component.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.component.dart';
 import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
 import 'package:flutter/material.dart';
@@ -148,71 +149,81 @@ class _FeedPageState extends State<FeedPage> {
     return RefreshIndicator(
       color: AppColor.pantone348C,
       onRefresh: () => controller.loadFeed(page: 0, size: 10),
-      child: ValueListenableBuilder<bool>(
-        valueListenable: controller.isLoadingEvent,
-        builder: (context, isLoading, _) {
-          return ValueListenableBuilder(
-            valueListenable: controller.listPostsEvent,
-            builder: (context, list, child) {
-              if (isLoading && list.isEmpty) {
-                return _centeredLoading();
-              }
+      child: Column(
+        children: [
+          const StoriesRow(),
+          Expanded(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: controller.isLoadingEvent,
+              builder: (context, isLoading, _) {
+                return ValueListenableBuilder(
+                  valueListenable: controller.listPostsEvent,
+                  builder: (context, list, child) {
+                    if (isLoading && list.isEmpty) {
+                      return _centeredLoading();
+                    }
 
-              if (list.isEmpty) {
-                return _centeredMessage(
-                  'Nenhuma notícia para exibir no momento.',
-                );
-              }
+                    if (list.isEmpty) {
+                      return _centeredMessage(
+                        'Nenhuma notícia para exibir no momento.',
+                      );
+                    }
 
-              return NotificationListener<ScrollNotification>(
-                onNotification: (scrollInfo) {
-                  if (scrollInfo.metrics.axis == Axis.vertical &&
-                      scrollInfo.metrics.pixels >=
-                          scrollInfo.metrics.maxScrollExtent - 200) {
-                    controller.loadMore();
-                  }
-                  return false;
-                },
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: controller.isLoadingMoreEvent,
-                  builder: (context, isLoadingMore, _) {
-                    return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      itemCount: 1 + list.length + (isLoadingMore ? 1 : 0),
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return _buildCollaboratorActionsCarousel();
+                    return NotificationListener<ScrollNotification>(
+                      onNotification: (scrollInfo) {
+                        if (scrollInfo.metrics.axis == Axis.vertical &&
+                            scrollInfo.metrics.pixels >=
+                                scrollInfo.metrics.maxScrollExtent - 200) {
+                          controller.loadMore();
                         }
-                        final postIndex = index - 1;
-                        if (postIndex >= list.length) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                color: AppColor.pantone348C,
-                              ),
-                            ),
-                          );
-                        }
-                        PostFeedModel data = list[postIndex];
-                        return CardFeedComponent(
-                          key: ValueKey('${data.type}_${data.id}'),
-                          data: data,
-                          onToggleLike: controller.toggleLike,
-                          onFetchCommentsPage: (post, page) =>
-                              controller.fetchCommentsPage(post, page: page),
-                          onSubmitComment: controller.submitComment,
-                          onDeleteComment: controller.deletePostComment,
-                          canDeleteComment: controller.isMyComment,
-                        );
+                        return false;
                       },
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: controller.isLoadingMoreEvent,
+                        builder: (context, isLoadingMore, _) {
+                          return ListView.builder(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount:
+                                1 + list.length + (isLoadingMore ? 1 : 0),
+                            itemBuilder: (context, index) {
+                              if (index == 0) {
+                                return _buildCollaboratorActionsCarousel();
+                              }
+                              final postIndex = index - 1;
+                              if (postIndex >= list.length) {
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color: AppColor.pantone348C,
+                                    ),
+                                  ),
+                                );
+                              }
+                              PostFeedModel data = list[postIndex];
+                              return CardFeedComponent(
+                                key: ValueKey('${data.type}_${data.id}'),
+                                data: data,
+                                onToggleLike: controller.toggleLike,
+                                onFetchCommentsPage: (post, page) => controller
+                                    .fetchCommentsPage(post, page: page),
+                                onSubmitComment: controller.submitComment,
+                                onDeleteComment: controller.deletePostComment,
+                                canDeleteComment: controller.isMyComment,
+                              );
+                            },
+                          );
+                        },
+                      ),
                     );
                   },
-                ),
-              );
-            },
-          );
-        },
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
