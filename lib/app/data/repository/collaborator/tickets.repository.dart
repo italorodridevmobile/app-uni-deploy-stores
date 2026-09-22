@@ -24,7 +24,7 @@ class TicketsRepository {
       () => api.sendGet(
         router: '/ticket/userIdentify/${dataProfile.matricula}/status/$status',
       ),
-      logDebug: 'postExistTicket',
+      logDebug: 'getTicketsUser',
     );
   }
 }

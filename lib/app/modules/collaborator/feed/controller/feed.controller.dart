@@ -4,7 +4,6 @@ import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_feed.mod
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_multiplicate.model.dart';
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/feed_repository.dart';
 import 'package:app_colabora_unimedjp/app/data/utils/statuscode_validator.dart';
-import 'package:app_colabora_unimedjp/app/modules/utils/extensions/date_time_extensions.dart';
 import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -21,8 +20,8 @@ class FeedController extends GetxController {
   FeedRepository repo = FeedRepository();
   List<PostFeedModel> posts = [];
   ValueNotifier<List<PostFeedModel>> listPostsEvent = ValueNotifier([]);
-  ValueNotifier<List<PostMultiplicateModel>>
-  listPostsMultiplicateEvent = ValueNotifier([]);
+  ValueNotifier<List<PostMultiplicateModel>> listPostsMultiplicateEvent =
+      ValueNotifier([]);
   ValueNotifier<PaginationModel> pagination = ValueNotifier(PaginationModel());
   ValueNotifier<bool> isLoadingEvent = ValueNotifier(false);
   ValueNotifier<bool> isLoadingMoreEvent = ValueNotifier(false);
@@ -32,6 +31,8 @@ class FeedController extends GetxController {
       ValueNotifier<PaginationModel>(PaginationModel());
   ValueNotifier<List<PostFeedModel>> searchResultsEvent = ValueNotifier([]);
   ValueNotifier<bool> isSearchingEvent = ValueNotifier(false);
+  ValueNotifier<bool> isLoadingActionsEvent = ValueNotifier(false);
+
   String _lastHashtag = '';
   static const int commentsPageSize = 10;
   String get lastHashtag => _lastHashtag;
@@ -45,63 +46,6 @@ class FeedController extends GetxController {
     super.onInit();
     loadFeed(page: 0, size: _pageSize);
     loadPostsMultiplicate(page: 0, size: _pageSize);
-  }
-
-  Future<void> loadPostsMultiplicate({
-    required int page,
-    required int size,
-  }) async {
-    final bool isFirstPage = page == 0;
-
-    if (isLoadingEvent.value || isLoadingMoreEvent.value) return;
-
-    if (isFirstPage) {
-      isLoadingEvent.value = true;
-    } else {
-      isLoadingMoreEvent.value = true;
-    }
-
-    try {
-      final Response res = await repo.getPostsMultiplicate(
-        page: page,
-        size: size,
-        skipLoading: !isFirstPage,
-      );
-
-      await AuthStatusCode.getStatus(
-        res,
-        (success) {
-          if (res.body != null && res.body['content'] != null) {
-            paginationPosts.value = PaginationModel.fromJson(res.body);
-            _isLast = paginationPosts.value?.last ?? true;
-            _currentPage = page;
-
-            final novos = (res.body['content'] as List)
-                .map((i) => PostMultiplicateModel.fromJson(i))
-                .toList();
-
-            if (isFirstPage) {
-              listPostsMultiplicateEvent.value = novos;
-            } else {
-              final atuais = List<PostMultiplicateModel>.from(
-                listPostsEvent.value,
-              );
-              final existentes = atuais.map((p) => '${p.type}_${p.id}').toSet();
-              atuais.addAll(
-                novos.where((p) => !existentes.contains('${p.type}_${p.id}')),
-              );
-              listPostsMultiplicateEvent.value = atuais;
-            }
-          }
-        },
-        (error) {
-          print(error);
-        },
-      );
-    } finally {
-      isLoadingEvent.value = false;
-      isLoadingMoreEvent.value = false;
-    }
   }
 
   Future<void> loadFeed({required int page, required int size}) async {
@@ -153,6 +97,41 @@ class FeedController extends GetxController {
     } finally {
       isLoadingEvent.value = false;
       isLoadingMoreEvent.value = false;
+    }
+  }
+
+  /// Carrossel genérico de ações do colaborador (todas as
+  /// categorias/tipos), exibido logo acima da lista de posts do feed.
+  Future<void> loadPostsMultiplicate({
+    required int page,
+    required int size,
+  }) async {
+    if (isLoadingActionsEvent.value) return;
+    isLoadingActionsEvent.value = true;
+
+    try {
+      final Response res = await repo.getPostsMultiplicate(
+        page: page,
+        size: size,
+        skipLoading: true,
+      );
+
+      await AuthStatusCode.getStatus(
+        res,
+        (success) {
+          if (res.body != null && res.body['content'] != null) {
+            paginationPostsMultiplicate.value = PaginationModel.fromJson(
+              res.body,
+            );
+            listPostsMultiplicateEvent.value = (res.body['content'] as List)
+                .map((i) => PostMultiplicateModel.fromJson(i))
+                .toList();
+          }
+        },
+        (error) => print(error),
+      );
+    } finally {
+      isLoadingActionsEvent.value = false;
     }
   }
 

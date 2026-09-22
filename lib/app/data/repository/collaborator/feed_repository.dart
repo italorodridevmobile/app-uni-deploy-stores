@@ -12,7 +12,11 @@ class FeedRepository {
     bool skipLoading = false,
   }) async {
     return await AsyncExtension.retry(
-      () => api.sendGet(router: '/collaborator-action/all'),
+      () => api.sendGet(
+        router: '/collaborator-action/all',
+        query: {'page': '$page', 'size': '$size'},
+        skipLoading: skipLoading,
+      ),
     );
   }
 

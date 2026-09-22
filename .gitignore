@@ -18,6 +18,9 @@ migrate_working_dir/
 *.iws
 .idea/
 
+# Claude Code (local settings/permissions, não deve ser versionado)
+.claude/
+
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
@@ -48,3 +51,4 @@ android/app/local.properties
 
 # Key sign
 unimedjp-colabora.jks
+android/key.properties

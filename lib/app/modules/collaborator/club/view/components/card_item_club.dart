@@ -1,13 +1,11 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
-import 'package:image_loader_flutter/image_loader_flutter.dart';
 
 import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 import '../../../../../data/models/collaborator/item_club.model.dart';
 import '../../../../utils/components/text_app.component.dart';
-import '../../../../utils/extensions/convert.extencion.dart';
+import 'club_image.dart';
 
 class CardItemClub extends StatelessWidget {
   Function onPressed;
@@ -41,21 +39,7 @@ class CardItemClub extends StatelessWidget {
                       padding: EdgeInsetsGeometry.all(8),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: ImageLoaderFlutterWidgets(
-                          onTap: false,
-                          circle: false,
-                          radius: 100,
-                          image: data.bg.toString(),
-                          width: 60,
-                          height: 60,
-                          fit: BoxFit.cover,
-                          borderColor: AppColor.pantone348C,
-                          bgColor: Colors.white,
-                          placeHolderWidget: Icon(
-                            Icons.photo,
-                            color: Colors.white,
-                          ),
-                        ),
+                        child: ClubImage(data: data, size: 80),
                       ),
                     ),
                     TextComponent(
@@ -78,20 +62,12 @@ class CardItemClub extends StatelessWidget {
                     fontSize: 16,
                   ),
                 ),
-                Spacer()
+                Spacer(),
               ],
             ),
           ),
         ),
       ),
     );
-  }
-
-  Future<File?> loadImage(String fileBase64) async {
-    final file = await ConvertData.base64ToFile(
-      fileBase64,
-      '${DateTime.now().millisecondsSinceEpoch}.jpg',
-    );
-    return file;
   }
 }

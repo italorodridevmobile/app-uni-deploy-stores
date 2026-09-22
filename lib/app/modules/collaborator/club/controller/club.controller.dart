@@ -1,18 +1,15 @@
-import 'dart:convert';
-
+import 'package:app_colabora_unimedjp/app/data/repository/collaborator/uni_club.repository.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../data/keys/shared_preferences.keys.dart';
 import '../../../../data/models/collaborator/item_club.model.dart';
-import '../../../../data/repository/collaborator/library.repository.dart';
+import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../services/player.services.dart';
+import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../../../utils/components/toolbars/filter_search.dart';
 
 class ClubController extends GetxController {
-  final LibraryRepository repo = LibraryRepository();
+  final UniClubRepository repo = UniClubRepository();
   final PlayerService playerService = Get.find<PlayerService>();
   final ValueNotifier<List<CategoryClubModel>> listCategories =
       ValueNotifier<List<CategoryClubModel>>([]);
@@ -20,66 +17,69 @@ class ClubController extends GetxController {
       ValueNotifier<List<EnterpriseClubModel>>([]);
   final ValueNotifier<String> selectedCategory = ValueNotifier<String>('all');
   final ValueNotifier<List<FilterItem>> categoriesFilter = ValueNotifier([]);
-  RxBool isVisibleMentalmed = false.obs;
   final RxBool isLoading = false.obs;
-
-  @override
-  void onInit() {
-    isVisible();
-    super.onInit();
-  }
+  List<EnterpriseClubModel> _allEnterprises = [];
 
   @override
   void onReady() async {
-    await loadData();
+    await loadDataClub();
     super.onReady();
   }
 
-  isVisible() async {
-    SharedPreferences sp = await SharedPreferences.getInstance();
-    bool res = sp.getBool(MENTALMED_VIEW_KEY) ?? false;
-    isVisibleMentalmed.value = res;
+  loadDataClub() async {
+    listEnterprises.value = [];
+    _allEnterprises = [];
+    listCategories.value = [];
+    categoriesFilter.value = [];
+    selectedCategory.value = 'all';
+    Response res = await repo.getEnterprises();
+    await AuthStatusCode.getStatus(
+      res,
+      (success) {
+        if (res.body != null) {
+          final seen = <String>{};
+          _allEnterprises = [
+            for (var i in res.body)
+              if (seen.add(_dedupeKey(EnterpriseClubModel.fromJson(i))))
+                EnterpriseClubModel.fromJson(i),
+          ];
+          parseCategory();
+          filterByCategory();
+        }
+      },
+      (error) async {
+        await SnackbarAppComponent.show(Get.context!, text: error);
+      },
+    );
   }
 
-  Future<void> loadData() async {
-    try {
-      setLoading(true);
+  String _dedupeKey(EnterpriseClubModel e) => e.id != null
+      ? 'id:${e.id}'
+      : '${e.nome.trim().toLowerCase()}|${e.categoria?.trim().toLowerCase()}';
 
-      final jsonString = await loadJsonFromAssets();
-      final categories = parseCategory(jsonString);
-
-      listCategories.value = categories;
-
-      categoriesFilter.value = categories
-          .map((el) => FilterItem(label: el.nome, value: el.nome))
-          .toList();
-
-      listEnterprises.value = categories.expand((c) => c.empresas).toList();
-    } catch (e) {
-      debugPrint('Erro ao carregar dados: $e');
-    } finally {
-      setLoading(false);
+  void parseCategory() {
+    final grouped = <String, List<EnterpriseClubModel>>{};
+    for (final enterprise in _allEnterprises) {
+      final nome = enterprise.categoria?.trim() ?? '';
+      if (nome.isEmpty) continue;
+      grouped.putIfAbsent(nome, () => []).add(enterprise);
     }
-  }
 
-  List<CategoryClubModel> parseCategory(String jsonString) {
-    final data = json.decode(jsonString);
+    final categories =
+        grouped.entries
+            .map((e) => CategoryClubModel(nome: e.key, empresas: e.value))
+            .toList()
+          ..sort((a, b) => a.nome.toLowerCase().compareTo(b.nome.toLowerCase()));
 
-    var res = (data['categorias'] as List)
-        .map((e) => CategoryClubModel.fromJson(e))
+    listCategories.value = categories;
+    categoriesFilter.value = categories
+        .map((el) => FilterItem(label: el.nome, value: el.nome))
         .toList();
-    return res;
-  }
-
-  Future<String> loadJsonFromAssets() async {
-    return await rootBundle.loadString('assets/data/data_club.json');
   }
 
   void filterByCategory() {
     if (selectedCategory.value == 'all') {
-      listEnterprises.value = listCategories.value
-          .expand((c) => c.empresas)
-          .toList();
+      listEnterprises.value = List.of(_allEnterprises);
       return;
     }
 

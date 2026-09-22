@@ -6,12 +6,6 @@ import '../../../../../data/models/collaborator/post_feed.model.dart';
 import '../../../../utils/components/alerts/popup_double_app.component.dart';
 import '../../controller/feed.controller.dart';
 
-/// Bottom sheet de comentários de uma publicação do Feed.
-///
-/// - `isScrollControlled` + `Padding(viewInsets.bottom)` mantêm o campo de
-///   escrever sempre acima do teclado, sem quebrar o layout.
-/// - A lista é paginada por rolagem (mesma ideia do feed de posts): ao chegar
-///   perto do fim carrega a próxima página via [onFetchPage].
 class FeedCommentsSheet extends StatefulWidget {
   const FeedCommentsSheet({
     super.key,
