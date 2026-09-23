@@ -14,7 +14,7 @@ import '../../../utils/components/switch_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/jobportal.controller.dart';
-import 'components/skill_chip.component.dart';
+import 'components/searchable_chip_picker.component.dart';
 
 class CareerInterestsPage extends GetView<JobPortalController> {
   const CareerInterestsPage({super.key});
@@ -62,19 +62,11 @@ class CareerInterestsPage extends GetView<JobPortalController> {
                           return ValueListenableBuilder(
                             valueListenable: controller.selectedInterestAreas,
                             builder: (context, List<String> selected, __) {
-                              return Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: areaOptions
-                                    .map(
-                                      (area) => SkillChipComponent(
-                                        label: area,
-                                        selected: selected.contains(area),
-                                        onTap: () =>
-                                            controller.toggleInterestArea(area),
-                                      ),
-                                    )
-                                    .toList(),
+                              return SearchableChipPickerComponent(
+                                options: areaOptions,
+                                selected: selected,
+                                searchHint: 'Buscar área',
+                                onToggle: controller.toggleInterestArea,
                               );
                             },
                           );
@@ -97,26 +89,14 @@ class CareerInterestsPage extends GetView<JobPortalController> {
                             valueListenable: controller.desiredPositions,
                             builder:
                                 (context, List<DesiredPositionModel> list, __) {
-                                  final selected = list
-                                      .map((e) => e.titulo.toLowerCase())
-                                      .toSet();
-                                  return Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children: positionOptions
-                                        .map(
-                                          (position) => SkillChipComponent(
-                                            label: position,
-                                            selected: selected.contains(
-                                              position.toLowerCase(),
-                                            ),
-                                            onTap: () => controller
-                                                .toggleDesiredPosition(
-                                                  position,
-                                                ),
-                                          ),
-                                        )
+                                  return SearchableChipPickerComponent(
+                                    options: positionOptions,
+                                    selected: list
+                                        .map((e) => e.titulo)
                                         .toList(),
+                                    searchHint: 'Buscar cargo',
+                                    onToggle:
+                                        controller.toggleDesiredPosition,
                                   );
                                 },
                           );

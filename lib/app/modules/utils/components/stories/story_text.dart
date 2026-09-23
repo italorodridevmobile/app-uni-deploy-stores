@@ -18,8 +18,9 @@ import 'story_image.dart';
 /// rodapé de metadados, só descrição/data/selo AO VIVO.
 class StoryText extends StatelessWidget {
   final Story story;
+  final VoidCallback? onShowDetails;
 
-  const StoryText({super.key, required this.story});
+  const StoryText({super.key, required this.story, this.onShowDetails});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +77,11 @@ class StoryText extends StatelessWidget {
               ),
             ),
           ),
-        StoryMetaFooter(story: story, showTitle: !highlightTitle),
+        StoryMetaFooter(
+          story: story,
+          showTitle: !highlightTitle,
+          onShowDetails: onShowDetails,
+        ),
       ],
     );
   }

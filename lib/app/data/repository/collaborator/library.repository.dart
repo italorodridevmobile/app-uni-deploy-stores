@@ -47,6 +47,13 @@ class LibraryRepository {
     );
   }
 
+  Future<Response> getCategories() async {
+    return await AsyncExtension.retry(
+      () => api.sendGet(router: '/media/categories', skipLoading: true),
+      logDebug: 'getCategories',
+    );
+  }
+
   Future<Response> getCalendarDays({
     required String category,
     required String type,

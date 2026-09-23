@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../config/colors/colors.dart';
 import '../../../../../data/models/collaborator/profile.model.dart';
@@ -249,8 +251,7 @@ class _CardWalletComponentState extends State<CardWalletComponent>
                 Center(
                   child: TextAppComponent(
                     textAlign: TextAlign.center,
-                    value:
-                        formatterName(widget.data.setorNome.toString()),
+                    value: formatterName(widget.data.setorNome.toString()),
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
                     color: AppColor.pantone348C,
@@ -458,11 +459,8 @@ class _CardWalletComponentState extends State<CardWalletComponent>
                   TextAlign.left,
                 ),
                 _infoItem(
-                  DateTimeExtensions.formatDate(
-                    widget.data.data.toString(),
-                    'dd/mm/yyyy',
-                  ),
-                  "Entrada",
+                  formateDateBR(widget.data.data.toString()),
+                  "Admissão",
                   CrossAxisAlignment.end,
                   TextAlign.right,
                 ),
@@ -472,6 +470,11 @@ class _CardWalletComponentState extends State<CardWalletComponent>
         ),
       ],
     );
+  }
+
+  String formateDateBR(String data) {
+    final date = DateTime.parse(data);
+    return DateFormat('dd/MM/yyyy').format(date);
   }
 
   Widget buildContentInfoModalBack() {

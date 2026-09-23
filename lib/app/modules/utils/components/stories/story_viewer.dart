@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'story.model.dart';
 import 'story_content.dart';
+import 'story_details_sheet.dart';
 import 'story_progress_bar.dart';
 
 /// Player de Stories em tela cheia, no estilo Instagram.
@@ -39,7 +40,7 @@ class StoryViewer extends StatefulWidget {
     super.key,
     required this.stories,
     this.initialIndex = 0,
-    this.defaultDuration = const Duration(seconds: 5),
+    this.defaultDuration = const Duration(seconds: 10),
     this.onComplete,
     this.onStoryChanged,
     this.onClose,
@@ -147,6 +148,14 @@ class _StoryViewerState extends State<StoryViewer>
     if (_videoReady) _progressController.forward();
   }
 
+  /// Abre a sheet com a descrição completa do Story, pausando o progresso
+  /// enquanto o usuário lê e retomando ao fechar.
+  Future<void> _showDetails(Story story) async {
+    _pause();
+    await StoryDetailsSheet.show(context, story: story);
+    if (mounted) _resume();
+  }
+
   void _goToNext() {
     if (_currentIndex >= widget.stories.length - 1) {
       if (!_completedNotified) {
@@ -231,6 +240,7 @@ class _StoryViewerState extends State<StoryViewer>
                       onVideoDuration: (duration) =>
                           _onVideoDuration(index, duration),
                       onVideoError: () => _onVideoError(index),
+                      onShowDetails: () => _showDetails(story),
                     );
                   },
                 ),

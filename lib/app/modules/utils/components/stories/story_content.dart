@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../extensions/date_time_extensions.dart';
 import 'story.model.dart';
 import 'story_image.dart';
 import 'story_video.dart';
@@ -15,6 +16,7 @@ class StoryContent extends StatelessWidget {
   final bool paused;
   final ValueChanged<Duration> onVideoDuration;
   final VoidCallback onVideoError;
+  final VoidCallback? onShowDetails;
 
   const StoryContent({
     super.key,
@@ -22,6 +24,7 @@ class StoryContent extends StatelessWidget {
     required this.paused,
     required this.onVideoDuration,
     required this.onVideoError,
+    this.onShowDetails,
   });
 
   @override
@@ -29,7 +32,7 @@ class StoryContent extends StatelessWidget {
     final type = (story.type ?? '').toLowerCase();
 
     if (type == 'text') {
-      return StoryText(story: story);
+      return StoryText(story: story, onShowDetails: onShowDetails);
     }
 
     final Widget media = type == 'video'
@@ -47,7 +50,7 @@ class StoryContent extends StatelessWidget {
         const ColoredBox(color: Colors.black),
         media,
         const StoryReadabilityGradient(),
-        StoryMetaFooter(story: story),
+        StoryMetaFooter(story: story, onShowDetails: onShowDetails),
       ],
     );
   }
@@ -60,6 +63,20 @@ String? _imageSource(Story story) {
   final bg = story.bg?.trim();
   if (bg != null && bg.isNotEmpty) return bg;
   return story.url;
+}
+
+/// [Story.date] chega em ISO 8601 (ex.: "2026-09-22T11:06:18-03:00") — aqui
+/// vira "dd/MM/yyyy HH:mm", padrão br usado no resto do app (ver
+/// `CardCollaboratorAction.getStringDate`). Se não for parseável, mostra o
+/// valor cru em vez de sumir com a informação.
+String _formatStoryDate(String? raw) {
+  final value = raw?.trim() ?? '';
+  if (value.isEmpty) return '';
+  try {
+    return DateTimeExtensions.formatDate(value, 'dd/MM/yyyy HH:mm');
+  } catch (_) {
+    return value;
+  }
 }
 
 /// Gradiente escuro no topo e na base, para o texto ficar legível sobre
@@ -89,16 +106,19 @@ class StoryReadabilityGradient extends StatelessWidget {
   }
 }
 
-/// Bloco de metadados no rodapé: selo "AO VIVO", título, descrição e
-/// data. Compartilhado por image/video e reaproveitado por [StoryText].
+/// Bloco de metadados no rodapé: selo "AO VIVO", título, botão "Ver
+/// detalhes" (abre [StoryDetailsSheet] com a descrição completa) e data.
+/// Compartilhado por image/video e reaproveitado por [StoryText].
 class StoryMetaFooter extends StatelessWidget {
   final Story story;
   final bool showTitle;
+  final VoidCallback? onShowDetails;
 
   const StoryMetaFooter({
     super.key,
     required this.story,
     this.showTitle = true,
+    this.onShowDetails,
   });
 
   @override
@@ -106,8 +126,7 @@ class StoryMetaFooter extends StatelessWidget {
     final emphasis = story.emphasis ?? false;
     final isLive = story.isLive ?? false;
     final title = story.title?.trim() ?? '';
-    final description = story.description?.trim() ?? '';
-    final date = story.date?.trim() ?? '';
+    final date = _formatStoryDate(story.date);
 
     return Positioned(
       left: 0,
@@ -137,18 +156,9 @@ class StoryMetaFooter extends StatelessWidget {
                   maxLines: emphasis ? 3 : 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-              if (description.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(
-                  description,
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.88),
-                    fontSize: emphasis ? 15 : 13,
-                    height: 1.3,
-                  ),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              if (onShowDetails != null) ...[
+                const SizedBox(height: 10),
+                _DetailsButton(onTap: onShowDetails!),
               ],
               if (date.isNotEmpty) ...[
                 const SizedBox(height: 10),
@@ -163,6 +173,50 @@ class StoryMetaFooter extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Botão "Ver detalhes" que substitui a descrição inline do Story: abre
+/// [StoryDetailsSheet] com o conteúdo completo. Um `GestureDetector`
+/// próprio (não `InkWell`, pra não depender de um `Material` ancestral
+/// sobre um fundo escuro) — por ser a folha mais interna na árvore de
+/// gestos, ele "ganha" a arena de toque sobre o `GestureDetector` de tela
+/// cheia do [StoryViewer] (que avança/volta Story), então tocar aqui não
+/// também navega.
+class _DetailsButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _DetailsButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.16),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withOpacity(0.4)),
+        ),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.info_outline_rounded, color: Colors.white, size: 15),
+            SizedBox(width: 6),
+            Text(
+              'Ver detalhes',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -64,7 +64,7 @@ class Story {
 /// [fallback]. Não se aplica a Stories de vídeo, cuja duração vem do próprio
 /// player (ver [StoryVideo]).
 extension StoryDurationX on Story {
-  Duration displayDuration({Duration fallback = const Duration(seconds: 5)}) {
+  Duration displayDuration({Duration fallback = const Duration(seconds: 10)}) {
     final raw = time?.trim();
     if (raw == null || raw.isEmpty) return fallback;
 

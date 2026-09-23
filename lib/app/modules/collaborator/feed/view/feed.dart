@@ -8,6 +8,7 @@ import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.comp
 import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -151,7 +152,28 @@ class _FeedPageState extends State<FeedPage> {
       onRefresh: () => controller.loadFeed(page: 0, size: 10),
       child: Column(
         children: [
+          ValueListenableBuilder<bool>(
+            valueListenable: controller.isLoadingEvent,
+            builder: (context, isLoading, _) {
+              return isLoading == true
+                  ? Container()
+                  : Padding(
+                      padding: EdgeInsetsGeometry.only(left: 16),
+                      child: Row(
+                        children: [
+                          TextAppComponent(
+                            value: 'Eventos, dicas e comunicados',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                            color: AppColor.pantone7722C,
+                          ),
+                        ],
+                      ),
+                    );
+            },
+          ),
           const StoriesRow(),
+          Divider(height: 0, color: AppColor.neutral3),
           Expanded(
             child: ValueListenableBuilder<bool>(
               valueListenable: controller.isLoadingEvent,
