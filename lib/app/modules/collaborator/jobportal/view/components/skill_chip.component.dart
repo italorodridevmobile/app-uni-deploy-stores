@@ -39,11 +39,13 @@ class SkillChipComponent extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextAppComponent(
-              value: label,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: selected ? Colors.white : AppColor.pantone7722C,
+            Flexible(
+              child: TextAppComponent(
+                value: label,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: selected ? Colors.white : AppColor.pantone7722C,
+              ),
             ),
             if (onRemove != null) ...[
               const SizedBox(width: 4),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
+import 'package:lottie/lottie.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
 import '../../../../routers/app_routers.dart';
+import '../../../../services/profile.service.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
@@ -39,6 +41,11 @@ class JobPortalHomePage extends GetView<JobPortalController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  LottieBuilder.asset(
+                    'assets/animations/profissional_anim.json',
+                    width: 350,
+                  ),
+
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
                     child: TextAppComponent(
@@ -59,6 +66,7 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                     ),
                   ),
                   const SizedBox(height: 20),
+
                   _buildStats(),
                   const SizedBox(height: 24),
                   Padding(
@@ -165,7 +173,7 @@ class JobPortalHomePage extends GetView<JobPortalController> {
 
   Widget _buildStats() {
     return SizedBox(
-      height: 116,
+      height: 125,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
