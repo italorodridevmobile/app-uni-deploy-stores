@@ -89,7 +89,7 @@ class RoutesMenu {
       title: 'Meus dados',
       subtitle: 'Visualize seus dados.',
       router: RoutesApp.MEUS_DADOS,
-      type: TypeHomeEnum.ROUTER
+      type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
       icon: Icons.newspaper_outlined,
@@ -110,7 +110,7 @@ class RoutesMenu {
       title: 'Central de downloads',
       subtitle: 'Formulários, acordos coletivos, cartilhas e manuais.',
       router: RoutesApp.CENTRAL_DOWNLOADS,
-      type: TypeHomeEnum.ROUTER
+      type: TypeHomeEnum.ROUTER,
     ),
   ];
 
@@ -184,8 +184,8 @@ class RoutesMenu {
       icon: CupertinoIcons.gift_alt,
       title: 'Meu Uni clube',
       subtitle: 'Conheça os descontos em serviços de parceiros.',
-      router: RoutesApp.CLUB,
-      type: TypeHomeEnum.ROUTER,
+      router: MEU_UNI_CLUB,
+      type: TypeHomeEnum.PDF,
     ),
   ];
 

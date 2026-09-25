@@ -66,7 +66,6 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                     ),
                   ),
                   const SizedBox(height: 20),
-
                   _buildStats(),
                   const SizedBox(height: 24),
                   Padding(

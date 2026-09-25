@@ -201,23 +201,23 @@ validTypeRouter({required BuildContext context, required CardModel data}) {
   } else if (TypeHomeEnum.LINK == data.type) {
     openLink(data.router);
   } else if (TypeHomeEnum.PDF == data.type) {
-    toPreviewPDF(context, data.title, data.router, true);
+    toPreviewPDF(context, data.title, data.router);
   } else if (TypeHomeEnum.ROUTER == data.type) {
     Get.toNamed(data.router);
   }
 }
 
-void toPreviewPDF(
-  BuildContext context,
-  String title,
-  String url,
-  bool isNetwork,
-) {
+void toPreviewPDF(BuildContext context, String title, String url) {
+  final isAsset = url.startsWith('assets/');
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) =>
-          PreviewPDFComponent(title: title, url: url, isNetwork: isNetwork),
+      builder: (context) => PreviewPDFComponent(
+        title: title,
+        url: url,
+        isNetwork: !isAsset,
+        isAsset: isAsset,
+      ),
     ),
   );
 }

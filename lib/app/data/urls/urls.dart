@@ -1,4 +1,5 @@
 const CODIGO_CONDUTA = 'https://intranet.unimedjp.com.br/arquivos/codigo-conduta-colaborador.pdf?t=2022031602';
+const MEU_UNI_CLUB = 'assets/images/meu_uni_club.pdf';
 
 const ACORDO_COLETIVO_ENFERMEIROS = 'https://intranet.unimedjp.com.br/arquivos/acordo-coletivo/act-2023-2024-sindep.pdf?t=2026040922';
 const ACORDO_COLETIVO_FARMACEUTICOS = 'https://intranet.unimedjp.com.br/arquivos/acordo-coletivo/acordo-coletivo-farmaceuticos-2021-2023.pdf?t=2026040922';
