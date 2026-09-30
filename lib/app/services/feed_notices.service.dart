@@ -1,5 +1,6 @@
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/gallery_repository.dart';
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/notice_repository.dart';
+import 'package:app_colabora_unimedjp/app/services/coins.service.dart';
 import 'package:get/get.dart';
 
 import '../modules/utils/components/alerts/popup_app.component.dart';
@@ -21,7 +22,9 @@ class FeedNoticeService extends GetxService {
         contentText:
             'Continue acompanhando as novidades da Unimed JP e fique por dentro das nossas iniciativas. A sua participação faz a diferença!',
         titleButton: 'Continuar',
-        onPressedConfirm: () {},
+        onPressedConfirm: () {
+          Get.find<CoinsService>().loadCoins();
+        },
       );
     } else if (res.statusCode == 409) {
       print('Você já recebeu pontos por acessar esse conteúdo.');
@@ -37,7 +40,9 @@ class FeedNoticeService extends GetxService {
         contentText:
             'Continue acompanhando as novidades da Unimed JP e fique por dentro das nossas iniciativas. A sua participação faz a diferença!',
         titleButton: 'Continuar',
-        onPressedConfirm: () {},
+        onPressedConfirm: () {
+          Get.find<CoinsService>().loadCoins();
+        },
       );
     } else if (res.statusCode == 409) {
       print('Você já recebeu pontos por acessar esse conteúdo.');

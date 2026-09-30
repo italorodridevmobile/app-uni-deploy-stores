@@ -1,24 +1,18 @@
+import 'dart:typed_data';
+
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/uni_club.repository.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../data/models/collaborator/item_club.model.dart';
-import '../../../../data/utils/statuscode_validator.dart';
-import '../../../../services/player.services.dart';
-import '../../../utils/components/alerts/snackbar_app.component.dart';
-import '../../../utils/components/toolbars/filter_search.dart';
-
+/// Clube de benefícios: o catálogo é um único PDF enviado pelo RH no painel
+/// admin e baixado do backend a cada abertura da tela.
 class ClubController extends GetxController {
   final UniClubRepository repo = UniClubRepository();
-  final PlayerService playerService = Get.find<PlayerService>();
-  final ValueNotifier<List<CategoryClubModel>> listCategories =
-      ValueNotifier<List<CategoryClubModel>>([]);
-  final ValueNotifier<List<EnterpriseClubModel>> listEnterprises =
-      ValueNotifier<List<EnterpriseClubModel>>([]);
-  final ValueNotifier<String> selectedCategory = ValueNotifier<String>('all');
-  final ValueNotifier<List<FilterItem>> categoriesFilter = ValueNotifier([]);
+
+  final Rxn<Uint8List> pdfBytes = Rxn<Uint8List>();
   final RxBool isLoading = false.obs;
-  List<EnterpriseClubModel> _allEnterprises = [];
+
+  /// `true` quando o download terminou sem PDF (nenhum cadastrado ou falha).
+  final RxBool isUnavailable = false.obs;
 
   @override
   void onReady() async {
@@ -26,71 +20,14 @@ class ClubController extends GetxController {
     super.onReady();
   }
 
-  loadDataClub() async {
-    listEnterprises.value = [];
-    _allEnterprises = [];
-    listCategories.value = [];
-    categoriesFilter.value = [];
-    selectedCategory.value = 'all';
-    Response res = await repo.getEnterprises();
-    await AuthStatusCode.getStatus(
-      res,
-      (success) {
-        if (res.body != null) {
-          final seen = <String>{};
-          _allEnterprises = [
-            for (var i in res.body)
-              if (seen.add(_dedupeKey(EnterpriseClubModel.fromJson(i))))
-                EnterpriseClubModel.fromJson(i),
-          ];
-          parseCategory();
-          filterByCategory();
-        }
-      },
-      (error) async {
-        await SnackbarAppComponent.show(Get.context!, text: error);
-      },
-    );
-  }
+  Future<void> loadDataClub() async {
+    isLoading.value = true;
+    isUnavailable.value = false;
 
-  String _dedupeKey(EnterpriseClubModel e) => e.id != null
-      ? 'id:${e.id}'
-      : '${e.nome.trim().toLowerCase()}|${e.categoria?.trim().toLowerCase()}';
+    final bytes = await repo.getClubPdf();
 
-  void parseCategory() {
-    final grouped = <String, List<EnterpriseClubModel>>{};
-    for (final enterprise in _allEnterprises) {
-      final nome = enterprise.categoria?.trim() ?? '';
-      if (nome.isEmpty) continue;
-      grouped.putIfAbsent(nome, () => []).add(enterprise);
-    }
-
-    final categories =
-        grouped.entries
-            .map((e) => CategoryClubModel(nome: e.key, empresas: e.value))
-            .toList()
-          ..sort((a, b) => a.nome.toLowerCase().compareTo(b.nome.toLowerCase()));
-
-    listCategories.value = categories;
-    categoriesFilter.value = categories
-        .map((el) => FilterItem(label: el.nome, value: el.nome))
-        .toList();
-  }
-
-  void filterByCategory() {
-    if (selectedCategory.value == 'all') {
-      listEnterprises.value = List.of(_allEnterprises);
-      return;
-    }
-
-    final category = listCategories.value.firstWhereOrNull(
-      (c) => c.nome == selectedCategory.value,
-    );
-
-    listEnterprises.value = category?.empresas ?? [];
-  }
-
-  void setLoading(bool value) {
-    isLoading.value = value;
+    pdfBytes.value = bytes;
+    isUnavailable.value = bytes == null || bytes.isEmpty;
+    isLoading.value = false;
   }
 }

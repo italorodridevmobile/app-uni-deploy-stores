@@ -184,8 +184,8 @@ class RoutesMenu {
       icon: CupertinoIcons.gift_alt,
       title: 'Meu Uni clube',
       subtitle: 'Conheça os descontos em serviços de parceiros.',
-      router: MEU_UNI_CLUB,
-      type: TypeHomeEnum.PDF,
+      router: RoutesApp.CLUB,
+      type: TypeHomeEnum.ROUTER,
     ),
   ];
 

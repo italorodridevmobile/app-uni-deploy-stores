@@ -1,20 +1,13 @@
-import 'package:get/get.dart';
+import 'dart:typed_data';
 
-import '../../../modules/utils/extensions/async_extensions.dart';
-import '../../../services/authentication.service.dart';
 import '../../provider/api.provider.dart';
 
 class UniClubRepository {
   ApiProvider api = ApiProvider();
 
-  AuthenticationService getUser() {
-    return Get.find<AuthenticationService>();
-  }
-
-  Future<Response> getEnterprises() async {
-    return await AsyncExtension.retry(
-      () => api.sendGet(router: '/enterprise-club/all'),
-      logDebug: 'getEnterprises',
-    );
+  /// PDF vigente do clube de benefícios (`GET /enterprise-club/pdf`).
+  /// Retorna `null` quando não há PDF cadastrado (404) ou em falha de rede.
+  Future<Uint8List?> getClubPdf() async {
+    return await api.sendGetBytes(router: '/enterprise-club/pdf');
   }
 }

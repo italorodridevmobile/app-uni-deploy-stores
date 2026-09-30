@@ -73,7 +73,8 @@ class LibraryController extends GetxController {
         getMovies(),
         getPhotos(),
       ]);
-    } catch (e, s) {
+    } catch (e) {
+      print(e);
     } finally {
       isLoading.value = false;
     }
