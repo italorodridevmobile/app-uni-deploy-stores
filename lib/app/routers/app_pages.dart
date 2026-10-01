@@ -42,11 +42,13 @@ import '../modules/collaborator/jobportal/view/career_languages.dart';
 import '../modules/collaborator/jobportal/view/career_profile_hub.dart';
 import '../modules/collaborator/jobportal/view/career_profile_personal_form.dart';
 import '../modules/collaborator/jobportal/view/career_skills.dart';
+import '../modules/collaborator/jobportal/view/coordinator_talents.dart';
 import '../modules/collaborator/jobportal/view/future_opportunities.dart';
 import '../modules/collaborator/jobportal/view/job_details.dart';
 import '../modules/collaborator/jobportal/view/job_list.dart';
 import '../modules/collaborator/jobportal/view/jobportal_home.dart';
 import '../modules/collaborator/jobportal/view/recommended_jobs.dart';
+import '../modules/collaborator/jobportal/view/talent_curriculum.dart';
 import '../modules/collaborator/library-module/detail-gallery/bindings/detail_gallery.bind.dart';
 import '../modules/collaborator/library-module/detail-gallery/view/detail_gallery.dart';
 import '../modules/collaborator/library-module/detail-notice/bindings/detail_notice.bind.dart';
@@ -645,6 +647,20 @@ class AppPages {
     GetPage(
       name: RoutesApp.JOBPORTAL_APPLICATION_SUCCESS,
       page: () => const ApplicationSuccessPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_COORDINATOR_TALENTS,
+      page: () => const CoordinatorTalentsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_TALENT_CURRICULUM,
+      page: () => const TalentCurriculumPage(),
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: JobPortalBinding(),

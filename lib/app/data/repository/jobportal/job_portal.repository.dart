@@ -199,6 +199,16 @@ class JobPortalRepository {
         logDebug: 'updateSkill',
       );
 
+  /// Catálogo global de competências (sugestões da tela "Minhas Competências").
+  Future<Response> getSkillCatalog({int size = 200}) => AsyncExtension.retry(
+        () => api.sendGet(
+          router: '/career/skills',
+          query: {'page': '0', 'size': '$size'},
+          skipLoading: true,
+        ),
+        logDebug: 'getSkillCatalog',
+      );
+
   Future<Response> deleteSkill(String id) => AsyncExtension.retry(
         () => api.sendDelete(
           router: '/career/profile/skills/$id',
@@ -266,6 +276,25 @@ class JobPortalRepository {
           skipLoading: true,
         ),
         logDebug: 'removeFutureOpportunity',
+      );
+
+  // ------------------------------------- Coordenação (talentos da área)
+  /// O backend identifica o coordenador (cargo) e a área (setor) pelo JWT.
+  Future<Response> getCoordinatorTalents() => AsyncExtension.retry(
+        () => api.sendGet(
+          router: '/career/coordinator/talents',
+          skipLoading: true,
+        ),
+        logDebug: 'getCoordinatorTalents',
+      );
+
+  Future<Response> getCoordinatorTalentCurriculum(String userId) =>
+      AsyncExtension.retry(
+        () => api.sendGet(
+          router: '/career/coordinator/talents/$userId',
+          skipLoading: true,
+        ),
+        logDebug: 'getCoordinatorTalentCurriculum',
       );
 
   // ---------------------------------------------------- Candidaturas

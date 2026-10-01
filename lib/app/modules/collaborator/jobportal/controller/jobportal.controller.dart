@@ -14,6 +14,7 @@ import '../../../../data/models/jobportal/language.model.dart';
 import '../../../../data/models/jobportal/professional_experience.model.dart';
 import '../../../../data/models/jobportal/recommended_job.model.dart';
 import '../../../../data/models/jobportal/skill.model.dart';
+import '../../../../data/models/jobportal/talent.model.dart';
 import '../../../../data/repository/jobportal/job_portal.repository.dart';
 import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../routers/app_routers.dart';
@@ -32,21 +33,19 @@ class JobPortalController extends GetxController {
 
   ProfileService get profileService => Get.find<ProfileService>();
 
-  /// Sugestões de "Meus Interesses" — cadastráveis no painel admin
-  /// (`/api/admin/career/interest-options`). Os notifiers começam com o
-  /// fallback estático de [JobPortalSuggestions] e são substituídos pelo
-  /// catálogo do backend assim que [loadInterestOptions] retorna; se a
-  /// chamada falhar, o fallback permanece.
   final ValueNotifier<List<String>> interestAreaOptions = ValueNotifier(
     JobPortalSuggestions.areasInteresse,
   );
   final ValueNotifier<List<String>> desiredPositionOptions = ValueNotifier(
     JobPortalSuggestions.cargosDesejados,
   );
+  final ValueNotifier<List<String>> skillOptions = ValueNotifier(
+    JobPortalSuggestions.competencias,
+  );
 
   List<String> get areasInteresseSugeridas => interestAreaOptions.value;
   List<String> get cargosDesejadosSugeridos => desiredPositionOptions.value;
-  List<String> get competenciasSugeridas => JobPortalSuggestions.competencias;
+  List<String> get competenciasSugeridas => skillOptions.value;
 
   final ValueNotifier<List<InternalJobModel>> jobs = ValueNotifier([]);
   final ValueNotifier<List<InternalJobModel>> filteredJobs = ValueNotifier([]);
@@ -195,6 +194,18 @@ class JobPortalController extends GetxController {
   futureOpportunities = ValueNotifier([]);
   final RxBool isLoadingFutureOpportunities = false.obs;
 
+  /// Talentos interessados na área do coordenador logado. Quem é
+  /// coordenador (e qual a área) é decidido pelo backend.
+  final ValueNotifier<CoordinatorTalentsModel> coordinatorTalents =
+      ValueNotifier(CoordinatorTalentsModel());
+  final ValueNotifier<String?> selectedCoordinatorArea = ValueNotifier(null);
+  final RxBool isLoadingCoordinatorTalents = false.obs;
+  final ValueNotifier<TalentCurriculumModel?> selectedTalentCurriculum =
+      ValueNotifier(null);
+  final RxBool isLoadingTalentCurriculum = false.obs;
+  final RxBool errorTalentCurriculum = false.obs;
+  final RxBool errorCoordinatorTalents = false.obs;
+
   @override
   void onInit() {
     loadJobs();
@@ -202,8 +213,10 @@ class JobPortalController extends GetxController {
     loadCareerProfile();
     loadCareerInterests();
     loadInterestOptions();
+    loadSkillOptions();
     loadApplications();
     loadFutureOpportunities();
+    loadCoordinatorTalents();
     super.onInit();
   }
 
@@ -970,7 +983,8 @@ class JobPortalController extends GetxController {
 
       await AuthStatusCode.getStatus(results[0], (_) {
         final areas = (results[0].body as List?)?.cast<String>();
-        if (areas != null && areas.isNotEmpty) interestAreaOptions.value = areas;
+        if (areas != null && areas.isNotEmpty)
+          interestAreaOptions.value = areas;
       }, (_) {});
 
       await AuthStatusCode.getStatus(results[1], (_) {
@@ -978,6 +992,26 @@ class JobPortalController extends GetxController {
         if (positions != null && positions.isNotEmpty) {
           desiredPositionOptions.value = positions;
         }
+      }, (_) {});
+    } catch (_) {
+      // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
+    }
+  }
+
+  /// Sugestões de competências vêm do catálogo do backend
+  /// (`GET /career/skills`, cadastrável no painel admin). Se a chamada
+  /// falhar ou o catálogo estiver vazio, mantém o fallback estático.
+  Future<void> loadSkillOptions() async {
+    try {
+      final res = await repo.getSkillCatalog();
+      await AuthStatusCode.getStatus(res, (_) {
+        final names = ((res.body['content'] ?? []) as List)
+            .map((e) => (e['name'] ?? '').toString().trim())
+            .where((e) => e.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+        if (names.isNotEmpty) skillOptions.value = names;
       }, (_) {});
     } catch (_) {
       // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
@@ -1205,6 +1239,94 @@ class JobPortalController extends GetxController {
           .where((e) => e.id != id)
           .toList();
     }, (error) {});
+  }
+
+  /// Quem tem "COORDENADOR(A)" no cargo pode ver os talentos interessados
+  /// na sua área — equivalente mobile da tela "Interesses de Carreira" do
+  /// painel admin, restrita à área do coordenador.
+  bool get isCoordinator => coordinatorTalents.value.coordenador;
+
+  String get coordinatorSector => coordinatorTalents.value.setor ?? '';
+
+  List<String> get coordinatorAreas =>
+      coordinatorTalents.value.talentosPorArea.keys.toList();
+
+  int coordinatorTalentsCount(String area) =>
+      coordinatorTalents.value.talentosPorArea[area]?.length ?? 0;
+
+  /// Talentos da área selecionada, ou de todas as áreas (sem repetir
+  /// colaborador) quando nenhuma está selecionada.
+  List<TalentModel> get visibleCoordinatorTalents {
+    final byArea = coordinatorTalents.value.talentosPorArea;
+    final area = selectedCoordinatorArea.value;
+    if (area != null) return byArea[area] ?? [];
+
+    final seen = <String>{};
+    return byArea.values
+        .expand((list) => list)
+        .where((talent) => seen.add(talent.userId))
+        .toList();
+  }
+
+  void selectCoordinatorArea(String? area) {
+    selectedCoordinatorArea.value = area;
+  }
+
+  String? _selectedTalentUserId;
+
+  Future<void> reloadTalentCurriculum() async {
+    if (_selectedTalentUserId != null) {
+      await loadTalentCurriculum(_selectedTalentUserId!);
+    }
+  }
+
+  Future<void> loadTalentCurriculum(String userId) async {
+    _selectedTalentUserId = userId;
+    isLoadingTalentCurriculum.value = true;
+    errorTalentCurriculum.value = false;
+    selectedTalentCurriculum.value = null;
+    try {
+      final res = await repo.getCoordinatorTalentCurriculum(userId);
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          selectedTalentCurriculum.value = TalentCurriculumModel.fromJson(
+            res.body,
+          );
+        },
+        (error) {
+          errorTalentCurriculum.value = true;
+        },
+      );
+    } catch (_) {
+      errorTalentCurriculum.value = true;
+    } finally {
+      isLoadingTalentCurriculum.value = false;
+    }
+  }
+
+  Future<void> loadCoordinatorTalents() async {
+    isLoadingCoordinatorTalents.value = true;
+    errorCoordinatorTalents.value = false;
+    selectedCoordinatorArea.value = null;
+    try {
+      final res = await repo.getCoordinatorTalents();
+      await AuthStatusCode.getStatus(
+        res,
+        (message) {
+          coordinatorTalents.value = CoordinatorTalentsModel.fromJson(
+            res.body,
+          );
+        },
+        (error) {
+          errorCoordinatorTalents.value = true;
+        },
+      );
+    } catch (_) {
+      errorCoordinatorTalents.value = true;
+    } finally {
+      isLoadingCoordinatorTalents.value = false;
+    }
   }
 
   int get openJobsCount => jobs.value.where((e) => e.aberta).length;

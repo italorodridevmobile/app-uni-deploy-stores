@@ -88,9 +88,13 @@ class CareerSkillsPage extends GetView<JobPortalController> {
                   color: AppColor.pantone7722C,
                 ),
                 const SizedBox(height: 10),
-                ValueListenableBuilder(
-                  valueListenable: controller.careerProfile,
-                  builder: (context, CareerProfileModel? profile, __) {
+                AnimatedBuilder(
+                  animation: Listenable.merge([
+                    controller.careerProfile,
+                    controller.skillOptions,
+                  ]),
+                  builder: (context, __) {
+                    final profile = controller.careerProfile.value;
                     final existing = (profile?.competencias ?? <SkillModel>[])
                         .map((e) => e.nome.toLowerCase())
                         .toSet();

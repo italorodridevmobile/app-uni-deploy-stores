@@ -60,7 +60,7 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: TextAppComponent(
                       value:
-                          'Descubra oportunidades internas, cuide do seu perfil profissional e acompanhe suas candidaturas.',
+                          'Mantenha seu perfil atualizado para que os coordenadores possam identificar futuras oportunidades para você.',
                       fontSize: 13,
                       color: AppColor.neutral1,
                     ),
@@ -157,6 +157,38 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                           onTap: () => Get.toNamed(
                             RoutesApp.JOBPORTAL_FUTURE_OPPORTUNITIES,
                           ),
+                        ),
+                        ValueListenableBuilder(
+                          valueListenable: controller.coordinatorTalents,
+                          builder: (context, _, __) {
+                            if (!controller.isCoordinator) {
+                              return const SizedBox.shrink();
+                            }
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 20),
+                                TextAppComponent(
+                                  value: 'Coordenação',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: AppFont.UnimedSlab,
+                                  color: AppColor.pantone7722C,
+                                ),
+                                const SizedBox(height: 12),
+                                SectionProgressTileComponent(
+                                  icon: Icons.groups_outlined,
+                                  title: 'Meu banco de talentos',
+                                  subtitle:
+                                      'Colaboradores interessados na sua área',
+                                  filled: false,
+                                  onTap: () => Get.toNamed(
+                                    RoutesApp.JOBPORTAL_COORDINATOR_TALENTS,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ],
                     ),

@@ -74,4 +74,8 @@ abstract class RoutesApp {
   static const JOBPORTAL_APPLICATION_REVIEW = '/jobportal/candidatura-revisao';
   static const JOBPORTAL_APPLICATION_SUCCESS =
       '/jobportal/candidatura-enviada';
+  static const JOBPORTAL_COORDINATOR_TALENTS =
+      '/jobportal/coordenacao/talentos';
+  static const JOBPORTAL_TALENT_CURRICULUM =
+      '/jobportal/coordenacao/talentos/curriculo';
 }
