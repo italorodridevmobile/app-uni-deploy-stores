@@ -41,6 +41,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
           }
           
           return SingleChildScrollView(
+            controller: controller.scrollController,
             child: Column(
               children: [
                 Stack(

@@ -41,6 +41,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
           }
 
           return SingleChildScrollView(
+            controller: controller.scrollController,
             child: Column(
               children: [
                 Stack(

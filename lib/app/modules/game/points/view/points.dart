@@ -1,11 +1,13 @@
 import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:app_colabora_unimedjp/app/config/fonts/fonts.dart';
 import 'package:app_colabora_unimedjp/app/modules/game/points/enums/level_ranking.enum.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/points/view/components/ranking_linear_progress.component.dart';
 import 'package:app_colabora_unimedjp/app/modules/game/points/view/components/toolbar_points.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
 
+import '../../../../services/coins.service.dart';
 import '../../../../services/config.service.dart';
 import '../../../utils/components/alerts/info_list_clear_app.component.dart';
 import '../../../utils/components/progress_app.component.dart';
@@ -19,6 +21,7 @@ import 'components/list_purchase.component.dart';
 
 class PointsPage extends GetView<PointsController> {
   final ConfigService configService = Get.find<ConfigService>();
+  final CoinsService coinsService = Get.find<CoinsService>();
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +31,21 @@ class PointsPage extends GetView<PointsController> {
           child: Column(
             children: [
               ToolbarPointsComponent(),
+              Padding(
+                padding: EdgeInsetsGeometry.all(16),
+                child: Obx(() {
+                  final coins = coinsService.coins;
+                  return RankingLinearProgress(
+                    currentValue: coins.value,
+                    steps: [
+                      LevelRankingEnum.iniciante,
+                      LevelRankingEnum.bronze,
+                      LevelRankingEnum.prata,
+                      LevelRankingEnum.ouro,
+                    ],
+                  );
+                }),
+              ),
               Padding(
                 padding: EdgeInsetsGeometry.only(
                   left: 18,
@@ -119,11 +137,11 @@ class PointsPage extends GetView<PointsController> {
         ),
         SizedBox(height: 10),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(2060),
+        buildCardInfoLevel(LevelRankingEnum.bronze.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(2884),
+        buildCardInfoLevel(LevelRankingEnum.prata.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(3296),
+        buildCardInfoLevel(LevelRankingEnum.ouro.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
 
         Column(

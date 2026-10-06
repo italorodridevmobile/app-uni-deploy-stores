@@ -102,6 +102,7 @@ class _ToolbarPointsComponentState extends State<ToolbarPointsComponent>
                             ),
                           ),
                         ),
+
                         SizedBox(
                           width: 80,
                           child: Row(
@@ -129,7 +130,9 @@ class _ToolbarPointsComponentState extends State<ToolbarPointsComponent>
                                   ),
                                 ),
                                 TextSpan(
-                                  text: LevelRankingEnum.fromPoints(coins.value).label,
+                                  text: LevelRankingEnum.fromPoints(
+                                    coins.value,
+                                  ).label,
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     fontFamily: AppFont.UnimedSlab,
