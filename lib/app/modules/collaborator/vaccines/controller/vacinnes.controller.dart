@@ -1,5 +1,10 @@
+import 'dart:io';
+
 import 'package:add_2_calendar/add_2_calendar.dart';
+import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
+import 'package:flutter_crise/components/alert-dialog-popup.component.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../data/keys/schedules_keys.dart';
 import '../../../../data/models/collaborator/vaccine.model.dart';
@@ -65,13 +70,19 @@ class VacinnesController extends GetxController {
       description: getDescription(data),
       location: 'Entrar em contato com a Medicina Ocupacional, Ramal 8629',
       startDate: DateTimeExtensions.parseDate(
-        date: DateTimeExtensions.formatDate(data.getNextDoseDate().toString(), 'dd-MM-yyyy'),
+        date: DateTimeExtensions.formatDate(
+          data.getNextDoseDate().toString(),
+          'dd-MM-yyyy',
+        ),
         hours: 8,
         minutes: 0,
         separator: '-',
       ).subtract(const Duration(days: 1)),
       endDate: DateTimeExtensions.parseDate(
-        date: DateTimeExtensions.formatDate(data.getNextDoseDate().toString(), 'dd-MM-yyyy'),
+        date: DateTimeExtensions.formatDate(
+          data.getNextDoseDate().toString(),
+          'dd-MM-yyyy',
+        ),
         hours: 17,
         minutes: 0,
         separator: '-',
@@ -114,5 +125,42 @@ class VacinnesController extends GetxController {
 
   String getDescription(VaccineModel data) {
     return '${data.dose != null ? '${data.name} - ${data.dose}º Dose' : data.name} - ${data.dtApplication.formatDatePT()}';
+  }
+
+  showInfoCardVaccines() async {
+    await AlertDialogPopupsComponent.show(
+      Get.context!,
+      imageUrl: '',
+      titleText: 'Deseja enviar seu cartão de vacinação?',
+      contentText:
+          'Mantenha seu cartão de vacinação atualizado. Envie uma foto do seu cartão pelo nosso WhatsApp e nossa equipe irá realizar a atualização.',
+      confirmText: 'Enviar pelo WhatsApp',
+      colorPrimary: AppColor.pantone348C,
+      colorText: AppColor.pantone7722C,
+      fontSizeTitle: 26,
+      onPressedCancel: () {},
+      onPressedConfirm: () {
+        callWhatsapp('+558394448736');
+      },
+    );
+  }
+
+  Future<void> callWhatsapp(String contact) async {
+    final message =
+        'Olá, Tomei uma nova vacina e gostaria de enviar meu cartão de vacinação atualizado.';
+
+    final androidUrl =
+        'whatsapp://send?phone=$contact&text=${Uri.encodeComponent(message)}';
+
+    final iosUrl =
+        'https://wa.me/$contact?text=${Uri.encodeComponent(message)}';
+
+    try {
+      if (Platform.isIOS) {
+        await launchUrl(Uri.parse(iosUrl));
+      } else {
+        await launchUrl(Uri.parse(androidUrl));
+      }
+    } catch (_) {}
   }
 }

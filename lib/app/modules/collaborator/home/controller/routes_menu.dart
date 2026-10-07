@@ -197,6 +197,13 @@ class RoutesMenu {
       router: CODIGO_CONDUTA,
       type: TypeHomeEnum.PDF,
     ),
+    CardModel(
+      icon: CupertinoIcons.phone,
+      title: 'Canal de denúncia',
+      subtitle: 'Canal de denúncias da Unimed JP.',
+      router: CANAL_DENUNCIAS,
+      type: TypeHomeEnum.LINK,
+    ),
   ];
 
   static final cooperados = [
