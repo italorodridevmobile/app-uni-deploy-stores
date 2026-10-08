@@ -67,7 +67,11 @@ class PointsController extends GetxController {
         (message) async {
           if (res.body['content'] != null) {
             paginationHistoricPoints.value = PaginationModel.fromJson(res.body);
-            _isLastPoints = paginationHistoricPoints.value?.last ?? true;
+            // O PageResponse do backend não envia `last`; deriva de
+            // `number`/`totalPages`.
+            final number = res.body['number'] ?? page;
+            final totalPages = res.body['totalPages'] ?? 0;
+            _isLastPoints = (number + 1) >= totalPages;
             _currentPointsPage = page;
 
             final novos = (res.body['content'] as List)

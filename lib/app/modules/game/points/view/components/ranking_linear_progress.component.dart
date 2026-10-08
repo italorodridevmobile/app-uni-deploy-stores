@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../enums/level_ranking.enum.dart';
@@ -35,7 +36,7 @@ class RankingLinearProgress extends StatelessWidget {
               height: height,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColor.neutral2,
                 borderRadius: BorderRadius.circular(height),
               ),
             ),
@@ -77,7 +78,7 @@ class RankingLinearProgress extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: currentValue >= step.minPoints
                     ? step.color
-                    : Colors.grey,
+                    : AppColor.neutral2,
               ),
             );
           }).toList(),
@@ -143,11 +144,8 @@ class _StepIndicator extends StatelessWidget {
       height: 20,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: reached ? step.color : Colors.white,
-        border: Border.all(
-          color: reached ? step.color : Colors.grey.shade400,
-          width: 2,
-        ),
+        color: AppColor.pantone7722C,
+        border: Border.all(color: AppColor.pantone7722C, width: 2),
       ),
       child: reached
           ? const Icon(Icons.check, size: 12, color: Colors.white)

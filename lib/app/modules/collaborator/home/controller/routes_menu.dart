@@ -9,6 +9,13 @@ import '../view/components/list_menu_home.component.dart';
 class RoutesMenu {
   static final itemsMenu = [
     CardModel(
+      icon: Icons.share_outlined,
+      title: 'Compartilhe o app',
+      subtitle: 'Compartilhe o app e ganhe pontos.',
+      router: RoutesApp.COMPARTILHAR_APP,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
       icon: Icons.trending_up_outlined,
       title: 'Minha Carreira',
       subtitle: 'Vagas internas, seu perfil profissional e candidaturas.',

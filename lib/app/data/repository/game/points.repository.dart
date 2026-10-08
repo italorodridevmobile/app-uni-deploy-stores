@@ -20,15 +20,18 @@ class PointsRepository {
     return res;
   }
 
+  /// Histórico de pontos do usuário logado ou, quando informado, de outro
+  /// colaborador (ex.: ao abrir um card do ranking).
   Future<Response> getHistoricPointsByUser({
     required int page,
     required int size,
     bool skipLoading = false,
+    String? userId,
   }) async {
-    String userId = getUser().userSession.value!.userId;
+    final id = userId ?? getUser().userSession.value!.userId;
     final res = await AsyncExtension.retry(
       () => api.sendGet(
-        router: '/api/users/$userId/coins/transactions',
+        router: '/api/users/$id/coins/transactions',
         query: {'page': '$page', 'size': '$size'},
         skipLoading: skipLoading,
       ),

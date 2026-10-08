@@ -3,6 +3,8 @@ import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/bindings/fee
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/create_post.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/feed.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/tabs-home/bidings/tabs_home_collaborator.bind.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/share-app/bindings/share_app.bind.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/share-app/view/share_app.dart';
 import 'package:get/get.dart';
 
 import '../config/colors/colors.dart';
@@ -418,6 +420,13 @@ class AppPages {
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: ShareIdeaBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.COMPARTILHAR_APP,
+      page: () => ShareAppPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ShareAppBinding(),
     ),
     GetPage(
       name: RoutesApp.FAQ,

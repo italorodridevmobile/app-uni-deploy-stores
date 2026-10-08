@@ -32,6 +32,15 @@ class PointsPage extends GetView<PointsController> {
             children: [
               ToolbarPointsComponent(),
               Padding(
+                padding: EdgeInsets.all(8),
+                child: TextAppComponent(
+                  value: getIntervalLabel(DateTime.now()),
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppFont.UnimedSlab,
+                  color: AppColor.pantone1585C,
+                ),
+              ),
+              Padding(
                 padding: EdgeInsetsGeometry.all(16),
                 child: Obx(() {
                   final coins = coinsService.coins;
@@ -96,9 +105,6 @@ class PointsPage extends GetView<PointsController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SizedBox(height: 10),
-        Image.asset('assets/images/mockup_vr.png', width: 150),
-        SizedBox(height: 10),
         /*
         Padding(
           padding: EdgeInsets.only(left: 16, right: 16),
@@ -208,6 +214,14 @@ class PointsPage extends GetView<PointsController> {
                 textAlign: TextAlign.center,
               ),
             ),
+            SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset('assets/images/mockup_vr.png', width: 150),
+              ],
+            ),
+            SizedBox(height: 10),
           ],
         ),
       ],
@@ -274,28 +288,33 @@ class PointsPage extends GetView<PointsController> {
                 });
               }
 
-              return NotificationListener<ScrollNotification>(
-                onNotification: (scrollInfo) {
-                  if (scrollInfo.metrics.axis == Axis.vertical &&
-                      scrollInfo.metrics.pixels >=
-                          scrollInfo.metrics.maxScrollExtent - 200) {
-                    controller.loadMoreHistoricPoints();
-                  }
+              // ScrollMetricsNotification cobre o caso em que a página carregada
+              // não preenche a altura da lista (sem rolagem não há
+              // ScrollNotification e as próximas páginas nunca seriam buscadas).
+              return NotificationListener<ScrollMetricsNotification>(
+                onNotification: (metricsInfo) {
+                  _loadMoreIfNearEnd(metricsInfo.metrics);
                   return false;
                 },
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: controller.isLoadingMorePointsEvent,
-                  builder: (context, isLoadingMore, _) {
-                    return Padding(
-                      padding: EdgeInsets.only(left: 18, right: 18),
-                      child: CardsListPoints(
-                        points: list,
-                        numberItems: list.length,
-                        paginated: true,
-                        isLoadingMore: isLoadingMore,
-                      ),
-                    );
+                child: NotificationListener<ScrollUpdateNotification>(
+                  onNotification: (scrollInfo) {
+                    _loadMoreIfNearEnd(scrollInfo.metrics);
+                    return false;
                   },
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: controller.isLoadingMorePointsEvent,
+                    builder: (context, isLoadingMore, _) {
+                      return Padding(
+                        padding: EdgeInsets.only(left: 18, right: 18),
+                        child: CardsListPoints(
+                          points: list,
+                          numberItems: list.length,
+                          paginated: true,
+                          isLoadingMore: isLoadingMore,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               );
             },
@@ -304,6 +323,13 @@ class PointsPage extends GetView<PointsController> {
         Divider(height: 0, color: AppColor.neutral2),
       ],
     );
+  }
+
+  void _loadMoreIfNearEnd(ScrollMetrics metrics) {
+    if (metrics.axis == Axis.vertical &&
+        metrics.pixels >= metrics.maxScrollExtent - 200) {
+      controller.loadMoreHistoricPoints();
+    }
   }
 
   Widget buildCardInfoLevel(int coins) {
@@ -340,5 +366,17 @@ class PointsPage extends GetView<PointsController> {
         ),
       ),
     );
+  }
+
+  String getIntervalLabel(DateTime date) {
+    final year = date.year;
+
+    if (date.month <= 4) {
+      return 'Disputado entre 1 de janeiro a 30 de abril de $year';
+    } else if (date.month <= 8) {
+      return 'Disputado entre 1 de maio a 31 de agosto de $year';
+    } else {
+      return 'Disputado entre 1 de setembro a 31 de dezembro de $year';
+    }
   }
 }

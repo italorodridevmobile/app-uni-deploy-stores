@@ -22,6 +22,7 @@ abstract class RoutesApp {
   static const FEED = '/feed';
   static const CREATE_POST_FEED = '/create-post-feed';
   static const COMPARTILHE_SUA_IDEIA = '/compartilhe-sua-ideia';
+  static const COMPARTILHAR_APP = '/compartilhe-app';
   static const INTRO_QUESTIONARIO = '/intro-questionario';
   static const QUESTAO = '/questao';
   static const FEEDBACK_QUESTAO = '/feedback-questao';
@@ -59,8 +60,7 @@ abstract class RoutesApp {
   static const JOBPORTAL_EXPERIENCE_FORM =
       '/jobportal/meu-perfil/experiencias/form';
   static const JOBPORTAL_EDUCATION_LIST = '/jobportal/meu-perfil/formacao';
-  static const JOBPORTAL_EDUCATION_FORM =
-      '/jobportal/meu-perfil/formacao/form';
+  static const JOBPORTAL_EDUCATION_FORM = '/jobportal/meu-perfil/formacao/form';
   static const JOBPORTAL_COURSES_LIST = '/jobportal/meu-perfil/cursos';
   static const JOBPORTAL_COURSE_FORM = '/jobportal/meu-perfil/cursos/form';
   static const JOBPORTAL_SKILLS = '/jobportal/meu-perfil/competencias';
@@ -72,8 +72,7 @@ abstract class RoutesApp {
   static const JOBPORTAL_FUTURE_OPPORTUNITIES =
       '/jobportal/oportunidades-futuras';
   static const JOBPORTAL_APPLICATION_REVIEW = '/jobportal/candidatura-revisao';
-  static const JOBPORTAL_APPLICATION_SUCCESS =
-      '/jobportal/candidatura-enviada';
+  static const JOBPORTAL_APPLICATION_SUCCESS = '/jobportal/candidatura-enviada';
   static const JOBPORTAL_COORDINATOR_TALENTS =
       '/jobportal/coordenacao/talentos';
   static const JOBPORTAL_TALENT_CURRICULUM =
