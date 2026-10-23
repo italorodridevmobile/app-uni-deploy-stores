@@ -6,12 +6,12 @@ import 'package:lottie/lottie.dart';
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
 import '../../../../routers/app_routers.dart';
-import '../../../../services/profile.service.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/jobportal.controller.dart';
 import 'components/section_progress_tile.component.dart';
+import 'components/solides_webview_page.dart';
 import 'components/summary_stat_card.component.dart';
 
 class JobPortalHomePage extends GetView<JobPortalController> {
@@ -81,6 +81,18 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                           color: AppColor.pantone7722C,
                         ),
                         const SizedBox(height: 12),
+                        SizedBox(height: 10),
+                        SizedBox(height: 20),
+                        SectionProgressTileComponent(
+                          icon: Icons.work_outline,
+                          title: 'Vagas solides',
+                          subtitle: 'Oportunidades do solides da Unimed JP',
+                          filled: false,
+                          onTap: () {
+                            toPageSolides(context);
+                          },
+                        ),
+                        const SizedBox(height: 10),
                         SectionProgressTileComponent(
                           icon: Icons.work_outline,
                           title: 'Vagas internas',
@@ -199,6 +211,13 @@ class JobPortalHomePage extends GetView<JobPortalController> {
           ),
         ),
       ),
+    );
+  }
+
+  toPageSolides(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SolidesWebViewPage()),
     );
   }
 

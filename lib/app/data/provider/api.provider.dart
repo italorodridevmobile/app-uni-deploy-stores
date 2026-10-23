@@ -196,6 +196,49 @@ class ApiProvider extends GetConnect {
     );
   }
 
+  /// Envia [FormData] (multipart). Remove o `Content-Type: application/json`
+  /// padrão do [TokenValidator]: como os headers informados são aplicados
+  /// depois dos do GetConnect, ele sobrescreveria o
+  /// `multipart/form-data; boundary=...` e o backend não leria as partes.
+  Future<Response> sendPostMultipart({
+    required String router,
+    required FormData body,
+    bool skipLoading = false,
+  }) async {
+    return _handleRequest(
+      (headers) => post(
+        baseUrl + router,
+        body,
+        headers: _withoutContentType(headers),
+      ),
+      false,
+      skipLoading,
+      null,
+    );
+  }
+
+  Future<Response> sendPutMultipart({
+    required String router,
+    required FormData body,
+    bool skipLoading = false,
+  }) async {
+    return _handleRequest(
+      (headers) => put(
+        baseUrl + router,
+        body,
+        headers: _withoutContentType(headers),
+      ),
+      false,
+      skipLoading,
+      null,
+    );
+  }
+
+  Map<String, String> _withoutContentType(Map<String, String> headers) {
+    return Map.of(headers)
+      ..removeWhere((key, _) => key.toLowerCase() == 'content-type');
+  }
+
   Future<Response> sendPatch({
     required String router,
     dynamic body,

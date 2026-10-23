@@ -48,6 +48,8 @@ abstract class RoutesApp {
   static const PROJETOS = '/projects';
   static const CALENDARIO_EVENTOS = '/calendario-eventos';
   static const CLUB = '/club';
+  static const CLASSIFIEDS = '/classifieds';
+  static const CLASSIFIEDS_FORM = '/classifieds/form';
 
   // Portal de Carreira e Talentos Internos
   static const JOBPORTAL_HOME = '/jobportal';

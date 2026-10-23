@@ -54,8 +54,9 @@ class ShareAppController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (_) async {
-          lastInvite.value =
-              ShareAppModel.fromJson(Map<String, dynamic>.from(res.body));
+          lastInvite.value = ShareAppModel.fromJson(
+            Map<String, dynamic>.from(res.body),
+          );
           matriculateCtrl.clear();
           loadMyShares();
         },
@@ -76,7 +77,7 @@ class ShareAppController extends GetxController {
     final link = shareLink.isNotEmpty
         ? shareLink
         : 'Android: ${AppVersionChecker.androidStoreUrl}\n'
-            'iPhone: ${AppVersionChecker.iosStoreUrl}';
+              'iPhone: ${AppVersionChecker.iosStoreUrl}';
 
     return '$greeting Baixe o app Colabora da Unimed JP:\n$link\n\n'
         'Depois do primeiro acesso, abra "Compartilhar app" no menu e valide '
@@ -86,7 +87,8 @@ class ShareAppController extends GetxController {
   Future<void> sendByWhatsApp(ShareAppModel invite) async {
     final text = Uri.encodeComponent(buildShareMessage(invite));
     final uri = Uri.parse('https://wa.me/?text=$text');
-    final opened = await canLaunchUrl(uri) &&
+    final opened =
+        await canLaunchUrl(uri) &&
         await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!opened) {
       await copyInvite(invite);
@@ -125,8 +127,9 @@ class ShareAppController extends GetxController {
         res,
         (_) async {
           referralCodeCtrl.clear();
-          final result =
-              ValidateShareModel.fromJson(Map<String, dynamic>.from(res.body));
+          final result = ValidateShareModel.fromJson(
+            Map<String, dynamic>.from(res.body),
+          );
           final sharerName = (result.sharerName ?? '').trim();
           await PopupAppComponent.show(
             Get.context!,
@@ -134,7 +137,7 @@ class ShareAppController extends GetxController {
             contentText: sharerName.isEmpty
                 ? 'Obrigado por validar o código de indicação.'
                 : 'Obrigado! $sharerName ganhou ${result.pointsCredited ?? 10} '
-                    'pontos por indicar o app para você.',
+                      'pontos por indicar o app para você.',
             titleButton: 'Fechar',
             colorTitle: AppColor.pantone348C,
             colorText: AppColor.pantone348C,

@@ -149,7 +149,6 @@ class PointsPage extends GetView<PointsController> {
         Divider(height: 0, color: AppColor.neutral3),
         buildCardInfoLevel(LevelRankingEnum.ouro.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

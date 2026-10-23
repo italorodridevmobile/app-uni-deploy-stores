@@ -20,6 +20,9 @@ import '../modules/collaborator/calendar-module/calendar-events/bindings/calenda
 import '../modules/collaborator/calendar-module/calendar-events/view/calendar_events.dart';
 import '../modules/collaborator/central-downloads/bindings/central_downloads.bind.dart';
 import '../modules/collaborator/central-downloads/view/central_downloads.dart';
+import '../modules/collaborator/classifieds/bindings/classifieds.bind.dart';
+import '../modules/collaborator/classifieds/view/classified_form.dart';
+import '../modules/collaborator/classifieds/view/classifieds.dart';
 import '../modules/collaborator/club/bindings/club.bind.dart';
 import '../modules/collaborator/club/view/club.dart';
 import '../modules/collaborator/exams/bind/exams.bind.dart';
@@ -510,6 +513,20 @@ class AppPages {
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: ClubBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.CLASSIFIEDS,
+      page: () => const ClassifiedsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ClassifiedsBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.CLASSIFIEDS_FORM,
+      page: () => const ClassifiedFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ClassifiedFormBinding(),
     ),
     GetPage(
       name: RoutesApp.CENTRAL_DOWNLOADS,

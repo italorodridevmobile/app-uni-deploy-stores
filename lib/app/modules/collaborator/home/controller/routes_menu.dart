@@ -71,6 +71,13 @@ class RoutesMenu {
       router: RoutesApp.COMPARTILHE_SUA_IDEIA,
       type: TypeHomeEnum.ROUTER,
     ),
+    CardModel(
+      icon: Icons.storefront_outlined,
+      title: 'Classificados',
+      subtitle: 'Anuncie produtos e serviços para os colegas.',
+      router: RoutesApp.CLASSIFIEDS,
+      type: TypeHomeEnum.ROUTER,
+    ),
   ];
 
   static final fiquePorDentro = [
@@ -79,6 +86,13 @@ class RoutesMenu {
       title: 'Calendário de eventos',
       subtitle: 'Veja nosso calendário de eventos.',
       router: RoutesApp.CALENDARIO_EVENTOS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.storefront_outlined,
+      title: 'Classificados',
+      subtitle: 'Classificados dos colaboradores da Unimed JP.',
+      router: RoutesApp.CLASSIFIEDS,
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
