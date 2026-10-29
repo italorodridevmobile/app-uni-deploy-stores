@@ -50,6 +50,9 @@ abstract class RoutesApp {
   static const CLUB = '/club';
   static const CLASSIFIEDS = '/classifieds';
   static const CLASSIFIEDS_FORM = '/classifieds/form';
+  static const FOOD_DONATIONS = '/food-donations';
+  static const FOOD_DONATIONS_DONATE = '/food-donations/donate';
+  static const DOAR = '/doar';
 
   // Portal de Carreira e Talentos Internos
   static const JOBPORTAL_HOME = '/jobportal';

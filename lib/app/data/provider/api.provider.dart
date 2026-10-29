@@ -181,15 +181,21 @@ class ApiProvider extends GetConnect {
     }
   }
 
+  /// [extraHeaders] é somado aos headers de autenticação (ex.: `Idempotency-Key`).
   Future<Response> sendPost({
     required String router,
     dynamic body,
     bool skipAuthorization = false,
     bool skipLoading = false,
     int? millisecondsRequest,
+    Map<String, String>? extraHeaders,
   }) async {
     return _handleRequest(
-      (headers) => post(baseUrl + router, body, headers: headers),
+      (headers) => post(
+        baseUrl + router,
+        body,
+        headers: {...headers, ...?extraHeaders},
+      ),
       skipAuthorization,
       skipLoading,
       millisecondsRequest,

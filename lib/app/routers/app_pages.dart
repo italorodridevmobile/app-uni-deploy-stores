@@ -23,6 +23,9 @@ import '../modules/collaborator/central-downloads/view/central_downloads.dart';
 import '../modules/collaborator/classifieds/bindings/classifieds.bind.dart';
 import '../modules/collaborator/classifieds/view/classified_form.dart';
 import '../modules/collaborator/classifieds/view/classifieds.dart';
+import '../modules/collaborator/food_donations/bindings/food_donations.bind.dart';
+import '../modules/collaborator/food_donations/view/donate.dart';
+import '../modules/collaborator/food_donations/view/food_donations.dart';
 import '../modules/collaborator/club/bindings/club.bind.dart';
 import '../modules/collaborator/club/view/club.dart';
 import '../modules/collaborator/exams/bind/exams.bind.dart';
@@ -529,6 +532,20 @@ class AppPages {
       binding: ClassifiedFormBinding(),
     ),
     GetPage(
+      name: RoutesApp.FOOD_DONATIONS,
+      page: () => const FoodDonationsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: FoodDonationsBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.FOOD_DONATIONS_DONATE,
+      page: () => const DonatePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: DonateBinding(),
+    ),
+    GetPage(
       name: RoutesApp.CENTRAL_DOWNLOADS,
       page: () => CentralDownloadsPage(),
       transition: animation,
@@ -669,6 +686,13 @@ class AppPages {
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.DOAR,
+      page: () => const DonatePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: DonateBinding(),
     ),
     GetPage(
       name: RoutesApp.JOBPORTAL_APPLICATION_SUCCESS,

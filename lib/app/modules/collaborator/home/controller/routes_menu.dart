@@ -78,6 +78,13 @@ class RoutesMenu {
       router: RoutesApp.CLASSIFIEDS,
       type: TypeHomeEnum.ROUTER,
     ),
+    CardModel(
+      icon: Icons.volunteer_activism_outlined,
+      title: 'Doação de alimentos',
+      subtitle: 'Doe alimentos para as campanhas e ganhe moedas.',
+      router: RoutesApp.FOOD_DONATIONS,
+      type: TypeHomeEnum.ROUTER,
+    ),
   ];
 
   static final fiquePorDentro = [
@@ -93,6 +100,13 @@ class RoutesMenu {
       title: 'Classificados',
       subtitle: 'Classificados dos colaboradores da Unimed JP.',
       router: RoutesApp.CLASSIFIEDS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.monitor_heart,
+      title: 'Campanhas de doações',
+      subtitle: 'Participe de campanhas de doações e acumule pontos.',
+      router: RoutesApp.DOAR,
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
