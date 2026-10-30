@@ -159,7 +159,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                 ),
                 buildSectionMaps(
                   context,
-                  'Saúde Ocupacional Unimed - SOU',
+                  'Saúde Ocupacional | SOU',
                   -7.1225691779071205,
                   -34.867464554050436,
                 ),
