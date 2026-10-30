@@ -101,7 +101,7 @@ class _CarrouselWidgetComponentState extends State<CarrouselWidgetComponent> {
   Widget build(BuildContext context) {
     return widget.listWidgets.isNotEmpty
         ? SizedBox(
-            height: widget.heightBox ?? 200, // Defina a altura desejada aqui
+            height: widget.heightBox ?? 200,
             child: Stack(
               children: [
                 PageView.builder(

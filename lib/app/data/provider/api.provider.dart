@@ -150,9 +150,6 @@ class ApiProvider extends GetConnect {
     );
   }
 
-  /// GetConnect's client force-decodes response bodies as UTF-8 text,
-  /// which corrupts binary payloads. Use Dio with [dio.ResponseType.bytes]
-  /// to fetch raw bytes (e.g. images) intact.
   Future<Uint8List?> sendGetBytes({
     required String router,
     bool skipAuthorization = false,
@@ -181,7 +178,6 @@ class ApiProvider extends GetConnect {
     }
   }
 
-  /// [extraHeaders] é somado aos headers de autenticação (ex.: `Idempotency-Key`).
   Future<Response> sendPost({
     required String router,
     dynamic body,
@@ -202,10 +198,6 @@ class ApiProvider extends GetConnect {
     );
   }
 
-  /// Envia [FormData] (multipart). Remove o `Content-Type: application/json`
-  /// padrão do [TokenValidator]: como os headers informados são aplicados
-  /// depois dos do GetConnect, ele sobrescreveria o
-  /// `multipart/form-data; boundary=...` e o backend não leria as partes.
   Future<Response> sendPostMultipart({
     required String router,
     required FormData body,

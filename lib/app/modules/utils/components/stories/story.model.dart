@@ -58,11 +58,6 @@ class Story {
   }
 }
 
-/// Deriva quanto tempo um Story deve ficar em tela a partir de [Story.time].
-///
-/// Aceita segundos ("5", "5.5") ou "mm:ss". Quando ausente/inválido, usa
-/// [fallback]. Não se aplica a Stories de vídeo, cuja duração vem do próprio
-/// player (ver [StoryVideo]).
 extension StoryDurationX on Story {
   Duration displayDuration({Duration fallback = const Duration(seconds: 10)}) {
     final raw = time?.trim();

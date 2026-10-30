@@ -9,10 +9,10 @@ import '../view/components/list_menu_home.component.dart';
 class RoutesMenu {
   static final itemsMenu = [
     CardModel(
-      icon: Icons.share_outlined,
-      title: 'Compartilhe o app',
-      subtitle: 'Compartilhe o app e ganhe pontos.',
-      router: RoutesApp.COMPARTILHAR_APP,
+      icon: Icons.volunteer_activism_outlined,
+      title: 'Campanhas solidárias',
+      subtitle: 'Contribua com campanhas de doação e acumule pontos.',
+      router: RoutesApp.FOOD_DONATIONS,
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
@@ -71,20 +71,6 @@ class RoutesMenu {
       router: RoutesApp.COMPARTILHE_SUA_IDEIA,
       type: TypeHomeEnum.ROUTER,
     ),
-    CardModel(
-      icon: Icons.storefront_outlined,
-      title: 'Classificados',
-      subtitle: 'Anuncie produtos e serviços para os colegas.',
-      router: RoutesApp.CLASSIFIEDS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.volunteer_activism_outlined,
-      title: 'Doação de alimentos',
-      subtitle: 'Doe alimentos para as campanhas e ganhe moedas.',
-      router: RoutesApp.FOOD_DONATIONS,
-      type: TypeHomeEnum.ROUTER,
-    ),
   ];
 
   static final fiquePorDentro = [
@@ -96,24 +82,17 @@ class RoutesMenu {
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
-      icon: Icons.storefront_outlined,
-      title: 'Classificados',
-      subtitle: 'Classificados dos colaboradores da Unimed JP.',
-      router: RoutesApp.CLASSIFIEDS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.monitor_heart,
-      title: 'Campanhas de doações',
-      subtitle: 'Participe de campanhas de doações e acumule pontos.',
-      router: RoutesApp.DOAR,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
       icon: Icons.lightbulb_outline,
       title: 'Projetos',
       subtitle: 'Conheça os projetos da Unimed JP.',
       router: RoutesApp.PROJETOS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.storefront_outlined,
+      title: 'Classificados',
+      subtitle: 'Anuncie produtos e serviços para os colegas.',
+      router: RoutesApp.CLASSIFIEDS,
       type: TypeHomeEnum.ROUTER,
     ),
   ];

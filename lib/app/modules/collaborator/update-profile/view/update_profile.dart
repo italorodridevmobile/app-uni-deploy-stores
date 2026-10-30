@@ -265,7 +265,7 @@ class UpdateProfilePage extends GetView<UpdateProfileController> {
                       color: AppColor.neutral1,
                       fontFamily: AppFont.UnimedSans,
                       fontSize: 16,
-                      overflow: TextOverflow.ellipsis, // opcional
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -273,7 +273,6 @@ class UpdateProfilePage extends GetView<UpdateProfileController> {
 
               SizedBox(width: 8),
 
-              /// botão
               TextButton(
                 onPressed: onPressed,
                 child: Row(

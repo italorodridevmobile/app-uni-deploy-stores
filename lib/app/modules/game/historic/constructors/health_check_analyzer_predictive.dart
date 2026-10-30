@@ -9,19 +9,15 @@ class HealthCheckAnalyzer {
 
   static String analyze(List<String> checkins) {
     if (checkins.isEmpty) return "Sem dados para análise";
-    // Converter para números
     final scores = checkins.map((e) => _values[e.toLowerCase()] ?? 0).toList();
 
-    // Média
     final avg = scores.reduce((a, b) => a + b) / scores.length;
 
-    // Desvio (pra medir instabilidade)
     final variance =
         scores.map((s) => (s - avg) * (s - avg)).reduce((a, b) => a + b) /
         scores.length;
     final stdDev = variance.sqrt();
 
-    // Classificação da média
     String feeling;
     if (avg <= -1) {
       feeling = "Mês ruim";
@@ -35,7 +31,6 @@ class HealthCheckAnalyzer {
       feeling = "Mês muito bom";
     }
 
-    // Ajustar se for instável
     if (stdDev! > 1.2) {
       feeling += " (instável)";
     }

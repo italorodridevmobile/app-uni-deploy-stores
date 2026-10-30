@@ -1,3 +1,16 @@
+const CULTURA_UNIMED = 'https://intranet.unimedjp.com.br/cultura-unimed';
+const HOMENAGENS_E_PREMIOS =
+    'https://intranet.unimedjp.com.br/homenagens-e-premios';
+const DIRETORIA = 'https://intranet.unimedjp.com.br/diretoria-executiva';
+const GOVERNANCA_COPORATIVA =
+    'https://www.unimedjp.com.br/institucional/governanca-e-compliance';
+const PLANEJAMENTO_ESTRATEGICO =
+    'https://intranet.unimedjp.com.br/planejamento-estrategico';
+const INSTITUTO_UNIMED_JP =
+    'https://www.unimedjp.com.br/institucional/responsabilidadesocioambiental';
+const COOPERATIVISMO = 'https://www.unimed.coop.br/site/cooperativismo';
+const SOMOS_COOP = 'https://www.somos.coop.br';
+
 const CODIGO_CONDUTA =
     'https://intranet.unimedjp.com.br/arquivos/codigo-conduta-colaborador.pdf?t=2022031602';
 const CANAL_DENUNCIAS =

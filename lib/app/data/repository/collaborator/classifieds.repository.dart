@@ -61,8 +61,6 @@ class ClassifiedsRepository {
     return api.sendGetBytes(router: url);
   }
 
-  /// Cria ([id] nulo) ou edita um anúncio. O backend recebe multipart com a
-  /// parte `dados` (JSON) e a parte `fotos` (arquivos novos).
   Future<Response> saveClassified({
     int? id,
     required Map<String, dynamic> data,
@@ -84,7 +82,6 @@ class ClassifiedsRepository {
       ],
     });
 
-    // Sem AsyncExtension.retry: repetir um POST de criação duplicaria o anúncio.
     return id == null
         ? api.sendPostMultipart(router: '/classificados', body: form)
         : api.sendPutMultipart(router: '/classificados/$id', body: form);

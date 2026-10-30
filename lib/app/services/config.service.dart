@@ -13,12 +13,14 @@ import '../data/keys/shared_preferences.keys.dart';
 class ConfigService extends GetxService {
   RxInt loadingQueue = 0.obs;
   final RxString versionName = "".obs;
+  final RxString packageName = "".obs;
   bool get isLoading => loadingQueue.value > 0;
 
   Future<ConfigService> init() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     versionName.value = packageInfo.version;
+    packageName.value = packageInfo.packageName;
 
     return this;
   }
@@ -66,8 +68,6 @@ class ConfigService extends GetxService {
 
     await sp.setBool(PERMISSIONS_ACCEPTED, true);
 
-    // O usuário nunca deve ficar preso nesta tela, independente de ter
-    // aceitado ou negado (inclusive permanentemente) as permissões.
     Get.toNamed(RoutesApp.LOGIN);
 
     return allGranted;
@@ -76,9 +76,6 @@ class ConfigService extends GetxService {
   Future<bool> hasAcceptedAndGrantedPermissions() async {
     final sp = await SharedPreferences.getInstance();
 
-    // Basta o usuário já ter passado pela tela de permissões uma vez.
-    // Não exigimos mais que todas as permissões estejam concedidas para
-    // não bloquear o acesso de quem negou alguma delas.
     return sp.getBool(PERMISSIONS_ACCEPTED) ?? false;
   }
 }

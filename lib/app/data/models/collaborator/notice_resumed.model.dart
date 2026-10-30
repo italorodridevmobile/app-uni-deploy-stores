@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
 class NoticeResumedModel {
@@ -28,7 +27,7 @@ class NoticeResumedModel {
       title: title ?? this.title,
       datePublication: datePublication ?? this.datePublication,
       smallPhotoUrl: smallPhotoUrl ?? this.smallPhotoUrl,
-      titleCategory: titleCategory
+      titleCategory: titleCategory,
     );
   }
 
@@ -47,13 +46,14 @@ class NoticeResumedModel {
       title: map['titulo'] as String,
       datePublication: DateTime.parse(map['dataPublicacao'] as String),
       smallPhotoUrl: map['fotoPequena'] as String,
-      titleCategory: map['tituloCategoria'] as String
+      titleCategory: map['tituloCategoria'] as String,
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory NoticeResumedModel.fromJson(String source) => NoticeResumedModel.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory NoticeResumedModel.fromJson(String source) =>
+      NoticeResumedModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
   String toString() {
@@ -63,19 +63,18 @@ class NoticeResumedModel {
   @override
   bool operator ==(covariant NoticeResumedModel other) {
     if (identical(this, other)) return true;
-  
-    return 
-      other.id == id &&
-      other.title == title &&
-      other.datePublication == datePublication &&
-      other.smallPhotoUrl == smallPhotoUrl;
+
+    return other.id == id &&
+        other.title == title &&
+        other.datePublication == datePublication &&
+        other.smallPhotoUrl == smallPhotoUrl;
   }
 
   @override
   int get hashCode {
     return id.hashCode ^
-      title.hashCode ^
-      datePublication.hashCode ^
-      smallPhotoUrl.hashCode;
+        title.hashCode ^
+        datePublication.hashCode ^
+        smallPhotoUrl.hashCode;
   }
 }

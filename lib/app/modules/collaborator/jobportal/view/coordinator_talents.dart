@@ -13,9 +13,6 @@ import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/jobportal.controller.dart';
 import 'components/skill_chip.component.dart';
 
-/// Visão do coordenador: colaboradores (abertos a oportunidades internas)
-/// que registraram interesse na área do seu setor. Equivalente mobile da tela
-/// "Interesses de Carreira" do painel admin, restrita à área do coordenador.
 class CoordinatorTalentsPage extends GetView<JobPortalController> {
   const CoordinatorTalentsPage({super.key});
 

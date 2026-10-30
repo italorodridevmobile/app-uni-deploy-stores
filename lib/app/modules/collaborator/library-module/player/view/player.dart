@@ -377,7 +377,6 @@ class _PlayerPageState extends State<PlayerPage> {
     try {
       final uri = Uri.parse(url.trim());
 
-      // Caso 1: youtube.com/watch?v=xxxx
       if (uri.host.contains('youtube.com')) {
         return uri.queryParameters['v'];
       }

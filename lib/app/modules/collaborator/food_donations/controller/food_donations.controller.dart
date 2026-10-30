@@ -10,8 +10,6 @@ import '../../../utils/components/alerts/popup_double_app.component.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../view/components/donation_detail.sheet.dart';
 
-/// Campanhas ativas ("Campanhas") e doações do próprio usuário
-/// ("Minhas doações"), com o resumo de moedas ganhas com doações.
 class FoodDonationsController extends GetxController {
   final FoodDonationsRepository repo = FoodDonationsRepository();
 
@@ -52,10 +50,8 @@ class FoodDonationsController extends GetxController {
           Map<String, dynamic>.from(res.body),
         );
       }
-    }, (_) {}); // sem resumo, a tela só não exibe o cabeçalho de moedas
+    }, (_) {});
   }
-
-  // ---------------------------------------------------------------- campanhas
 
   Future<void> loadCampaigns() => _loadCampaignsPage(0);
 
@@ -84,10 +80,7 @@ class FoodDonationsController extends GetxController {
       await AuthStatusCode.getStatus(
         res,
         (_) {
-          final items = _parsePage(
-            res.body,
-            FoodCampaignSummaryModel.fromJson,
-          );
+          final items = _parsePage(res.body, FoodCampaignSummaryModel.fromJson);
           first ? campaigns.value = items : campaigns.addAll(items);
           _pageCampaigns = page;
           _lastCampaigns = _isLast(res.body, page);
@@ -113,13 +106,11 @@ class FoodDonationsController extends GetxController {
       tabIndex.value = 1;
       _snack(
         'Doação registrada! Entregue os alimentos no ponto de coleta. '
-        'As moedas são creditadas quando a entrega for confirmada.',
+        'Os pontos são creditados quando a entrega for confirmada.',
       );
       _reload();
     }
   }
-
-  // ---------------------------------------------------------------- doações
 
   Future<void> loadDonations() => _loadDonationsPage(0);
 
@@ -165,7 +156,6 @@ class FoodDonationsController extends GetxController {
     }
   }
 
-  /// Carrega o detalhe e abre o modal da doação.
   Future<void> openDonation(int id) async {
     final Response res = await repo.getDonation(id);
     DonationModel? detail;
@@ -213,8 +203,6 @@ class FoodDonationsController extends GetxController {
       _reload();
     }, (e) => _snack('$e'));
   }
-
-  // ---------------------------------------------------------------- helpers
 
   void _reload() {
     loadPoints();

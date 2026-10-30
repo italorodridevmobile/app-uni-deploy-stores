@@ -10,11 +10,8 @@ class InternalJobModel {
   String? local;
   JobModalityEnum? modalidade;
   JobTypeEnum? tipoVaga;
-
-  /// Datas no formato ISO 8601 (yyyy-MM-dd).
   String? dataPublicacao;
   String? prazoCandidatura;
-
   String? descricaoResumida;
   List<String> principaisRequisitos;
   bool aberta;
@@ -35,7 +32,6 @@ class InternalJobModel {
     this.aberta = true,
   });
 
-  /// Mapeia `JobSummaryResponse` (lista de vagas / vaga aninhada em recomendadas).
   InternalJobModel.fromJson(Map<String, dynamic> json)
     : id = json['id']?.toString(),
       cargo = json['title'],
@@ -46,14 +42,15 @@ class InternalJobModel {
       modalidade = json['modality'] != null
           ? JobModalityEnum.fromKey(json['modality'])
           : null,
-      tipoVaga = json['type'] != null ? JobTypeEnum.fromKey(json['type']) : null,
+      tipoVaga = json['type'] != null
+          ? JobTypeEnum.fromKey(json['type'])
+          : null,
       dataPublicacao = json['publishedAt'],
       prazoCandidatura = json['applicationDeadline'],
       descricaoResumida = null,
       principaisRequisitos = const [],
       aberta = json['status'] == 'OPEN';
 
-  /// Mapeia o payload FLAT de `JobDetailsResponse` (não tem `job` aninhado).
   InternalJobModel.fromFlatDetails(Map<String, dynamic> json)
     : id = json['id']?.toString(),
       cargo = json['title'],
@@ -64,7 +61,9 @@ class InternalJobModel {
       modalidade = json['modality'] != null
           ? JobModalityEnum.fromKey(json['modality'])
           : null,
-      tipoVaga = json['type'] != null ? JobTypeEnum.fromKey(json['type']) : null,
+      tipoVaga = json['type'] != null
+          ? JobTypeEnum.fromKey(json['type'])
+          : null,
       dataPublicacao = json['publishedAt'],
       prazoCandidatura = json['applicationDeadline'],
       descricaoResumida = json['description'],

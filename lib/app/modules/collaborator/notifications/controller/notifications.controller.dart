@@ -7,8 +7,6 @@ import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../services/authentication.service.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 
-/// Abas: 0 = "Minhas" (endereçadas ao colaborador), 1 = "Geral" (broadcast).
-/// O backend já filtra por aba, mês e página; aqui só acumulamos as páginas.
 class NotificationsController extends GetxController {
   static const int _pageSize = 20;
   static const int _tabMine = 0;
@@ -16,14 +14,13 @@ class NotificationsController extends GetxController {
 
   NotificationsRepository repo = NotificationsRepository();
 
-  /// Lista exibida (da aba selecionada).
   ValueNotifier<List<NotificationModel>> listNotificationsFilter =
       ValueNotifier([]);
   ValueNotifier<DateTime> selectedMonth = ValueNotifier(_currentMonth());
   ValueNotifier<bool> isLoadingMore = ValueNotifier(false);
 
   int _tabIndex = _tabMine;
-  int _generation = 0; // invalida respostas de um mês anterior
+  int _generation = 0;
   final List<List<NotificationModel>> _items = [[], []];
   final List<int> _currentPage = [0, 0];
   final List<bool> _isLast = [false, false];
@@ -96,7 +93,6 @@ class NotificationsController extends GetxController {
   Future<void> _loadPage(int tab, int page) async {
     if (_loading[tab]) return;
 
-    // Sem userId a aba "Minhas" cairia no broadcast do backend.
     if (tab == _tabMine && (getUser().userSession.value?.userId ?? '').isEmpty) {
       _loaded[tab] = true;
       _isLast[tab] = true;

@@ -1,8 +1,6 @@
 import 'career_interest.model.dart';
 import 'career_profile.model.dart';
 
-/// Colaborador do banco de talentos internos.
-/// Mapeia `TalentSearchResponse` do backend `career`.
 class TalentModel {
   String userId;
   String? nome;
@@ -33,13 +31,10 @@ class TalentModel {
           .cast<String>();
 }
 
-/// Talentos interessados na área do coordenador logado.
-/// Mapeia `CoordinatorTalentsResponse` (`GET /career/coordinator/talents`).
 class CoordinatorTalentsModel {
   bool coordenador;
   String? setor;
 
-  /// Área de interesse -> talentos interessados nela.
   Map<String, List<TalentModel>> talentosPorArea;
 
   CoordinatorTalentsModel({
@@ -59,8 +54,6 @@ class CoordinatorTalentsModel {
       };
 }
 
-/// Currículo interno de um talento, visto pelo coordenador.
-/// Mapeia `TalentDetailsResponse` (`GET /career/coordinator/talents/{userId}`).
 class TalentCurriculumModel {
   String userId;
   String? nome;

@@ -140,8 +140,8 @@ class AppVersionChecker {
                   QrImageView(
                     data: Platform.isAndroid ? androidStoreUrl : iosStoreUrl,
                     version: QrVersions
-                        .auto, 
-                    size: 200.0, 
+                        .auto,
+                    size: 200.0,
                   ),
                   const SizedBox(height: 20),
                   TextAppComponent(

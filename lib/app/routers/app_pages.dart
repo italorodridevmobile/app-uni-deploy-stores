@@ -148,12 +148,6 @@ class AppPages {
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: LoginBinding(),
     ),
-    //GetPage(
-    //  name: RoutesApp.NOT_ALLOWED_USER,
-    //  page: () => NotAllowedUserPage(),
-    //  transition: animation,
-    //  transitionDuration: const Duration(milliseconds: timeAnimation),
-    //),
     GetPage(
       name: RoutesApp.INTRO_APP,
       page: () => IntroAppModal(),
@@ -178,8 +172,8 @@ class AppPages {
       ],
       page: () {
         return TabsController(
-          selectedColor: AppColor.primary, // Cor quando selecionado
-          unselectedColor: AppColor.highlight6, // Cor quando não selecionado
+          selectedColor: AppColor.primary,
+          unselectedColor: AppColor.highlight6,
           backgroundColor: AppColor.background,
           items: [
             TabItemData(
@@ -225,8 +219,8 @@ class AppPages {
       ],
       page: () {
         return TabsController(
-          selectedColor: AppColor.primary, // Cor quando selecionado
-          unselectedColor: AppColor.highlight6, // Cor quando não selecionado
+          selectedColor: AppColor.primary,
+          unselectedColor: AppColor.highlight6,
           backgroundColor: AppColor.background,
           items: [
             TabItemData(
@@ -553,7 +547,6 @@ class AppPages {
       binding: CentralDownloadsBinding(),
     ),
 
-    // Portal de Carreira e Talentos Internos
     GetPage(
       name: RoutesApp.JOBPORTAL_HOME,
       page: () => const JobPortalHomePage(),

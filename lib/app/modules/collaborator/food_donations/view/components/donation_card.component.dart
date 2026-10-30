@@ -73,7 +73,6 @@ class DonationCardComponent extends StatelessWidget {
     );
   }
 
-  /// Moedas creditadas; enquanto pendente, mostra a estimativa.
   Widget _points() {
     final pending = data.isPending;
     final value = pending ? data.estimatedPoints : data.pointsAwarded;
@@ -89,7 +88,7 @@ class DonationCardComponent extends StatelessWidget {
           color: pending ? AppColor.neutral1 : AppColor.pantone348C,
         ),
         TextAppComponent(
-          value: 'moedas',
+          value: 'pontos',
           fontSize: 11,
           color: AppColor.neutral1,
         ),

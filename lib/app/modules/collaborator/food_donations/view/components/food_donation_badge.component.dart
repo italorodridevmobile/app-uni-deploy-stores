@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../utils/components/text_app.component.dart';
 
-/// Etiqueta colorida de status (doação, item ou necessidade).
 class FoodDonationBadgeComponent extends StatelessWidget {
   final (String, Color) status;
 

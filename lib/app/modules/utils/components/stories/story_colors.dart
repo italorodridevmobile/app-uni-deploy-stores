@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Tenta interpretar [raw] como cor hexadecimal ("#RRGGBB", "RRGGBBAA",
-/// "0xAARRGGBB"). Retorna null quando não parece uma cor (ex.: URL de
-/// imagem ou texto qualquer), para o chamador decidir o fallback.
 Color? parseStoryColor(String? raw) {
   if (raw == null) return null;
   var value = raw.trim();

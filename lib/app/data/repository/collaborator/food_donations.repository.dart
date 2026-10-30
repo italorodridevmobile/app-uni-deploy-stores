@@ -50,8 +50,6 @@ class FoodDonationsRepository {
     );
   }
 
-  /// O [idempotencyKey] é o mesmo em todas as tentativas de uma doação: se a
-  /// resposta se perder e o usuário reenviar, o backend devolve a mesma doação.
   Future<Response> donate({
     required int campaignId,
     required String idempotencyKey,

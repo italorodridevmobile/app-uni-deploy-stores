@@ -29,7 +29,6 @@ class CardGallery extends StatelessWidget {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
         child: Stack(
           children: [
-            // Fundo
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Container(
@@ -52,7 +51,6 @@ class CardGallery extends StatelessWidget {
                 ),
               ),
             ),
-            // Degradê
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
@@ -65,7 +63,6 @@ class CardGallery extends StatelessWidget {
               ),
             ),
 
-            // Informações embaixo
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Column(

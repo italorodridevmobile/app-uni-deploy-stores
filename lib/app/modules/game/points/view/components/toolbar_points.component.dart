@@ -38,11 +38,10 @@ class _ToolbarPointsComponentState extends State<ToolbarPointsComponent>
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _textSlide = Tween<Offset>(
-      begin: const Offset(0, 0.9), // começa mais para baixo
-      end: Offset.zero, // posição normal
+      begin: const Offset(0, 0.9),
+      end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-    // inicia animação com um pequeno atraso
     Future.delayed(const Duration(milliseconds: 300), () {
       _controller.forward();
     });

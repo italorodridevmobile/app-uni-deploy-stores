@@ -31,7 +31,6 @@ class RankingLinearProgress extends StatelessWidget {
         Stack(
           alignment: Alignment.centerLeft,
           children: [
-            // Linha de fundo
             Container(
               height: height,
               width: double.infinity,
@@ -41,7 +40,6 @@ class RankingLinearProgress extends StatelessWidget {
               ),
             ),
 
-            // Linha preenchida
             FractionallySizedBox(
               widthFactor: progress,
               child: Container(
@@ -53,7 +51,6 @@ class RankingLinearProgress extends StatelessWidget {
               ),
             ),
 
-            // Steps
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: sortedSteps.map((step) {
@@ -67,7 +64,6 @@ class RankingLinearProgress extends StatelessWidget {
 
         const SizedBox(height: 8),
 
-        // Labels
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: sortedSteps.map((step) {

@@ -30,7 +30,6 @@ class ClassifiedFormController extends GetxController {
   final RxBool acceptedTerms = false.obs;
   final RxBool isSaving = false.obs;
 
-  /// Fotos já salvas que continuam no anúncio (só na edição).
   final RxList<ClassifiedPhotoModel> existingPhotos =
       <ClassifiedPhotoModel>[].obs;
   final RxList<File> newPhotos = <File>[].obs;
@@ -68,7 +67,6 @@ class ClassifiedFormController extends GetxController {
     }
 
     final picker = ImagePicker();
-    // Reduz no aparelho para não estourar o limite de 5MB por foto do backend.
     if (source == ImageSource.gallery) {
       final files = await picker.pickMultiImage(
         imageQuality: 80,

@@ -41,7 +41,6 @@ class CardsListRewards extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // avatar + título
                 Row(
                   children: [
                     FutureBuilder(
@@ -70,7 +69,7 @@ class CardsListRewards extends StatelessWidget {
 
                         return AvatarAppComponent(
                           imageUrl:
-                              file.path, // <-- usa o caminho real do arquivo
+                              file.path,
                           radius: 25,
                         );
                       },

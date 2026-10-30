@@ -104,11 +104,6 @@ class JobPortalController extends GetxController {
   bool get hasCareerProfile =>
       careerProfile.value != null && careerProfile.value!.hasPersonalDataFilled;
 
-  /// Bloqueia o acesso às demais seções (experiências, formações, cursos,
-  /// competências, idiomas, interesses de carreira etc.) até que os dados
-  /// pessoais do currículo interno tenham sido preenchidos. Retorna `true`
-  /// quando o acesso é permitido; caso contrário, redireciona o usuário para
-  /// o formulário de dados pessoais e retorna `false`.
   bool ensureCareerProfileCompleted() {
     if (hasCareerProfile) return true;
 
@@ -194,8 +189,6 @@ class JobPortalController extends GetxController {
   futureOpportunities = ValueNotifier([]);
   final RxBool isLoadingFutureOpportunities = false.obs;
 
-  /// Talentos interessados na área do coordenador logado. Quem é
-  /// coordenador (e qual a área) é decidido pelo backend.
   final ValueNotifier<CoordinatorTalentsModel> coordinatorTalents =
       ValueNotifier(CoordinatorTalentsModel());
   final ValueNotifier<String?> selectedCoordinatorArea = ValueNotifier(null);
@@ -994,13 +987,9 @@ class JobPortalController extends GetxController {
         }
       }, (_) {});
     } catch (_) {
-      // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
     }
   }
 
-  /// Sugestões de competências vêm do catálogo do backend
-  /// (`GET /career/skills`, cadastrável no painel admin). Se a chamada
-  /// falhar ou o catálogo estiver vazio, mantém o fallback estático.
   Future<void> loadSkillOptions() async {
     try {
       final res = await repo.getSkillCatalog();
@@ -1014,7 +1003,6 @@ class JobPortalController extends GetxController {
         if (names.isNotEmpty) skillOptions.value = names;
       }, (_) {});
     } catch (_) {
-      // Mantém o fallback estático de JobPortalSuggestions em caso de erro.
     }
   }
 
@@ -1028,8 +1016,6 @@ class JobPortalController extends GetxController {
     selectedInterestAreas.value = list;
   }
 
-  /// Cargos desejados agora só podem ser selecionados a partir do catálogo
-  /// cadastrado pelo RH (`desiredPositionOptions`) — sem texto livre.
   void toggleDesiredPosition(String position) {
     final exists = desiredPositions.value.any(
       (e) => e.titulo.toLowerCase() == position.toLowerCase(),
@@ -1241,9 +1227,6 @@ class JobPortalController extends GetxController {
     }, (error) {});
   }
 
-  /// Quem tem "COORDENADOR(A)" no cargo pode ver os talentos interessados
-  /// na sua área — equivalente mobile da tela "Interesses de Carreira" do
-  /// painel admin, restrita à área do coordenador.
   bool get isCoordinator => coordinatorTalents.value.coordenador;
 
   String get coordinatorSector => coordinatorTalents.value.setor ?? '';
@@ -1254,8 +1237,6 @@ class JobPortalController extends GetxController {
   int coordinatorTalentsCount(String area) =>
       coordinatorTalents.value.talentosPorArea[area]?.length ?? 0;
 
-  /// Talentos da área selecionada, ou de todas as áreas (sem repetir
-  /// colaborador) quando nenhuma está selecionada.
   List<TalentModel> get visibleCoordinatorTalents {
     final byArea = coordinatorTalents.value.talentosPorArea;
     final area = selectedCoordinatorArea.value;
@@ -1339,10 +1320,6 @@ class JobPortalController extends GetxController {
   int get profileCompletionPercentage =>
       careerProfile.value?.completionPercentage ?? 0;
 
-  /// `true` somente quando o currículo interno está 100% preenchido. Usado
-  /// para bloquear (em cinza) as telas do jobportal que não fazem parte do
-  /// próprio cadastro do currículo (vagas, candidaturas, interesses de
-  /// carreira, banco de oportunidades futuras) até que ele esteja completo.
   bool get isCareerProfileComplete => profileCompletionPercentage == 100;
 
   List<String> _distinctValues(Iterable<String?> values) {

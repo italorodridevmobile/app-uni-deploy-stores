@@ -348,7 +348,6 @@ class _FeedCardSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Cabeçalho: avatar + nome/data
           Row(
             children: [
               _box(width: 44, height: 44, radius: 22),

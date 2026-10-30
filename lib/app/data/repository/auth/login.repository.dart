@@ -31,12 +31,6 @@ class LoginRepository {
     );
   }
 
-  /// Troca a senha do cooperado autenticado (`PUT /profile/cooperado/{username}`).
-  ///
-  /// Usa o token recém-obtido no login. No sucesso o backend zera a flag
-  /// `precisa_trocar_senha`. Sem retry: é um envio de formulário e os erros
-  /// esperados (401 senha atual incorreta, 400 validação) devem chegar direto
-  /// à UI. `skipLoading` evita o loading global e o fluxo de queda de sessão.
   Future<Response> changeCooperadoPassword({
     required String username,
     required String currentPassword,

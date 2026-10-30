@@ -6,11 +6,6 @@ import 'story_image.dart';
 import 'story_video.dart';
 import 'story_text.dart';
 
-/// Escolhe, a partir de [Story.type], como o conteúdo do Story em tela
-/// cheia é desenhado. `image`/`video` recebem o mesmo tratamento de fundo
-/// escuro + gradiente + rodapé de metadados ([StoryMetaFooter]); `text`
-/// (ou qualquer tipo desconhecido usado como texto) delega tudo a
-/// [StoryText], que já cuida do próprio fundo e rodapé.
 class StoryContent extends StatelessWidget {
   final Story story;
   final bool paused;
@@ -56,19 +51,12 @@ class StoryContent extends StatelessWidget {
   }
 }
 
-/// `bg` é a imagem em si quando vem de `MediaModel` (base64, como nos
-/// cards de filme/música/post da biblioteca); `url` só serve de imagem
-/// para Stories vindos de notícia, onde os dois campos coincidem.
 String? _imageSource(Story story) {
   final bg = story.bg?.trim();
   if (bg != null && bg.isNotEmpty) return bg;
   return story.url;
 }
 
-/// [Story.date] chega em ISO 8601 (ex.: "2026-09-22T11:06:18-03:00") — aqui
-/// vira "dd/MM/yyyy HH:mm", padrão br usado no resto do app (ver
-/// `CardCollaboratorAction.getStringDate`). Se não for parseável, mostra o
-/// valor cru em vez de sumir com a informação.
 String _formatStoryDate(String? raw) {
   final value = raw?.trim() ?? '';
   if (value.isEmpty) return '';
@@ -79,8 +67,6 @@ String _formatStoryDate(String? raw) {
   }
 }
 
-/// Gradiente escuro no topo e na base, para o texto ficar legível sobre
-/// qualquer imagem/vídeo de fundo.
 class StoryReadabilityGradient extends StatelessWidget {
   const StoryReadabilityGradient({super.key});
 
@@ -106,9 +92,6 @@ class StoryReadabilityGradient extends StatelessWidget {
   }
 }
 
-/// Bloco de metadados no rodapé: selo "AO VIVO", título, botão "Ver
-/// detalhes" (abre [StoryDetailsSheet] com a descrição completa) e data.
-/// Compartilhado por image/video e reaproveitado por [StoryText].
 class StoryMetaFooter extends StatelessWidget {
   final Story story;
   final bool showTitle;
@@ -179,13 +162,6 @@ class StoryMetaFooter extends StatelessWidget {
   }
 }
 
-/// Botão "Ver detalhes" que substitui a descrição inline do Story: abre
-/// [StoryDetailsSheet] com o conteúdo completo. Um `GestureDetector`
-/// próprio (não `InkWell`, pra não depender de um `Material` ancestral
-/// sobre um fundo escuro) — por ser a folha mais interna na árvore de
-/// gestos, ele "ganha" a arena de toque sobre o `GestureDetector` de tela
-/// cheia do [StoryViewer] (que avança/volta Story), então tocar aqui não
-/// também navega.
 class _DetailsButton extends StatelessWidget {
   final VoidCallback onTap;
 

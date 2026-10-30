@@ -1,4 +1,3 @@
-/// Convite criado no backend (POST /share-app).
 class ShareAppModel {
   String? referralCode;
   String? shareLink;
@@ -29,7 +28,6 @@ class ShareAppModel {
   }
 }
 
-/// Resultado da validacao do codigo (POST /share-app/validate).
 class ValidateShareModel {
   String? sharerName;
   int? pointsCredited;
@@ -52,7 +50,6 @@ class ValidateShareModel {
   }
 }
 
-/// Convite feito pelo usuario logado (GET /share-app/mine).
 class MyShareModel {
   String? inviteeName;
   String? inviteeSector;

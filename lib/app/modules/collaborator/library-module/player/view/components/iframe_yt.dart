@@ -140,6 +140,5 @@ class _IframeYTState extends State<IframeYT> {
   }
 
   loadNextMovie({required YoutubeMetaData data}) {
-    //_controller.load(widget.ids[widget.ids.indexOf(data.videoId) + 1 % widget.ids.length]);
   }
 }

@@ -23,7 +23,6 @@ enum ApplicationStatusEnum {
   naoSelecionado(6, 'NOT_SELECTED', 'Não selecionado', AppColor.danger),
   vagaCancelada(6, 'CANCELLED', 'Vaga cancelada', AppColor.danger);
 
-  /// Ordem cronológica esperada dentro da timeline do processo seletivo.
   final int order;
   final String key;
   final String label;

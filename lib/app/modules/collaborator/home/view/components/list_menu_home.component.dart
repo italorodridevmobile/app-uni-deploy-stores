@@ -1,4 +1,5 @@
 import 'package:app_colabora_unimedjp/app/config/fonts/fonts.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/web_view/view/web_view.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/preview_pdf.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
@@ -40,7 +41,6 @@ class _AnimatedCardsListState extends State<AnimatedCardsListHome>
       duration: const Duration(milliseconds: 600),
     );
 
-    // iniciar animação
     Future.delayed(const Duration(milliseconds: 300), () {
       _controller.forward();
     });
@@ -198,6 +198,8 @@ validTypeRouter({required BuildContext context, required CardModel data}) {
   final MentalMedService mentalMedService = Get.find<MentalMedService>();
   if (TypeHomeEnum.MENTAL_MED == data.type) {
     mentalMedService.callWhatsapp(data.title.toString());
+  } else if (TypeHomeEnum.WEB_VIEW == data.type) {
+    toWebView(context, data.router);
   } else if (TypeHomeEnum.LINK == data.type) {
     openLink(data.router);
   } else if (TypeHomeEnum.PDF == data.type) {
@@ -205,6 +207,13 @@ validTypeRouter({required BuildContext context, required CardModel data}) {
   } else if (TypeHomeEnum.ROUTER == data.type) {
     Get.toNamed(data.router);
   }
+}
+
+void toWebView(BuildContext context, String url) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => WebViewComponent(url: url)),
+  );
 }
 
 void toPreviewPDF(BuildContext context, String title, String url) {

@@ -5,12 +5,8 @@ import 'professional_experience.model.dart';
 import 'skill.model.dart';
 
 class CareerProfileModel {
-  /// Nome e e-mail não existem no `CareerProfileResponse` do backend: vêm do
-  /// cadastro principal do colaborador (`ProfileService.dataProfile`) e o
-  /// controller os sobrepõe aqui só para exibição.
   String? nomeCompleto;
   String? email;
-
   String? telefone;
   String? cidade;
   String? estado;
@@ -44,7 +40,6 @@ class CareerProfileModel {
     this.idiomas = const [],
   });
 
-  /// Mapeia `CareerProfileResponse` do backend `career`.
   CareerProfileModel.fromJson(Map<String, dynamic> json)
     : nomeCompleto = null,
       email = null,
@@ -56,23 +51,28 @@ class CareerProfileModel {
       github = json['githubUrl'],
       outrosLinks = json['otherLinks'],
       resumoProfissional = json['professionalSummary'],
-      experiencias = (json['experiences'] as List?)
+      experiencias =
+          (json['experiences'] as List?)
               ?.map((e) => ProfessionalExperienceModel.fromJson(e))
               .toList() ??
           [],
-      formacoes = (json['educations'] as List?)
+      formacoes =
+          (json['educations'] as List?)
               ?.map((e) => EducationModel.fromJson(e))
               .toList() ??
           [],
-      cursos = (json['courses'] as List?)
+      cursos =
+          (json['courses'] as List?)
               ?.map((e) => CourseModel.fromJson(e))
               .toList() ??
           [],
-      competencias = (json['skills'] as List?)
+      competencias =
+          (json['skills'] as List?)
               ?.map((e) => SkillModel.fromJson(e))
               .toList() ??
           [],
-      idiomas = (json['languages'] as List?)
+      idiomas =
+          (json['languages'] as List?)
               ?.map((e) => LanguageModel.fromJson(e))
               .toList() ??
           [];
@@ -100,8 +100,6 @@ class CareerProfileModel {
       (email ?? '').isNotEmpty &&
       (telefone ?? '').isNotEmpty;
 
-  /// Percentual (0-100) usado no hub do módulo para indicar quanto do
-  /// currículo interno já foi preenchido. Cada seção pesa igualmente.
   int get completionPercentage {
     final checks = <bool>[
       hasPersonalDataFilled,

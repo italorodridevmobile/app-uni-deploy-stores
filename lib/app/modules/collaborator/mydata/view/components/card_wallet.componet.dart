@@ -299,27 +299,6 @@ class _CardWalletComponentState extends State<CardWalletComponent>
             fontWeight: FontWeight.w600,
             fontSize: fontSizeSubtitle,
           ),
-          /* 
-          Spacer(),
-          TextAppComponent(
-            value: "• Este cartão é de uso pessoal e instransferível.",
-            fontWeight: FontWeight.w600,
-            fontSize: fontSizeSubtitle,
-            height: 2,
-          ),
-          TextAppComponent(
-            value: "• Uso obrigatório nas dependências da Cooperativa.",
-            fontWeight: FontWeight.w600,
-            fontSize: fontSizeSubtitle,
-            height: 2,
-          ),
-          TextAppComponent(
-            value:
-                "• Em caso de perda ou extravio, comunicar imediata-\nmente o Departamento de Gestão de Pessoas.",
-            fontWeight: FontWeight.w600,
-            fontSize: fontSizeSubtitle,
-          ),
-          */
           SizedBox(height: 40),
           const Spacer(),
           TextAppComponent(
@@ -533,7 +512,7 @@ class _CardWalletComponentState extends State<CardWalletComponent>
                 offset: Offset(
                   -180,
                   offsetDyInfoModal,
-                ), // ajusta posição do tooltip
+                ),
                 child: Stack(
                   clipBehavior: Clip.none,
                   alignment: Alignment.bottomCenter,

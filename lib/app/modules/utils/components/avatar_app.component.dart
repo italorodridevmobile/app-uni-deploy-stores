@@ -82,7 +82,6 @@ class AvatarAppComponent extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  // Could use package such as AutoSizeText to accommodate larger numbers
                   notificationCount.toString(),
                   style: TextStyle(
                     color: Colors.white,

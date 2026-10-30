@@ -35,8 +35,6 @@ class ShareAppController extends GetxController {
     super.onClose();
   }
 
-  // ---- Convidar colega ---------------------------------------------------
-
   Future<void> shareApp() async {
     final matriculate = matriculateCtrl.text.trim();
     if (matriculate.isEmpty) {
@@ -69,7 +67,6 @@ class ShareAppController extends GetxController {
     }
   }
 
-  /// Mensagem enviada ao colega. Sem link configurado no backend, usa as lojas.
   String buildShareMessage(ShareAppModel invite) {
     final firstName = (invite.inviteeName ?? '').trim().split(' ').first;
     final greeting = firstName.isEmpty ? 'Olá!' : 'Olá, $firstName!';
@@ -106,8 +103,6 @@ class ShareAppController extends GetxController {
   void showQrCode() {
     AppVersionChecker.showShareAppBottomSheet();
   }
-
-  // ---- Validar codigo recebido -------------------------------------------
 
   Future<void> validateShare() async {
     final code = referralCodeCtrl.text.trim().toUpperCase();
@@ -152,8 +147,6 @@ class ShareAppController extends GetxController {
     }
   }
 
-  // ---- Meus convites -----------------------------------------------------
-
   Future<void> loadMyShares() async {
     try {
       final Response res = await repo.getMyShares();
@@ -165,7 +158,6 @@ class ShareAppController extends GetxController {
         );
       }
     } catch (_) {
-      // historico e secundario na tela; falha aqui nao deve bloquear o convite
     }
   }
 }

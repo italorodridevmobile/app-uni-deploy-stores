@@ -55,7 +55,7 @@ class MentalMedController extends GetxController {
         curve: Curves.easeInOut,
       );
 
-      _startAutoPlay(); // loop infinito
+      _startAutoPlay();
     });
   }
 

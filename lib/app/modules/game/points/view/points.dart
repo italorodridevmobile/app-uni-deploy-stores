@@ -105,32 +105,7 @@ class PointsPage extends GetView<PointsController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        /*
-        Padding(
-          padding: EdgeInsets.only(left: 16, right: 16),
-          child: TextAppComponent(
-            value:
-                'Cada nível vale um acrescimo no saldo do VR.',
-            textAlign: TextAlign.center,
-            fontSize: 18,
-            color: AppColor.pantone348C,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        */
         SizedBox(height: 10),
-        /* 
-        Padding(
-          padding: EdgeInsets.only(left: 16, right: 16),
-          child: TextAppComponent(
-            value:
-                'A recompensa do ranking é um aumento no saldo do VR para quem estiver nos níveis Bronze, Prata e Ouro.',
-            textAlign: TextAlign.center,
-            fontSize: 16,
-            color: AppColor.neutral2,
-          ),
-        ),
-        */
         Padding(
           padding: EdgeInsets.all(16),
           child: TextAppComponent(
@@ -287,9 +262,6 @@ class PointsPage extends GetView<PointsController> {
                 });
               }
 
-              // ScrollMetricsNotification cobre o caso em que a página carregada
-              // não preenche a altura da lista (sem rolagem não há
-              // ScrollNotification e as próximas páginas nunca seriam buscadas).
               return NotificationListener<ScrollMetricsNotification>(
                 onNotification: (metricsInfo) {
                   _loadMoreIfNearEnd(metricsInfo.metrics);

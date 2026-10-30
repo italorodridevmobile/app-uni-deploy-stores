@@ -20,8 +20,6 @@ class PointsRepository {
     return res;
   }
 
-  /// Histórico de pontos do usuário logado ou, quando informado, de outro
-  /// colaborador (ex.: ao abrir um card do ranking).
   Future<Response> getHistoricPointsByUser({
     required int page,
     required int size,

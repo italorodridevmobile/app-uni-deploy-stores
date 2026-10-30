@@ -5,8 +5,6 @@ import '../../../../../config/colors/colors.dart';
 import '../../../../utils/components/button_app.component.dart';
 import '../../../../utils/components/text_app.component.dart';
 
-/// Lê o código de barras da embalagem pela câmera, com digitação manual como
-/// alternativa (câmera negada, código danificado). Fecha devolvendo o código.
 class BarcodeScannerSheet extends StatefulWidget {
   const BarcodeScannerSheet({super.key});
 

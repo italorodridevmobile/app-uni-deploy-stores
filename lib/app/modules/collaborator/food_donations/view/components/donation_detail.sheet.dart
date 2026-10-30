@@ -10,8 +10,6 @@ import '../../enums/food_donation_status.enum.dart';
 import 'food_donation_badge.component.dart';
 import 'food_donation_format.dart';
 
-/// Modal com o detalhe da doação: itens declarados x aceitos, moedas e
-/// motivos de recusa/estorno. Doações pendentes podem ser canceladas.
 class DonationDetailSheet extends StatelessWidget {
   final DonationModel data;
   final FoodDonationsController controller;
@@ -35,7 +33,6 @@ class DonationDetailSheet extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          // useSafeArea do showModalBottomSheet não protege a borda inferior.
           child: SafeArea(
             top: false,
             child: Column(
@@ -113,9 +110,9 @@ class DonationDetailSheet extends StatelessWidget {
   Widget _pointsBox() {
     final pending = data.isPending;
     final text = pending
-        ? 'Estimativa: ${data.estimatedPoints ?? 0} moedas. O valor é '
+        ? 'Estimativa: ${data.estimatedPoints ?? 0} pontos. O valor é '
               'creditado quando a equipe confirmar a entrega dos alimentos.'
-        : '${data.pointsAwarded} moedas creditadas por esta doação.';
+        : '${data.pointsAwarded} pontos creditados por esta doação.';
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -124,7 +121,10 @@ class DonationDetailSheet extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.monetization_on_outlined, color: AppColor.pantone348C),
+          const Icon(
+            Icons.monetization_on_outlined,
+            color: AppColor.pantone348C,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: TextAppComponent(
@@ -204,7 +204,7 @@ class DonationDetailSheet extends StatelessWidget {
           if (item.pointsAwarded > 0) ...[
             const SizedBox(height: 4),
             TextAppComponent(
-              value: '+${item.pointsAwarded} moedas',
+              value: '+${item.pointsAwarded} pontos',
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColor.pantone348C,

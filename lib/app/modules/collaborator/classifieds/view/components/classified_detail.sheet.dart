@@ -11,8 +11,6 @@ import 'classified_card.component.dart';
 import 'classified_photo.component.dart';
 import 'classified_status_badge.component.dart';
 
-/// Modal com o detalhe do anúncio: carrossel de fotos, descrição e contato.
-/// Para o autor, mostra o status e as ações de editar, encerrar e excluir.
 class ClassifiedDetailSheet extends StatefulWidget {
   final ClassifiedModel data;
   final ClassifiedsController controller;
@@ -45,8 +43,6 @@ class _ClassifiedDetailSheetState extends State<ClassifiedDetailSheet> {
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          // useSafeArea do showModalBottomSheet não protege a borda inferior:
-          // sem isto os botões do fim ficam sob a barra de gestos/navegação.
           child: SafeArea(
             top: false,
             child: Column(

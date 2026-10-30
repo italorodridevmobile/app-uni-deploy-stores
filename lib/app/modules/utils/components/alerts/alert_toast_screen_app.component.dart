@@ -15,7 +15,7 @@ class AlertToastScreenAppComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFFFEBEB), // fundo rosa claro
+        color: const Color(0xFFFFEBEB),
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

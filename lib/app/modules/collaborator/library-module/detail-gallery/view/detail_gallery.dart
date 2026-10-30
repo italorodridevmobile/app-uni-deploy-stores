@@ -21,7 +21,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
     return Scaffold(
       body: SafeArea(
         child: Obx(() {
-          if (controller.isLoading.value) { 
+          if (controller.isLoading.value) {
             return Center(
               child: ProgressAppComponent(),
             );
@@ -35,11 +35,10 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                 showButtonBack: true,
                 tryAgainFunction: () {
                   controller.loadGallery();
-                } 
+                }
               ),
             );
           }
-          
           return SingleChildScrollView(
             controller: controller.scrollController,
             child: Column(
@@ -61,7 +60,6 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                             fit: BoxFit.cover,
                             loadingBuilder: (context, child, loadingProgress) {
                               if (loadingProgress == null) return child;
-                        
                               return SizedBox(
                                 height: 265,
                                 width: double.infinity,
@@ -163,7 +161,6 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                       scrollDirection: Axis.horizontal,
                       itemCount: controller.galleryFull.value!.photos.length,
                       itemBuilder: (context, index) {
-                        
                         final id = controller.galleryFull.value!.id;
                         final photo = controller.galleryFull.value!.photos[index];
                         return Row(
@@ -203,7 +200,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                                                 icon: const Icon(Icons.close, color: Colors.white, size: 30),
                                                 onPressed: () => Get.back(),
                                               ),
-                                            ),    
+                                            ),
                                           ],
                                         ),
                                       )

@@ -3,10 +3,6 @@ class AuthenticationResponseModel {
   final int expires;
   final DateTime dateExpires;
 
-  /// Indica que o cooperado autenticou com senha temporária e precisa trocá-la
-  /// antes de acessar o app. Só vem preenchido no login de cooperado
-  /// (`POST /login/cooperado`, campo `must_change_password`). É transitório:
-  /// não é persistido junto do token.
   final bool mustChangePassword;
 
   AuthenticationResponseModel({

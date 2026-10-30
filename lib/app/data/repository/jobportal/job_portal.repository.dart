@@ -3,13 +3,9 @@ import 'package:get/get.dart';
 import '../../../modules/utils/extensions/async_extensions.dart';
 import '../../provider/api.provider.dart';
 
-/// Portal de Carreira e Talentos Internos — todos os endpoints do módulo
-/// `career` do backend. O usuário é sempre resolvido pelo JWT no backend, então
-/// nenhum método recebe `userId`. Padrão idêntico ao `FeedRepository`.
 class JobPortalRepository {
   final ApiProvider api = ApiProvider();
 
-  // ------------------------------------------------------------------ Vagas
   Future<Response> getJobs({
     String? search,
     String? area,
@@ -47,7 +43,6 @@ class JobPortalRepository {
     );
   }
 
-  // --------------------------------------------------- Perfil (dados pessoais)
   Future<Response> getCareerProfile() async {
     return AsyncExtension.retry(
       () => api.sendGet(router: '/career/profile'),
@@ -66,7 +61,6 @@ class JobPortalRepository {
     );
   }
 
-  // ---------------------------------------------------- Experiências
   Future<Response> addExperience(Map<String, dynamic> body) => AsyncExtension.retry(
         () => api.sendPost(
           router: '/career/profile/experiences',
@@ -94,7 +88,6 @@ class JobPortalRepository {
         logDebug: 'deleteExperience',
       );
 
-  // ---------------------------------------------------- Formação acadêmica
   Future<Response> addEducation(Map<String, dynamic> body) => AsyncExtension.retry(
         () => api.sendPost(
           router: '/career/profile/educations',
@@ -122,7 +115,6 @@ class JobPortalRepository {
         logDebug: 'deleteEducation',
       );
 
-  // ---------------------------------------------------- Cursos e certificações
   Future<Response> addCourse(Map<String, dynamic> body) => AsyncExtension.retry(
         () => api.sendPost(
           router: '/career/profile/courses',
@@ -150,7 +142,6 @@ class JobPortalRepository {
         logDebug: 'deleteCourse',
       );
 
-  // ---------------------------------------------------- Idiomas
   Future<Response> addLanguage(Map<String, dynamic> body) => AsyncExtension.retry(
         () => api.sendPost(
           router: '/career/profile/languages',
@@ -178,8 +169,6 @@ class JobPortalRepository {
         logDebug: 'deleteLanguage',
       );
 
-  // ---------------------------------------------------- Competências
-  /// Texto livre: o backend acha a skill no catálogo ou cria. Body `{"name": ...}`.
   Future<Response> addSkillByName(Map<String, dynamic> body) => AsyncExtension.retry(
         () => api.sendPost(
           router: '/career/profile/skills/by-name',
@@ -199,7 +188,6 @@ class JobPortalRepository {
         logDebug: 'updateSkill',
       );
 
-  /// Catálogo global de competências (sugestões da tela "Minhas Competências").
   Future<Response> getSkillCatalog({int size = 200}) => AsyncExtension.retry(
         () => api.sendGet(
           router: '/career/skills',
@@ -217,7 +205,6 @@ class JobPortalRepository {
         logDebug: 'deleteSkill',
       );
 
-  // ---------------------------------------------------- Interesses de carreira
   Future<Response> getCareerInterests() => AsyncExtension.retry(
         () => api.sendGet(router: '/career/interests'),
         logDebug: 'getCareerInterests',
@@ -242,7 +229,6 @@ class JobPortalRepository {
         logDebug: 'getInterestOptions',
       );
 
-  // -------------------------------------- Interesse em futuras oportunidades
   Future<Response> getFutureOpportunities({int page = 0, int size = 50}) =>
       AsyncExtension.retry(
         () => api.sendGet(
@@ -278,8 +264,6 @@ class JobPortalRepository {
         logDebug: 'removeFutureOpportunity',
       );
 
-  // ------------------------------------- Coordenação (talentos da área)
-  /// O backend identifica o coordenador (cargo) e a área (setor) pelo JWT.
   Future<Response> getCoordinatorTalents() => AsyncExtension.retry(
         () => api.sendGet(
           router: '/career/coordinator/talents',
@@ -297,7 +281,6 @@ class JobPortalRepository {
         logDebug: 'getCoordinatorTalentCurriculum',
       );
 
-  // ---------------------------------------------------- Candidaturas
   Future<Response> getApplications({int page = 0, int size = 50}) =>
       AsyncExtension.retry(
         () => api.sendGet(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/colors/colors.dart';
 
-/// Rótulo e cor dos status que vêm do backend (em inglês) para exibição.
 abstract class FoodDonationStatusEnum {
   static (String, Color) donation(String? status) => switch (status) {
     'PENDING' => ('Aguardando entrega', AppColor.pantone1585C),

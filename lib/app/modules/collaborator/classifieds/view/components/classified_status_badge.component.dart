@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../../config/colors/colors.dart';
 import '../../../../utils/components/text_app.component.dart';
 
-/// Status do anúncio para o autor (aba "Meus anúncios" e detalhe).
 class ClassifiedStatusBadgeComponent extends StatelessWidget {
   final String? status;
 

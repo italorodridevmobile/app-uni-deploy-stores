@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,6 +12,7 @@ import '../../../../config/fonts/fonts.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../../services/config.service.dart';
 import '../../../utils/components/button_app.component.dart';
+import '../../../utils/components/maps_view.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/tab_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
@@ -112,7 +114,464 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
           title: 'Compliance e Governança',
           itemsMenu: RoutesMenu.complianceGovernanca,
         ),
+        buildExpandedUnits(context),
+        buildExpandedLinks(context),
       ],
+    );
+  }
+
+  Widget buildExpandedUnits(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsGeometry.all(2),
+      child: Column(
+        children: [
+          Card(
+            elevation: 0,
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            clipBehavior: Clip.antiAlias,
+            child: ExpansionTile(
+              iconColor: AppColor.pantone348C,
+              collapsedIconColor: AppColor.pantone348C,
+              initiallyExpanded: false,
+              leading: const Icon(
+                Icons.location_on_outlined,
+                color: AppColor.pantone348C,
+              ),
+              title: TextAppComponent(
+                value: 'Nossas Unidades',
+                fontWeight: FontWeight.w600,
+                fontFamily: AppFont.UnimedSlab,
+                color: AppColor.pantone7722C,
+                fontSize: 18,
+              ),
+              subtitle: TextAppComponent(
+                value: 'Veja como chegar nas nossas unidades',
+                fontWeight: FontWeight.w600,
+                color: AppColor.neutral2,
+                fontSize: 14,
+              ),
+              children: [
+                buildSectionMaps(
+                  context,
+                  'Unimed JP | Sede',
+                  -7.122350363084891,
+                  -34.86734098429644,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Saúde Ocupacional Unimed - SOU',
+                  -7.1225691779071205,
+                  -34.867464554050436,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Hospital | HAUW',
+                  -7.129518288476849,
+                  -34.85782367949644,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Hospital Pediátrico',
+                  -7.129128914465781,
+                  -34.85855426988693,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Hospital Medical',
+                  -7.122268224487126,
+                  -34.85971137588207,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Centro Médico Pediátrico Bessa',
+                  -7.086329179122509,
+                  -34.83461372211016,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Centro Médico Unimed Zona Sul',
+                  -7.151473640238302,
+                  -34.83907530420762,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Clínica Unintegra - Torre',
+                  -7.151473640238302,
+                  -34.83907530420762,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Unimed Federação Paraiba',
+                  -7.123017195319744,
+                  -34.86801130616878,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Unimed Dia a Dia',
+                  -7.122742853944944,
+                  -34.86922868157436,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Unimed | Unidade de Oncologia',
+                  -7.129814130300561,
+                  -34.85773878931497,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Unimed Guarabira',
+                  -6.851990385688513,
+                  -35.489513911742016,
+                ),
+                buildSectionMaps(
+                  context,
+                  'Espaço Vida',
+                  -7.122742853944944,
+                  -34.86922868157436,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildExpandedLinks(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsGeometry.all(2),
+      child: Column(
+        children: [
+          Card(
+            elevation: 0,
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            clipBehavior: Clip.antiAlias,
+            child: ExpansionTile(
+              iconColor: AppColor.pantone348C,
+              collapsedIconColor: AppColor.pantone348C,
+              initiallyExpanded: false,
+              leading: const Icon(
+                Icons.link_outlined,
+                color: AppColor.pantone348C,
+              ),
+              title: TextAppComponent(
+                value: 'Links Úteis',
+                fontWeight: FontWeight.w600,
+                fontFamily: AppFont.UnimedSlab,
+                color: AppColor.pantone7722C,
+                fontSize: 18,
+              ),
+              subtitle: TextAppComponent(
+                value: 'Acesso rápido a links importantes',
+                fontWeight: FontWeight.w600,
+                color: AppColor.neutral2,
+                fontSize: 14,
+              ),
+              children: [
+                buildSectionLink(
+                  context,
+                  'Portal Unimed JP',
+                  'https://www.unimedjp.com.br',
+                ),
+                buildSectionLink(
+                  context,
+                  'Faculdade Unimed',
+                  'https://www.faculdadeunimed.edu.br',
+                ),
+                buildSectionLink(
+                  context,
+                  'Unimed Corretora',
+                  'https://www.corretoraunimed.com.br',
+                ),
+                buildSectionLink(
+                  context,
+                  'Unimed Paraíba',
+                  'http://unimedpb.com.br',
+                ),
+                buildSectionLink(
+                  context,
+                  'Unimed Brasil',
+                  'https://www.unimed.coop.br/site',
+                ),
+                buildSectionLink(
+                  context,
+                  'Uniodonto',
+                  'https://www.uniodontojp.com.br',
+                ),
+                buildSectionLink(
+                  context,
+                  'Sicredi',
+                  'https://www.sicredi.com.br/coop/evolucao',
+                ),
+                buildSectionLink(
+                  context,
+                  'VR Benefícios',
+                  'https://www.vr.com.br',
+                ),
+                SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildSectionLink(BuildContext context, String title, String url) {
+    return Container(
+      margin: EdgeInsets.only(top: 16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 30),
+        child: InkWell(
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+          onTap: () {
+            openLink(url);
+          },
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 26),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                  color: AppColor.pantone348C.withAlpha(20),
+                ),
+                child: Padding(
+                  padding: EdgeInsetsGeometry.only(
+                    left: 2,
+                    right: 2,
+                    top: 5,
+                    bottom: 5,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 1,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TextAppComponent(
+                            value: title,
+                            color: AppColor.pantone7722C,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 18,
+                            fontFamily: AppFont.UnimedSlab,
+                          ),
+                          Padding(
+                            padding: EdgeInsetsGeometry.only(top: 16),
+                            child: Icon(
+                              Icons.arrow_forward_ios_outlined,
+                              color: AppColor.neutral2,
+                              size: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      Row(
+                        children: [
+                          TextAppComponent(
+                            value: 'Acessar',
+                            color: AppColor.pantone348C,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            fontFamily: AppFont.UnimedSlab,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildSectionMaps(
+    BuildContext context,
+    String title,
+    double lat,
+    double lng,
+  ) {
+    return Container(
+      margin: EdgeInsets.only(top: 16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 30),
+        child: InkWell(
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+          onTap: () {
+            bottomSheetMaps(context, title, lat, lng);
+          },
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 26),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                  color: AppColor.pantone348C.withAlpha(20),
+                ),
+                child: Padding(
+                  padding: EdgeInsetsGeometry.only(
+                    left: 2,
+                    right: 2,
+                    top: 5,
+                    bottom: 5,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 1,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TextAppComponent(
+                            value: title,
+                            color: AppColor.pantone7722C,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 18,
+                            fontFamily: AppFont.UnimedSlab,
+                          ),
+                          Padding(
+                            padding: EdgeInsetsGeometry.only(top: 16),
+                            child: Icon(
+                              Icons.arrow_forward_ios_outlined,
+                              color: AppColor.neutral2,
+                              size: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      Row(
+                        children: [
+                          TextAppComponent(
+                            value: 'Ver como chegar',
+                            color: AppColor.pantone348C,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            fontFamily: AppFont.UnimedSlab,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  bottomSheetMaps(BuildContext context, String title, double lat, double lng) {
+    showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: false,
+      backgroundColor: AppColor.neutral5,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: SizedBox(
+            height: 800,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextComponent(
+                      value: 'Como chegar?',
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
+                      color: AppColor.pantone348C,
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      icon: Icon(
+                        Icons.close_outlined,
+                        color: AppColor.neutral1,
+                      ),
+                    ),
+                  ],
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextAppComponent(
+                      value: title,
+                      color: AppColor.pantone7722C,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      fontFamily: AppFont.UnimedSlab,
+                    ),
+                    SizedBox(width: 8),
+                    MapsViewComponents(
+                      initialCenter: LatLng(lat, lng),
+                      initialZoom: 15,
+                      height: 300,
+                      markers: [LatLng(lat, lng)],
+                    ),
+                  ],
+                ),
+                SizedBox(height: 8),
+
+                TextAppComponent(
+                  value:
+                      "Observação: Caso precise de transporte entre as unidades, entre em contato com seu gestor para solicitar o serviço.",
+                  color: AppColor.pantone7722C,
+                  fontSize: 14,
+                  fontFamily: AppFont.UnimedSans,
+                ),
+                TextAppComponent(
+                  value:
+                      "Clique abaixo para ver a rota no mapa ou cotar sua viagem no Uber, Obs: Não solicite uber sem a permissão do seu gestor.",
+                  color: AppColor.pantone7722C,
+                  fontSize: 14,
+                  fontFamily: AppFont.UnimedSans,
+                ),
+                SizedBox(height: 8),
+                SizedBox(
+                  height: 42,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      ButtonAppComponent(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        label: 'Ver rota no maps',
+                        onPressed: () {
+                          openLinkRouterMaps(lat: lat, lng: lng);
+                        },
+                      ),
+                      ButtonAppComponent(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        label: 'Abrir rota no Uber',
+                        onPressed: () {
+                          openUber(lat: lat, lng: lng);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 100),
+                Spacer(),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -633,7 +1092,10 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
     );
   }
 
-  Widget buildSection({required String title, required itemsMenu}) {
+  Widget buildSection({
+    required String title,
+    required List<CardModel> itemsMenu,
+  }) {
     return Column(
       children: [
         Padding(
@@ -650,13 +1112,15 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
             ],
           ),
         ),
-        Padding(
-          padding: EdgeInsets.only(left: 30, right: 30, top: 10),
-          child: AnimatedCardsListHome(
-            controller: controller,
-            itemsMenu: itemsMenu,
-          ),
-        ),
+        itemsMenu.isEmpty
+            ? Container(padding: EdgeInsets.only(bottom: 8))
+            : Padding(
+                padding: EdgeInsets.only(left: 30, right: 30, top: 10),
+                child: AnimatedCardsListHome(
+                  controller: controller,
+                  itemsMenu: itemsMenu,
+                ),
+              ),
       ],
     );
   }
@@ -673,6 +1137,49 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
       context,
       MaterialPageRoute(builder: (context) => MenuCollaboratorPage()),
     );
+  }
+
+  Future<void> openLinkRouterMaps({
+    required double lat,
+    required double lng,
+  }) async {
+    final url = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1'
+      '&destination=$lat,$lng'
+      '&travelmode=driving',
+    );
+
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> openUber({required double lat, required double lng}) async {
+    final url = Uri.parse(
+      'uber://?action=setPickup'
+      '&pickup=my_location'
+      '&dropoff[latitude]=$lat'
+      '&dropoff[longitude]=$lng'
+      '&dropoff[nickname]=Destino',
+    );
+
+    final fallbackUrl = Uri.parse(
+      'https://m.uber.com/ul/?action=setPickup'
+      '&pickup=my_location'
+      '&dropoff[latitude]=$lat'
+      '&dropoff[longitude]=$lng'
+      '&dropoff[nickname]=Destino',
+    );
+
+    try {
+      if (await canLaunchUrl(url)) {
+        await launchUrl(url, mode: LaunchMode.externalApplication);
+      } else {
+        await launchUrl(fallbackUrl, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {
+      await launchUrl(fallbackUrl, mode: LaunchMode.externalApplication);
+    }
   }
 
   openLinkRedeMed() async {

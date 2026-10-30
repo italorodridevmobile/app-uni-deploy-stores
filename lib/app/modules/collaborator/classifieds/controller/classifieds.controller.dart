@@ -13,8 +13,6 @@ import '../../../utils/components/alerts/popup_double_app.component.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../view/components/classified_detail.sheet.dart';
 
-/// Lista de anúncios aprovados ("Anúncios") e anúncios do próprio usuário
-/// ("Meus anúncios"), com busca, filtro por categoria e paginação infinita.
 class ClassifiedsController extends GetxController {
   final ClassifiedsRepository repo = ClassifiedsRepository();
 
@@ -41,8 +39,6 @@ class ClassifiedsController extends GetxController {
   int _pageMyAds = 0;
   bool _lastMyAds = false;
 
-  /// As fotos exigem o token, então são baixadas como bytes; o cache evita
-  /// baixar de novo a mesma foto ao rolar a lista ou abrir o detalhe.
   final Map<String, Future<Uint8List?>> _photoCache = {};
 
   @override
@@ -62,7 +58,6 @@ class ClassifiedsController extends GetxController {
   Future<Uint8List?> photoBytes(String url) {
     return _photoCache.putIfAbsent(url, () async {
       final bytes = await repo.getPhoto(url);
-      // Não guarda falhas: na próxima exibição tenta de novo.
       if (bytes == null) _photoCache.remove(url);
       return bytes;
     });
@@ -82,8 +77,6 @@ class ClassifiedsController extends GetxController {
       }
     }, (e) => print(e));
   }
-
-  // ---------------------------------------------------------------- anúncios
 
   Future<void> loadAds() => _loadAdsPage(0);
 
@@ -139,8 +132,6 @@ class ClassifiedsController extends GetxController {
     loadAds();
   }
 
-  // ---------------------------------------------------------------- meus
-
   Future<void> loadMyAds() => _loadMyAdsPage(0);
 
   Future<void> loadMoreMyAds() async {
@@ -179,9 +170,6 @@ class ClassifiedsController extends GetxController {
     }
   }
 
-  // ---------------------------------------------------------------- ações
-
-  /// Carrega o detalhe e abre o modal do anúncio.
   Future<void> openDetail(int id) async {
     final Response res = await repo.getClassified(id);
     ClassifiedModel? detail;
@@ -249,15 +237,11 @@ class ClassifiedsController extends GetxController {
     }, (e) => _snack('$e'));
   }
 
-  // ---------------------------------------------------------------- helpers
-
   void _reload() {
     loadAds();
     loadMyAds();
   }
 
-  /// Confirmação no padrão do app ([PopupDoubleAppComponent]): "Cancelar" à
-  /// esquerda e a ação preenchida à direita ([destructive] usa a cor de perigo).
   Future<bool> _confirm({
     required String title,
     required String message,

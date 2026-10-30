@@ -1,6 +1,3 @@
-// Modelos das campanhas de doação de alimentos (`/food-donations`).
-// Quantidades chegam como número (BigDecimal no backend) e são lidas como double.
-
 double? _toDouble(dynamic value) => value is num ? value.toDouble() : null;
 
 List<Map<String, dynamic>> _maps(dynamic value) => value is List
@@ -105,7 +102,6 @@ class FoodCampaignModel {
       ).map(FoodRequirementModel.fromJson).toList();
 }
 
-/// Produto (embalagem) aceito na campanha, ex.: "Arroz Tio João 5 kg".
 class FoodVariantModel {
   int? id;
   int? foodItemId;
@@ -138,7 +134,9 @@ class BarcodeLookupModel {
 
   BarcodeLookupModel.fromJson(Map<String, dynamic> json)
     : variant = json['variant'] is Map
-          ? FoodVariantModel.fromJson(Map<String, dynamic>.from(json['variant']))
+          ? FoodVariantModel.fromJson(
+              Map<String, dynamic>.from(json['variant']),
+            )
           : null,
       partOfCampaign = json['partOfCampaign'] == true,
       needStatus = json['needStatus'],
@@ -216,7 +214,6 @@ class DonationPointsSummaryModel {
       pendingDonations = (json['pendingDonations'] as num?)?.toInt() ?? 0;
 }
 
-/// Item no carrinho da doação, ainda não enviado.
 class DonationCartItem {
   final FoodVariantModel variant;
   int packages;

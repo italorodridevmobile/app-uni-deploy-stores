@@ -12,8 +12,6 @@ class FormValidators {
     return digits.length >= 10 && digits.length <= 11;
   }
 
-  /// URLs são sempre opcionais nos formulários do módulo: vazio é válido,
-  /// mas se preenchido precisa ser um endereço http(s) minimamente válido.
   static bool isValidUrlOrEmpty(String? value) {
     if (value == null || value.trim().isEmpty) return true;
     final uri = Uri.tryParse(value.trim());

@@ -5,8 +5,6 @@ import '../../../../../data/models/collaborator/food_donation.model.dart';
 import '../../../../utils/components/text_app.component.dart';
 import 'food_donation_format.dart';
 
-/// Escolha manual do produto entre os aceitos na campanha, com busca por nome,
-/// marca ou alimento. Fecha devolvendo o produto escolhido.
 class VariantPickerSheet extends StatefulWidget {
   final List<FoodVariantModel> variants;
 

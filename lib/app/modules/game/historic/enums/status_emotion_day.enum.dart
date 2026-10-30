@@ -60,10 +60,8 @@ enum StatusEmotionDayEnum {
     this.color,
   );
 
-  /// caminho do ícone
   String get iconPath => 'assets/svg/$icon';
 
-  /// busca pela key (ex: "MAL" → mal)
   static StatusEmotionDayEnum fromKey(String key) =>
       StatusEmotionDayEnum.values.firstWhere(
         (e) => e.key == key,

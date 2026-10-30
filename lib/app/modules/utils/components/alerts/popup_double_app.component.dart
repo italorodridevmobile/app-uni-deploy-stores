@@ -93,7 +93,7 @@ class PopupDoubleAppComponent {
                     color: borderColorBtn1 ?? AppColor.pantone348C,
                     width: 2,
                   ),
-                  backgroundColor: backgroundColorBtn1, // pode ter fundo
+                  backgroundColor: backgroundColorBtn1,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -126,7 +126,7 @@ class PopupDoubleAppComponent {
                     color: borderColorBtn2 ?? AppColor.pantone348C,
                     width: 2,
                   ),
-                  backgroundColor: backgroundColorBtn2, // também pode ter fundo
+                  backgroundColor: backgroundColorBtn2,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

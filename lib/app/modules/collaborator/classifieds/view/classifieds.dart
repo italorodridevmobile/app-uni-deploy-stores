@@ -95,8 +95,6 @@ class ClassifiedsPage extends GetView<ClassifiedsController> {
     );
   }
 
-  // ------------------------------------------------------------ anúncios
-
   Widget _ads() {
     return Column(
       children: [
@@ -171,8 +169,6 @@ class ClassifiedsPage extends GetView<ClassifiedsController> {
     });
   }
 
-  // ------------------------------------------------------------ meus
-
   Widget _myAds() {
     return Column(
       children: [
@@ -193,8 +189,6 @@ class ClassifiedsPage extends GetView<ClassifiedsController> {
       ],
     );
   }
-
-  // ------------------------------------------------------------ lista
 
   Widget _list({
     required RxList<ClassifiedSummaryModel> items,
@@ -241,7 +235,6 @@ class ClassifiedsPage extends GetView<ClassifiedsController> {
           },
           child: ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
-            // Espaço extra no fim para o botão "Anunciar" não cobrir o último card.
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 96),
             itemCount: items.length + (isLoadingMore.value ? 1 : 0),
             separatorBuilder: (_, __) => const SizedBox(height: 12),

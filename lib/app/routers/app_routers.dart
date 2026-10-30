@@ -54,7 +54,6 @@ abstract class RoutesApp {
   static const FOOD_DONATIONS_DONATE = '/food-donations/donate';
   static const DOAR = '/doar';
 
-  // Portal de Carreira e Talentos Internos
   static const JOBPORTAL_HOME = '/jobportal';
   static const JOBPORTAL_JOBS = '/jobportal/vagas';
   static const JOBPORTAL_RECOMMENDED = '/jobportal/vagas-recomendadas';

@@ -29,11 +29,9 @@ class QuestionPage extends GetView<QuestionnaireController> {
     if (controller.indexSelectedHeaderQuestionnaire == null) {
       throw "No selected type questionnaire";
     }
-      
     if (controller.indexSelectedQuestion.value == null) {
       throw "No selected question";
     }
-      
     return Obx(() {
       return PopScope(
         canPop: controller.indexSelectedQuestion.value! == 0,
@@ -83,33 +81,9 @@ class QuestionPage extends GetView<QuestionnaireController> {
                                       controller.indexSelectedQuestion.value!,
                                   totalProgress:
                                       controller.listQuestions.length,
-                                  // increaseBottom: selectedQuestion.subgroup != null,
                                 ),
-                                // if (selectedQuestion.subgroup != null) SizedBox(
-                                //   height: 10,
-                                // )
                               ],
                             ),
-                            // if (selectedQuestion.subgroup != null) Positioned(
-                            //   child: Container(
-                            //     padding: const EdgeInsets.symmetric(
-                            //       horizontal: 17,
-                            //       vertical: 3,
-                            //     ),
-                            //     decoration: BoxDecoration(
-                            //       color: controller.listQuestionnairesHeader[controller.indexSelectedHeaderQuestionnaire!].colorBackground,
-                            //       borderRadius: BorderRadius.circular(60)
-                            //     ),
-                            //     child: Text(
-                            //       selectedQuestion.subgroup!,
-                            //       style: TextStyle(
-                            //         fontSize: 12,
-                            //         fontWeight: FontWeight.bold,
-                            //         color: AppColor.pantone7722C
-                            //       ),
-                            //     ),
-                            //   )
-                            // )
                           ],
                         ),
                         const SizedBox(height: 30),

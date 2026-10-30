@@ -28,7 +28,6 @@ class CalendarAttendance extends StatelessWidget {
 
         return Column(
           children: [
-            // HEADER
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -85,7 +84,6 @@ class CalendarAttendance extends StatelessWidget {
             ),
             const SizedBox(height: 40),
 
-            // CALENDAR
             AnimatedCrossFade(
               crossFadeState: isLoading == true
                   ? CrossFadeState.showFirst
@@ -112,11 +110,9 @@ class CalendarAttendance extends StatelessWidget {
                   ContainerDay(text: "S", isHeader: true),
                   ContainerDay(text: "S", isHeader: true),
 
-                  // espaçadores antes do primeiro dia do mês
                   for (int i = 1; i < (showedMonth.weekday + 1); i++)
                     ContainerDay(text: ""),
 
-                  // dias do mês
                   for (
                     DateTime indexDay = showedMonth;
                     indexDay.month == showedMonth.month;
@@ -131,7 +127,6 @@ class CalendarAttendance extends StatelessWidget {
             ),
             const SizedBox(height: 30),
 
-            // LEGENDA
             Builder(
               builder: (context) {
                 var listCaptions = [...StatusRoutineUser.values];

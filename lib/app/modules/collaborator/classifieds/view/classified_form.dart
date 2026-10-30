@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:app_colabora_unimedjp/app/modules/utils/components/checkbox_app.component.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -328,10 +329,15 @@ class ClassifiedFormPage extends GetView<ClassifiedFormController> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Checkbox(
-              value: controller.acceptedTerms.value,
-              activeColor: AppColor.pantone348C,
-              onChanged: (v) => controller.acceptedTerms.value = v ?? false,
+            Padding(
+              padding: EdgeInsetsGeometry.only(top: 22, right: 8),
+              child: CheckboxAppComponent(
+                initialValue: controller.acceptedTerms.value,
+                iconColor: Colors.white,
+                checkedBorderColor: AppColor.neutral2,
+                checkedFillColor: AppColor.pantone348C,
+                onChanged: (v) => controller.acceptedTerms.value = v ?? false,
+              ),
             ),
             Expanded(
               child: Padding(
@@ -343,6 +349,7 @@ class ClassifiedFormPage extends GetView<ClassifiedFormController> {
                       'responsabiliza por qualquer transação realizada através '
                       'deste serviço.',
                   fontSize: 12,
+                  fontWeight: FontWeight.w500,
                   color: AppColor.neutral1,
                 ),
               ),

@@ -10,8 +10,6 @@ class ClassifiedsBinding implements Bindings {
   }
 }
 
-/// O formulário depende do [ClassifiedsController] (categorias e fotos),
-/// que já está registrado pela tela de lista.
 class ClassifiedFormBinding implements Bindings {
   @override
   void dependencies() {

@@ -63,7 +63,6 @@ class InputSuggestionsComponent<T> extends StatefulWidget {
   final bool? enabled;
   final TextEditingController? textEditingController;
 
-  /// Text placed below the text field
   final String? helperText;
   final bool showLabelAboveTextField;
   final FloatingLabelBehavior floatingLabelBehavior;

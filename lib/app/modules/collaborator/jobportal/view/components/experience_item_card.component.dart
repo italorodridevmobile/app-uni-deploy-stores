@@ -9,8 +9,6 @@ import '../../../../utils/extensions/date_time_extensions.dart';
 class ExperienceItemCardComponent extends StatelessWidget {
   final ProfessionalExperienceModel data;
 
-  /// Sem [onEdit]/[onRemove] o card é somente leitura (ex.: currículo de um
-  /// talento visto pelo coordenador).
   final VoidCallback? onEdit;
   final VoidCallback? onRemove;
 

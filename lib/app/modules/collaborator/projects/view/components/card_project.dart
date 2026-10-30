@@ -32,7 +32,6 @@ class CardProject extends StatelessWidget {
         },
         child: Stack(
           children: [
-            // Fundo
             FutureBuilder(
               future: loadImage(data.bg.toString()),
               builder: (context, snapshot) {
@@ -58,7 +57,6 @@ class CardProject extends StatelessWidget {
                 );
               },
             ),
-            // Degradê
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
@@ -71,7 +69,6 @@ class CardProject extends StatelessWidget {
               ),
             ),
 
-            // Informações embaixo
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Column(

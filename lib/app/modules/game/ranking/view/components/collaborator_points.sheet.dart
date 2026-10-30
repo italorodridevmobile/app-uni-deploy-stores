@@ -11,7 +11,6 @@ import '../../../../../data/utils/statuscode_validator.dart';
 import '../../../points/enums/level_ranking.enum.dart';
 import '../../../points/view/components/list_points.component.dart';
 
-/// Bottom sheet com o histórico de pontuação de um colega do ranking.
 class CollaboratorPointsSheet extends StatefulWidget {
   const CollaboratorPointsSheet({super.key, required this.collaborator});
 
@@ -248,8 +247,6 @@ class _CollaboratorPointsSheetState extends State<CollaboratorPointsSheet> {
       );
     }
 
-    // ScrollMetricsNotification cobre o caso em que a página carregada não
-    // preenche a altura da lista (sem rolagem não há ScrollUpdateNotification).
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: (metricsInfo) {
         _loadMoreIfNearEnd(metricsInfo.metrics);

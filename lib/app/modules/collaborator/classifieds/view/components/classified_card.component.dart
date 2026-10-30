@@ -12,7 +12,6 @@ class ClassifiedCardComponent extends StatelessWidget {
   final ClassifiedSummaryModel data;
   final VoidCallback onTap;
 
-  /// Exibe o status (usado na aba "Meus anúncios").
   final bool showStatus;
 
   const ClassifiedCardComponent({

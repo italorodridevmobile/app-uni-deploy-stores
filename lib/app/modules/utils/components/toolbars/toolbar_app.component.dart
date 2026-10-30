@@ -76,7 +76,6 @@ class _ToolbarAppComponentState extends State<ToolbarAppComponent>
                             : const SizedBox.shrink(),
                       ),
 
-                      // Título realmente centralizado
                       Expanded(
                         child: Center(
                           child: TextComponent(

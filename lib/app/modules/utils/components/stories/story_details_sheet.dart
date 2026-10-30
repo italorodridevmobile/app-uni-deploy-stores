@@ -6,9 +6,6 @@ import '../../../../config/colors/colors.dart';
 import 'story.model.dart';
 import 'story_image.dart';
 
-/// Modal (bottom sheet) com os detalhes completos de um Story: o Story em
-/// tela cheia não mostra mais a descrição inline — só o botão "Ver
-/// detalhes" no rodapé (ver [StoryMetaFooter]), que abre esta sheet.
 class StoryDetailsSheet extends StatelessWidget {
   final Story story;
 

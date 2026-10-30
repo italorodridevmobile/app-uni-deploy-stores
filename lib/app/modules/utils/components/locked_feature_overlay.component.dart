@@ -6,9 +6,6 @@ import '../../../routers/app_routers.dart';
 import 'button_app.component.dart';
 import 'text_app.component.dart';
 
-/// Bloqueia visualmente o conteúdo em [child] com uma camada cinza e uma
-/// mensagem, usado nas telas do jobportal que só devem ficar acessíveis
-/// depois que o currículo interno estiver 100% preenchido.
 class LockedFeatureOverlayComponent extends StatelessWidget {
   const LockedFeatureOverlayComponent({
     super.key,

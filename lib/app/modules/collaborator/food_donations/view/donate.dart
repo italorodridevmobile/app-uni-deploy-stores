@@ -17,7 +17,6 @@ import 'components/food_donation_badge.component.dart';
 import 'components/food_donation_format.dart';
 import 'components/variant_picker.sheet.dart';
 
-/// Detalhe da campanha (o que falta arrecadar) e montagem da doação.
 class DonatePage extends GetView<DonateController> {
   const DonatePage({super.key});
 
@@ -28,7 +27,7 @@ class DonatePage extends GetView<DonateController> {
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 0),
           child: ToolbarAppComponent(
-            title: 'Doar alimentos',
+            title: 'Campanhas solidárias',
             showMenu: false,
             onPressedMenu: () {},
             onPressedBack: () => Get.back(),
@@ -115,7 +114,7 @@ class DonatePage extends GetView<DonateController> {
           child: TextAppComponent(
             value: campaign.openForDonations
                 ? 'Registre aqui o que vai doar e entregue os alimentos no ponto '
-                      'de coleta. As moedas são creditadas quando a equipe '
+                      'de coleta. Os pontos são creditados quando a equipe '
                       'confirmar o que foi recebido.'
                       '${campaign.needBonusPercent > 0 ? ' Itens marcados como "Precisando" rendem ${campaign.needBonusPercent}% a mais.' : ''}'
                 : 'Esta campanha não está recebendo doações no momento.',
@@ -189,11 +188,19 @@ class DonatePage extends GetView<DonateController> {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: OutlinedButton.icon(
-              style: _outlinedStyle(),
-              onPressed: () => _pick(context),
-              icon: const Icon(Icons.list_alt),
-              label: const Text('Escolher na lista'),
+            child: Obx(
+              () => OutlinedButton.icon(
+                style: _outlinedStyle(),
+                onPressed: controller.isLoadingVariants.value
+                    ? null
+                    : () => _pick(context),
+                icon: const Icon(Icons.list_alt),
+                label: Text(
+                  controller.isLoadingVariants.value
+                      ? 'Carregando...'
+                      : 'Escolher na lista',
+                ),
+              ),
             ),
           ),
         ],
@@ -271,8 +278,7 @@ class DonatePage extends GetView<DonateController> {
               item.packages == 1 ? Icons.delete_outline : Icons.remove,
               color: AppColor.pantone348C,
             ),
-            onPressed: () =>
-                controller.changePackages(item, item.packages - 1),
+            onPressed: () => controller.changePackages(item, item.packages - 1),
           ),
           TextAppComponent(
             value: '${item.packages}',
@@ -283,8 +289,7 @@ class DonatePage extends GetView<DonateController> {
           IconButton(
             tooltip: 'Aumentar',
             icon: const Icon(Icons.add, color: AppColor.pantone348C),
-            onPressed: () =>
-                controller.changePackages(item, item.packages + 1),
+            onPressed: () => controller.changePackages(item, item.packages + 1),
           ),
         ],
       ),
@@ -307,7 +312,7 @@ class DonatePage extends GetView<DonateController> {
           children: [
             if (estimated > 0) ...[
               TextAppComponent(
-                value: 'Estimativa: ~$estimated moedas',
+                value: 'Estimativa: ~$estimated pontos',
                 fontSize: 12,
                 color: AppColor.neutral1,
                 textAlign: TextAlign.center,
@@ -338,8 +343,12 @@ class DonatePage extends GetView<DonateController> {
   }
 
   Future<void> _pick(BuildContext context) async {
-    await controller.loadVariants();
-    if (controller.variants.isEmpty || !context.mounted) return;
+    final loadError = await controller.loadVariants();
+    if (loadError != null) {
+      if (loadError.isNotEmpty) _snack(loadError);
+      return;
+    }
+    if (!context.mounted) return;
     final variant = await VariantPickerSheet.show(context, controller.variants);
     if (variant == null) return;
     final error = controller.addVariant(variant);

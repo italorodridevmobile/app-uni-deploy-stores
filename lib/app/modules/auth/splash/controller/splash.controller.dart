@@ -27,8 +27,6 @@ class SplashController extends GetxController {
           Get.offNamed(RoutesApp.PERMISSOES);
         }
       } catch (e, s) {
-        // Nunca deixar o usuário preso na splash: se a checagem de
-        // permissões falhar por qualquer motivo, segue para o login.
         Get.log('SplashController.initCountSplash failed: $e\n$s', isError: true);
         Get.offNamed(RoutesApp.LOGIN);
       }

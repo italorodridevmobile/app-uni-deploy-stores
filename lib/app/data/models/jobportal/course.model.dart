@@ -2,13 +2,9 @@ class CourseModel {
   String id;
   String nome;
   String instituicao;
-
-  /// Data no formato ISO 8601 (yyyy-MM-dd).
   String data;
   int? cargaHoraria;
   String? link;
-
-  /// Indica se o curso emitiu certificação formal (`type == CERTIFICATION`).
   bool possuiCertificado;
 
   CourseModel({
@@ -21,7 +17,6 @@ class CourseModel {
     this.possuiCertificado = false,
   });
 
-  /// Mapeia `CareerCourseResponse` do backend `career`.
   CourseModel.fromJson(Map<String, dynamic> json)
     : id = '${json['id']}',
       nome = json['name'] ?? '',

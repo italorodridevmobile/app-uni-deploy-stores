@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-/// Conteúdo de um Story do tipo "video". Reproduz [url] automaticamente,
-/// avisa [onDurationResolved] assim que a duração real do vídeo é
-/// conhecida (o [StoryViewer] usa isso para calibrar a barra de
-/// progresso) e obedece [paused] para pausar/retomar em sincronia com o
-/// "pressionar e segurar" do viewer. Falhas de carregamento caem em
-/// [onError], sem derrubar o restante da experiência.
 class StoryVideo extends StatefulWidget {
   final String url;
   final bool paused;

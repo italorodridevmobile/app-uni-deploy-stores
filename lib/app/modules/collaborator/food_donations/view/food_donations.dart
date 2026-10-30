@@ -21,7 +21,7 @@ class FoodDonationsPage extends GetView<FoodDonationsController> {
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 0),
           child: ToolbarAppComponent(
-            title: 'Doação de alimentos',
+            title: 'Campanhas solidárias',
             showMenu: false,
             onPressedMenu: () {},
             onPressedBack: () => Get.back(),
@@ -71,7 +71,7 @@ class FoodDonationsPage extends GetView<FoodDonationsController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   TextAppComponent(
-                    value: '${points.totalPointsEarned} moedas ganhas doando',
+                    value: '${points.totalPointsEarned} pontos ganhos doando',
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColor.pantone7722C,

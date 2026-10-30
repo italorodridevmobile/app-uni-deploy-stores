@@ -6,8 +6,6 @@ import 'package:get/get.dart';
 import '../../../../../config/colors/colors.dart';
 import '../../controller/classifieds.controller.dart';
 
-/// Foto de anúncio. As URLs da API exigem o token, então a imagem é baixada
-/// em bytes pelo controller (com cache) em vez de usar `Image.network`.
 class ClassifiedPhotoComponent extends StatelessWidget {
   final String? url;
   final BoxFit fit;

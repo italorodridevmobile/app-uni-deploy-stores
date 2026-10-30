@@ -412,12 +412,12 @@ class ClipperBackgroundLogin extends CustomClipper<Path> {
     double endX = size.width;
     double endY = size.height - 60;
 
-    double distance = 100; // Tamanho da "força" da curva
+    double distance = 100;
     double angleRadians = angleDegrees * (pi / 180);
 
     double controlX = size.width / 2;
     double controlY =
-        startY - distance * sin(angleRadians); // ângulo afeta a altura
+        startY - distance * sin(angleRadians);
 
     path.moveTo(startX, 0);
     path.lineTo(startX, startY);

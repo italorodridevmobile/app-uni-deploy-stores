@@ -26,11 +26,9 @@ class _GreetingComponentState extends State<GreetingComponent> {
   void initState() {
     super.initState();
 
-    // só roda a saudação se ainda não mostrou
     if (!widget.profileService.showGreeting.value) {
       _prepareGreeting();
 
-      // depois de 5 segundos troca para o nome
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) {
           setState(() {
@@ -58,7 +56,6 @@ class _GreetingComponentState extends State<GreetingComponent> {
 
   @override
   Widget build(BuildContext context) {
-    // Se já mostrou antes, retorna só o nome direto
     if (widget.profileService.showGreeting.value) {
       return widget.data.nomeUsuario != null
           ? Row(
@@ -79,7 +76,6 @@ class _GreetingComponentState extends State<GreetingComponent> {
           : Container();
     }
 
-    // Caso contrário, mostra animação
     return Center(
       child: AnimatedSwitcher(
         duration: const Duration(seconds: 3),

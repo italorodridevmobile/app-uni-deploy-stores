@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Barra de progresso no topo do [StoryViewer]: um segmento por Story,
-/// cheio para os já vistos, animado para o atual e vazio para os
-/// seguintes. Só o segmento ativo escuta [animation] via [AnimatedBuilder],
-/// para não reconstruir os demais a cada frame.
 class StoryProgressBar extends StatelessWidget {
   final int itemCount;
   final int currentIndex;

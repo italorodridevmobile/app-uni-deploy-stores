@@ -103,7 +103,6 @@ class _ToolbarHomeComponentState extends State<ToolbarHomeComponent>
               ),
               child: Column(
                 children: [
-                  // Row do nome
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -189,7 +188,6 @@ class _ToolbarHomeComponentState extends State<ToolbarHomeComponent>
               ),
             ),
 
-            // Card de check-in
             Positioned(
               top: 170,
               right: 0,

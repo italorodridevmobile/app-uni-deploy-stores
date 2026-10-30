@@ -5,13 +5,6 @@ import '../../../../../config/fonts/fonts.dart';
 import '../../../../utils/components/text_app.component.dart';
 import '../../../../utils/extensions/date_time_extensions.dart';
 
-/// Campo de seleção de data usado nos formulários do Portal de Carreira.
-///
-/// O tema global do app (`app_theme.dart`) define um `colorScheme` invertido
-/// (`primary` = branco), o que deixa o `showDatePicker` nativo do Flutter
-/// praticamente inutilizável (indicador do dia selecionado fica branco sobre
-/// fundo branco). Este componente força um `colorScheme` local com contraste
-/// adequado só para o diálogo do calendário, sem alterar o tema global.
 class DateFieldComponent extends StatelessWidget {
   final String label;
   final DateTime? date;

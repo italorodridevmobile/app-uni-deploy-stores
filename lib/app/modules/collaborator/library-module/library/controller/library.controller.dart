@@ -54,8 +54,6 @@ class LibraryController extends GetxController {
         return;
       }
 
-      // Avança de forma relativa: o carrossel é infinito e trata o
-      // "wrap-around" da última para a primeira imagem sozinho.
       pageController.nextPage(
         duration: const Duration(milliseconds: 600),
         curve: Curves.easeInOut,
@@ -83,14 +81,12 @@ class LibraryController extends GetxController {
   Future<void> getNotices() async {
     try {
       final res = await noticeRepository.getNoticeHome();
-      
       await AuthStatusCode.getStatus(
         res,
         (message) {
           final list = (res.body as List)
                 .map((i) => NoticeResumedModel.fromMap(i))
                 .toList();
-          
           listNotices.value = list;
         },
         (error) async {
@@ -172,7 +168,6 @@ class LibraryController extends GetxController {
           final list = (res.body as List)
                 .map((i) => GalleryResumedModel.fromMap(i))
                 .toList();
-          
           listGalleryPhotos.value = list;
         },
         (error) async {

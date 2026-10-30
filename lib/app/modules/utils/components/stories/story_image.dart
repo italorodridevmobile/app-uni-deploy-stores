@@ -6,12 +6,6 @@ import 'package:image_loader_flutter/image_loader_flutter.dart';
 
 import '../../extensions/convert.extencion.dart';
 
-/// Conteúdo de um Story do tipo "image". [source] aceita tanto uma URL
-/// http(s) (ex.: notícias, cujo `smallPhotoUrl` já vem prefixado) quanto
-/// uma imagem em base64 — o mesmo formato que `MediaModel.bg` usa nos
-/// cards de filme/música/post da biblioteca (ver `card_movie.dart`,
-/// `card_music.dart`, `card_project.dart`). Decide sozinho qual caminho
-/// seguir a partir do conteúdo de [source].
 class StoryImage extends StatefulWidget {
   final String? source;
 
@@ -46,9 +40,6 @@ class _StoryImageState extends State<StoryImage> {
       _base64File = null;
       return;
     }
-    // Nome de arquivo determinístico (hash do conteúdo): evita que duas
-    // imagens decodificadas quase ao mesmo tempo (comum numa fileira de
-    // Stories) colidam no mesmo nome baseado em timestamp.
     _base64File = ConvertData.base64ToFile(value, 'story_${value.hashCode}.jpg');
   }
 

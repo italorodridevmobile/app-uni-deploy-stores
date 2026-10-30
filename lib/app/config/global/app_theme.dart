@@ -37,7 +37,7 @@ final ThemeData appThemeData = ThemeData(
   ),
   appBarTheme: AppBarTheme(
     systemOverlayStyle: SystemUiOverlayStyle(
-      statusBarColor: AppColor.primary, 
+      statusBarColor: AppColor.primary,
       statusBarIconBrightness: Brightness.dark,
       statusBarBrightness: Brightness.light,
     ),
@@ -55,7 +55,7 @@ final ThemeData appThemeData = ThemeData(
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       textStyle: const TextStyle(
-        fontSize: 18, // tamanho da fonte
+        fontSize: 18,
         fontWeight: FontWeight.bold,
         fontFamily: AppFont.UnimedSans,
       ),

@@ -6,14 +6,10 @@ import 'internal_job.model.dart';
 class JobApplicationModel {
   String id;
   InternalJobModel job;
-
-  /// Data/hora ISO 8601 (LocalDateTime) da candidatura.
   String dataCandidatura;
   ApplicationStatusEnum status;
   List<ApplicationTimelineModel> timeline;
   ApplicationFeedbackModel? feedback;
-
-  /// Observações enviadas na candidatura (só vem no detalhe).
   String? curriculoEnviadoResumo;
 
   JobApplicationModel({
@@ -26,9 +22,6 @@ class JobApplicationModel {
     this.curriculoEnviadoResumo,
   });
 
-  /// Mapeia `JobApplicationResponse` (lista) e `JobApplicationDetailsResponse`
-  /// (detalhe, com `timeline`/`feedback`/`notes`). O backend não devolve a vaga
-  /// completa — só `jobId` + `jobTitle`.
   JobApplicationModel.fromJson(Map<String, dynamic> json)
     : id = '${json['id']}',
       job = InternalJobModel(
@@ -37,7 +30,8 @@ class JobApplicationModel {
       ),
       dataCandidatura = json['applicationDate'] ?? '',
       status = ApplicationStatusEnum.fromKey(json['status'] ?? ''),
-      timeline = (json['timeline'] as List?)
+      timeline =
+          (json['timeline'] as List?)
               ?.map((e) => ApplicationTimelineModel.fromJson(e))
               .toList() ??
           const [],

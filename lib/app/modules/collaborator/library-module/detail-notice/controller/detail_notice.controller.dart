@@ -34,8 +34,6 @@ class DetailNoticeController extends GetxController {
     scrollController.addListener(_checkReachedBottom);
   }
 
-  // Também é chamado após o carregamento: se o conteúdo couber na tela,
-  // não há scroll (maxScrollExtent == 0) e o listener nunca dispara.
   void _checkReachedBottom() {
     if (_pointsAdded || !scrollController.hasClients) return;
     final position = scrollController.position;

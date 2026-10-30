@@ -9,12 +9,8 @@ class CardsListPoints extends StatelessWidget {
   final List<HistoricPointsModel> points;
   final int numberItems;
 
-  /// Quando `true`, a lista rola por conta própria (scroll infinito) em vez de
-  /// herdar a rolagem do pai.
   final bool paginated;
 
-  /// Exibe um indicador de carregamento no rodapé enquanto a próxima página
-  /// do histórico é buscada.
   final bool isLoadingMore;
 
   const CardsListPoints({

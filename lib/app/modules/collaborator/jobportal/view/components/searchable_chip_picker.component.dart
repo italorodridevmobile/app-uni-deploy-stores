@@ -5,9 +5,6 @@ import '../../../../utils/components/inputs/input_app.component.dart';
 import '../../../../utils/components/text_app.component.dart';
 import 'skill_chip.component.dart';
 
-/// Seletor de opções em chips para catálogos grandes: selecionados sempre
-/// visíveis no topo, busca (sem distinção de caixa/acentos) e lista
-/// recolhida com "Ver mais".
 class SearchableChipPickerComponent extends StatefulWidget {
   final List<String> options;
   final List<String> selected;

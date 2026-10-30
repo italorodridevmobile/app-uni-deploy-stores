@@ -120,8 +120,6 @@ class FeedController extends GetxController {
     }
   }
 
-  /// Carrossel genérico de ações do colaborador (todas as
-  /// categorias/tipos), exibido logo acima da lista de posts do feed.
   Future<void> loadPostsMultiplicate({
     required int page,
     required int size,
@@ -232,7 +230,7 @@ class FeedController extends GetxController {
   String? _routePostId(PostFeedModel post) {
     final raw = post.id?.trim() ?? '';
     if (raw.isEmpty) return null;
-    if (raw.contains('_')) return raw; // já veio como "<tipo>_<id>"
+    if (raw.contains('_')) return raw;
     final slug = (post.type ?? '').trim().toLowerCase();
     return slug.isEmpty ? raw : '${slug}_$raw';
   }

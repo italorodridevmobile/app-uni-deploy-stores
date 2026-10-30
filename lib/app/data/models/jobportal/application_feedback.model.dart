@@ -6,7 +6,6 @@ class ApplicationFeedbackModel {
 
   ApplicationFeedbackModel({required this.motivo, this.mensagemAdicional});
 
-  /// Mapeia `JobApplicationFeedbackResponse` do backend `career`.
   ApplicationFeedbackModel.fromJson(Map<String, dynamic> json)
     : motivo = FeedbackReasonEnum.fromKey(json['reason'] ?? ''),
       mensagemAdicional = json['note'];

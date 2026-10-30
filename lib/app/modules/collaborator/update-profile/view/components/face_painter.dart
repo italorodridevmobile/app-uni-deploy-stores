@@ -18,7 +18,6 @@ class FacePainter extends CustomPainter {
       ..color = Colors.greenAccent;
 
     for (Face face in faces) {
-      // Desenha o retângulo do rosto
       canvas.drawRect(
         _scaleRect(face.boundingBox, size, imageSize, rotation),
         paint,
