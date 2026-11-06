@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="114" viewBox="0 0 392 114">
+  <g id="Grupo_114" data-name="Grupo 114" transform="translate(-20 -409)">
+    <g id="Retângulo_34" data-name="Retângulo 34" transform="translate(20 409)" fill="none" stroke="#e2e2e2" stroke-width="1">
+      <rect width="392" height="114" rx="16" stroke="none"/>
+      <rect x="0.5" y="0.5" width="391" height="113" rx="15.5" fill="none"/>
+    </g>
+    <text id="Seg" transform="translate(53 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-19.04" y="0">Seg</tspan></text>
+    <text id="Ter" transform="translate(107 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-15.98" y="0">Ter</tspan></text>
+    <text id="Qua" transform="translate(159 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-21.26" y="0">Qua</tspan></text>
+    <text id="Qui" transform="translate(216 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-17.26" y="0">Qui</tspan></text>
+    <text id="Sex" transform="translate(269 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-17.66" y="0">Sex</tspan></text>
+    <text id="Sáb" transform="translate(324 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-19.65" y="0">Sáb</tspan></text>
+    <text id="Dom" transform="translate(379 444)" fill="#a7a7a7" font-size="20" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-24.03" y="0">Dom</tspan></text>
+    <circle id="Elipse_16" data-name="Elipse 16" cx="20.5" cy="20.5" r="20.5" transform="translate(87 459)" fill="#e2e2e2"/>
+    <circle id="Elipse_17" data-name="Elipse 17" cx="20.5" cy="20.5" r="20.5" transform="translate(139 459)" fill="#e2e2e2"/>
+    <circle id="Elipse_18" data-name="Elipse 18" cx="20.5" cy="20.5" r="20.5" transform="translate(195 459)" fill="#e2e2e2"/>
+    <circle id="Elipse_19" data-name="Elipse 19" cx="20.5" cy="20.5" r="20.5" transform="translate(249 459)" fill="#e2e2e2"/>
+    <circle id="Elipse_20" data-name="Elipse 20" cx="20.5" cy="20.5" r="20.5" transform="translate(303 459)" fill="#e2e2e2"/>
+    <circle id="Elipse_21" data-name="Elipse 21" cx="20.5" cy="20.5" r="20.5" transform="translate(356 459)" fill="#e2e2e2"/>
+    <g id="Grupo_113" data-name="Grupo 113">
+      <circle id="Elipse_15" data-name="Elipse 15" cx="20.5" cy="20.5" r="20.5" transform="translate(33 459)" fill="#fe9600"/>
+      <path id="Icon_awesome-check" data-name="Icon awesome-check" d="M8.069,23.539.348,15.11a1.383,1.383,0,0,1,0-1.834l1.68-1.834a1.119,1.119,0,0,1,1.68,0l5.2,5.679L20.05,4.957a1.119,1.119,0,0,1,1.68,0l1.68,1.834a1.383,1.383,0,0,1,0,1.834L9.749,23.539A1.119,1.119,0,0,1,8.069,23.539Z" transform="translate(41.621 465.252)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

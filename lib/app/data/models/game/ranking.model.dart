@@ -25,10 +25,12 @@ class PositionRankingIndividualModel extends PositionRankingSectorModel {
     required super.name,
     required this.sector,
     required this.photo,
+    this.userId,
   });
 
   final String sector;
   final String? photo;
+  final String? userId;
 
   factory PositionRankingIndividualModel.fromMap(Map<String, dynamic> map) {
     String sector = map['sector'] ?? "Setor não encontrado";
@@ -39,6 +41,7 @@ class PositionRankingIndividualModel extends PositionRankingSectorModel {
       name: map['name'],
       sector: sector,
       photo: map['photo'],
+      userId: map['userId'],
     );
   }
 }

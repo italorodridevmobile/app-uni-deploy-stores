@@ -6,6 +6,7 @@ class ProfileModel {
   String? nomeUsuario;
   String? nomeCompleto;
   String? cargo;
+  String? dataNascimento;
   String? setorNome;
   String? telefone;
   String? matricula;
@@ -25,6 +26,7 @@ class ProfileModel {
     this.nomeUsuario,
     this.nomeCompleto,
     this.cargo,
+    this.dataNascimento,
     this.setorNome,
     this.telefone,
     this.matricula,
@@ -40,7 +42,8 @@ class ProfileModel {
   ProfileModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     photo = json['photo'];
-    cargo = json['cargo'] ?? '******';
+    cargo = json['cargo'] ?? '';
+    dataNascimento = json['dataNascimento'] ?? '';
     codUsuario = json['codUsuario'];
     nomeUsuario = formatFirstName(json['nomeUsuario'] ?? '');
     nomeCompleto = json['nomeUsuario'] ?? '';
@@ -59,7 +62,7 @@ class ProfileModel {
 
   ProfileModel.fromJsonCoop(Map<String, dynamic> json) {
     id = json['id'];
-    cargo = json['cargo'] ?? '******';
+    cargo = json['position'] ?? '';
     codUsuario = json['username'];
     nomeUsuario = formatFirstName(json['nome'] ?? '');
     nomeCompleto = json['nome'] ?? '';

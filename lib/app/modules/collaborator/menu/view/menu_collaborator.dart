@@ -9,7 +9,6 @@ import '../../../../routers/app_routers.dart';
 import '../../../../services/profile.service.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
-import '../../../utils/extensions/app_version_check.dart';
 import '../controller/menu.controller.dart';
 import 'components/card_item_menu.component.dart';
 
@@ -87,14 +86,12 @@ class MenuCollaboratorPage extends GetView<MenuOptionsController> {
                     ),
                     const SizedBox(height: 20),
                     CardItemMenuComponent(
-                      label: 'Compatihar app',
+                      label: 'Compartilhar app',
                       description:
-                          'Compartilhe o app com outros colaboradores.',
+                          'Indique o app para um colega e ganhe pontos.',
                       icon: Icons.share_outlined,
                       onPressed: () {
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          AppVersionChecker.showShareAppBottomSheet();
-                        });
+                        Get.toNamed(RoutesApp.COMPARTILHAR_APP);
                       },
                     ),
                     const SizedBox(height: 20),

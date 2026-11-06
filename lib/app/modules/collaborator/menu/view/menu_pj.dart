@@ -139,7 +139,7 @@ class MenuPJPage extends GetView<MenuOptionsController> {
     } else if (TypeMenuCoopEnum.LINK == data.type) {
       openLink(data.router);
     } else if (TypeMenuCoopEnum.PDF == data.type) {
-      toPreviewPDF(context, data.title, data.router, true);
+      toPreviewPDF(context, data.title, data.router);
     } else if (TypeMenuCoopEnum.ROUTER == data.type) {
       Get.toNamed(data.router);
     }

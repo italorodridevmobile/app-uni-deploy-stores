@@ -6,28 +6,6 @@ import 'story_content.dart';
 import 'story_details_sheet.dart';
 import 'story_progress_bar.dart';
 
-/// Player de Stories em tela cheia, no estilo Instagram.
-///
-/// Uso:
-/// ```dart
-/// StoryViewer(
-///   stories: stories,
-///   onComplete: () {},
-///   onStoryChanged: (story) {},
-///   onClose: () => Navigator.of(context).pop(),
-/// )
-/// ```
-///
-/// Decisões de implementação:
-/// - Navegação é só por toque (esquerda = anterior, direita = próximo) e
-///   `PageView` fica com o arrasto desabilitado, para não competir com o
-///   gesto de "pressionar e segurar" que pausa o Story.
-/// - Fechar (botão ou botão físico/gesto de voltar) sempre passa por
-///   [onClose] — quem usa o componente decide como sair (`Navigator.pop`,
-///   fechar um modal, etc.), conforme o exemplo acima.
-/// - Um único `AnimationController` é reaproveitado entre Stories: pausar
-///   é `stop()`, retomar é `forward()` sem argumentos, que o Flutter já
-///   faz continuar do ponto onde parou proporcionalmente ao tempo restante.
 class StoryViewer extends StatefulWidget {
   final List<Story> stories;
   final int initialIndex;
@@ -59,8 +37,6 @@ class _StoryViewerState extends State<StoryViewer>
   late int _currentIndex;
 
   bool _isPaused = false;
-  // Stories de vídeo só começam a "andar" quando a duração real do vídeo
-  // é conhecida (ver _onVideoDuration); até lá a barra fica parada em 0.
   bool _videoReady = true;
   bool _completedNotified = false;
 
@@ -106,7 +82,6 @@ class _StoryViewerState extends State<StoryViewer>
     final type = (story.type ?? '').toLowerCase();
 
     if (type == 'video') {
-      // Aguarda StoryVideo resolver a duração real (_onVideoDuration).
       _videoReady = false;
       return;
     }
@@ -148,8 +123,6 @@ class _StoryViewerState extends State<StoryViewer>
     if (_videoReady) _progressController.forward();
   }
 
-  /// Abre a sheet com a descrição completa do Story, pausando o progresso
-  /// enquanto o usuário lê e retomando ao fechar.
   Future<void> _showDetails(Story story) async {
     _pause();
     await StoryDetailsSheet.show(context, story: story);

@@ -4,7 +4,6 @@ class ProfessionalExperienceModel {
   String cargo;
   String area;
 
-  /// Datas no formato ISO 8601 (yyyy-MM-dd).
   String dataInicial;
   String? dataFinal;
   bool trabalhoAtualmente;
@@ -23,7 +22,6 @@ class ProfessionalExperienceModel {
     this.principaisResultados,
   });
 
-  /// Mapeia `CareerExperienceResponse` do backend `career`.
   ProfessionalExperienceModel.fromJson(Map<String, dynamic> json)
     : id = '${json['id']}',
       empresa = json['company'] ?? '',

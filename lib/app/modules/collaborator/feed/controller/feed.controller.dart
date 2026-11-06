@@ -1,12 +1,16 @@
+import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/comment_feed.model.dart';
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/pagination.model.dart';
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_feed.model.dart';
 import 'package:app_colabora_unimedjp/app/data/models/collaborator/post_multiplicate.model.dart';
 import 'package:app_colabora_unimedjp/app/data/repository/collaborator/feed_repository.dart';
 import 'package:app_colabora_unimedjp/app/data/utils/statuscode_validator.dart';
+import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.component.dart';
 import 'package:app_colabora_unimedjp/app/services/authentication.service.dart';
-import 'package:flutter/foundation.dart';
+import 'package:app_colabora_unimedjp/app/services/profile.service.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 typedef LikeToggleResult = ({bool ok, bool liked, int likeCount});
 typedef CommentsPage = ({
@@ -46,6 +50,22 @@ class FeedController extends GetxController {
     super.onInit();
     loadFeed(page: 0, size: _pageSize);
     loadPostsMultiplicate(page: 0, size: _pageSize);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_isBirthdayToday()) buildModalBirthday();
+    });
+  }
+
+  bool _isBirthdayToday() {
+    if (!Get.isRegistered<ProfileService>()) return false;
+    final raw = Get.find<ProfileService>().dataProfile.value?.dataNascimento
+        ?.trim();
+    if (raw == null || raw.isEmpty) return false;
+
+    final birthDate = DateTime.tryParse(raw);
+    if (birthDate == null) return false;
+
+    final today = DateTime.now();
+    return birthDate.day == today.day && birthDate.month == today.month;
   }
 
   Future<void> loadFeed({required int page, required int size}) async {
@@ -100,8 +120,6 @@ class FeedController extends GetxController {
     }
   }
 
-  /// Carrossel genérico de ações do colaborador (todas as
-  /// categorias/tipos), exibido logo acima da lista de posts do feed.
   Future<void> loadPostsMultiplicate({
     required int page,
     required int size,
@@ -116,20 +134,16 @@ class FeedController extends GetxController {
         skipLoading: true,
       );
 
-      await AuthStatusCode.getStatus(
-        res,
-        (success) {
-          if (res.body != null && res.body['content'] != null) {
-            paginationPostsMultiplicate.value = PaginationModel.fromJson(
-              res.body,
-            );
-            listPostsMultiplicateEvent.value = (res.body['content'] as List)
-                .map((i) => PostMultiplicateModel.fromJson(i))
-                .toList();
-          }
-        },
-        (error) => print(error),
-      );
+      await AuthStatusCode.getStatus(res, (success) {
+        if (res.body != null && res.body['content'] != null) {
+          paginationPostsMultiplicate.value = PaginationModel.fromJson(
+            res.body,
+          );
+          listPostsMultiplicateEvent.value = (res.body['content'] as List)
+              .map((i) => PostMultiplicateModel.fromJson(i))
+              .toList();
+        }
+      }, (error) => print(error));
     } finally {
       isLoadingActionsEvent.value = false;
     }
@@ -216,7 +230,7 @@ class FeedController extends GetxController {
   String? _routePostId(PostFeedModel post) {
     final raw = post.id?.trim() ?? '';
     if (raw.isEmpty) return null;
-    if (raw.contains('_')) return raw; // já veio como "<tipo>_<id>"
+    if (raw.contains('_')) return raw;
     final slug = (post.type ?? '').trim().toLowerCase();
     return slug.isEmpty ? raw : '${slug}_$raw';
   }
@@ -391,5 +405,70 @@ class FeedController extends GetxController {
     return me != null &&
         me.isNotEmpty &&
         comment.author?.name?.trim() == me.trim();
+  }
+
+  buildModalBirthday() {
+    showModalBottomSheet(
+      context: Get.context!,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          height: 600,
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: Lottie.asset(
+                  'assets/animations/confetti.json',
+                  fit: BoxFit.cover,
+                  repeat: true,
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('🎉', style: TextStyle(fontSize: 50)),
+                    const SizedBox(height: 16),
+                    TextAppComponent(
+                      value: 'Parabéns pelo seu aniversário!',
+                      textAlign: TextAlign.center,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppColor.pantone348C,
+                    ),
+                    const SizedBox(height: 12),
+                    TextAppComponent(
+                      value:
+                          'Desejamos muita felicidade, saúde e momentos incríveis! 🥳',
+                      textAlign: TextAlign.center,
+                      fontSize: 16,
+                      color: AppColor.pantone7722C,
+                    ),
+                  ],
+                ),
+              ),
+
+              Positioned(
+                top: 12,
+                right: 12,
+                child: IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

@@ -18,7 +18,7 @@ class CalendarService extends GetxService {
 
   Future<bool> requestCalendarPermission() async {
     var status =
-        await Permission.calendarFullAccess.status; // ou Permission.calendar
+        await Permission.calendarFullAccess.status;
 
     if (status.isDenied) {
       if (await Permission.calendarFullAccess.request().isGranted) {

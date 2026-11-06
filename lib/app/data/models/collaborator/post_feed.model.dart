@@ -8,8 +8,6 @@ class PostFeedModel {
   String? thumbnail;
   String? coverImage;
   List<dynamic>? images;
-
-  /// Hashtags derivadas do título (ex.: #CAMPANHA, #DE, #VACINACAO).
   List<String>? tags;
   int? imageCount;
   int? likeCount;
@@ -30,12 +28,10 @@ class PostFeedModel {
     this.imageCount,
     this.likeCount,
     this.commentCount,
-    this.likedByCurrentUser
+    this.likedByCurrentUser,
   });
 
   PostFeedModel.fromJson(Map<String, dynamic> json) {
-    // O backend passou a enviar `id` como número (ex.: 1472); aceitamos
-    // número ou o formato antigo "<tipo>_<id>" sem quebrar o parse do feed.
     id = json['id']?.toString();
     type = json['type']?.toString();
     title = json['title'];
@@ -49,7 +45,7 @@ class PostFeedModel {
     imageCount = json['imageCount'];
     likeCount = json['likeCount'];
     commentCount = json['commentCount'];
-    likedByCurrentUser  = json['likedByCurrentUser'];
+    likedByCurrentUser = json['likedByCurrentUser'];
   }
 
   Map<String, dynamic> toJson() {
@@ -67,7 +63,7 @@ class PostFeedModel {
     data['imageCount'] = imageCount;
     data['likeCount'] = likeCount;
     data['commentCount'] = commentCount;
-    data['likedByCurrentUser'] =  likedByCurrentUser;
+    data['likedByCurrentUser'] = likedByCurrentUser;
     return data;
   }
 }

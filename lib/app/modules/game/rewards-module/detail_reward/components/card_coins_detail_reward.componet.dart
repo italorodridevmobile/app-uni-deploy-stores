@@ -94,7 +94,7 @@ class CoinsCounterDetailReward extends StatelessWidget {
       children: [
         TweenAnimationBuilder<int>(
           tween: IntTween(begin: 0, end: coins),
-          duration: const Duration(seconds: 1), // tempo da animação
+          duration: const Duration(seconds: 1),
           builder: (context, value, child) {
             return TextComponent(
               value: coins.toString(),

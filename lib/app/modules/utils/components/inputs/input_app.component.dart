@@ -62,7 +62,6 @@ class InputTextAppComponent extends StatefulWidget {
   final bool? obscureText;
   final bool? enabled;
 
-  /// Text placed below the text field
   final String? helperText;
   final bool showLabelAboveTextField;
   final FloatingLabelBehavior floatingLabelBehavior;
@@ -130,7 +129,7 @@ class _InputTextComponentState extends State<InputTextAppComponent> {
       obscureText = !obscureText;
       widget.onChangeObscureText?.call(
         obscureText,
-      ); // Chama a função apenas se ela não for null
+      );
     });
   }
 
@@ -265,7 +264,7 @@ class _InputTextComponentState extends State<InputTextAppComponent> {
               isDense: true,
               hintText: widget.hintText,
               hintStyle: TextStyle(
-                color: widget.enabled == false 
+                color: widget.enabled == false
                 ? Colors.grey.withAlpha(60)
                 : Colors.black.withAlpha(80)
               ),

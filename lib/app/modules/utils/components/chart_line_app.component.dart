@@ -125,7 +125,6 @@ class _ChartLineAppComponentState extends State<ChartLineAppComponent> {
                   color: Colors.white,
                   strokeWidth: 1,
                   dashArray: [5, 5],
-                  // linha tracejada
                   label: HorizontalLineLabel(
                     padding: EdgeInsetsGeometry.only(top: 10),
                     show: true,

@@ -43,7 +43,6 @@ class _ToolbarIntegratedBackgroundStateComponent
       end: 230 - TOOLBAR_HEIGHT,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-    // inicia animação com um pequeno atraso
     Future.delayed(const Duration(milliseconds: 300), () {
       _controller.forward();
     });
@@ -62,8 +61,7 @@ class _ToolbarIntegratedBackgroundStateComponent
       builder: (context, _) {
         return Stack(
           children: [
-            Container(height: 320 - TOOLBAR_HEIGHT), // altura total da área
-            // Card verde animado
+            Container(height: 320 - TOOLBAR_HEIGHT),
             AnimatedContainer(
               duration: const Duration(milliseconds: 800),
               height: _cardHeight.value,
@@ -77,7 +75,6 @@ class _ToolbarIntegratedBackgroundStateComponent
               ),
             ),
 
-            // Card de check-in
             widget.child,
           ],
         );

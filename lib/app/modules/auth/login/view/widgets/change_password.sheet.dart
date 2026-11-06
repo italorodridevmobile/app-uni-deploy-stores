@@ -11,18 +11,6 @@ import '../../../../utils/components/inputs/input_app.component.dart';
 import '../../../../utils/components/progress_app.component.dart';
 import '../../../../utils/components/text_app.component.dart';
 
-/// Bottom sheet de troca **obrigatória** de senha do cooperado.
-///
-/// Aberta pela tela de login logo após um `authenticateCoop` bem-sucedido
-/// quando `must_change_password` (coluna `tb_cooperados.precisa_trocar_senha`)
-/// está ativo. Enquanto a troca não for concluída o usuário não avança para o
-/// app: a sheet não pode ser dispensada (`PopScope(canPop: false)`,
-/// `isDismissible: false`, `enableDrag: false`, sem botão de fechar).
-///
-/// Retorna a **nova senha** via [Navigator.pop] somente quando a troca foi
-/// concluída com sucesso (o backend zera `precisa_trocar_senha`); o chamador a
-/// repassa ao restante do login (ex.: gravação da credencial de biometria).
-/// Qualquer outra saída resolve com `null` — o chamador deve abortar o login.
 class ChangePasswordSheet extends StatefulWidget {
   const ChangePasswordSheet({
     super.key,
@@ -30,16 +18,10 @@ class ChangePasswordSheet extends StatefulWidget {
     required this.currentPassword,
   });
 
-  /// Username do cooperado (o que foi digitado no login). Vira path param em
-  /// `PUT /profile/cooperado/{username}`.
   final String username;
 
-  /// Senha temporária usada para autenticar agora. Pré-preenche o campo "senha
-  /// atual" — a API exige `currentPassword` e o usuário acabou de informá-la.
   final String currentPassword;
 
-  /// Abre a sheet. Resolve com a nova senha quando a troca foi concluída, ou
-  /// `null` caso contrário.
   static Future<String?> show(
     BuildContext context, {
     required String username,

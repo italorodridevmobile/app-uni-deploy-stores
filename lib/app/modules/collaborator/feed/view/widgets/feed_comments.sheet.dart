@@ -21,24 +21,18 @@ class FeedCommentsSheet extends StatefulWidget {
   final PostFeedModel post;
   final int initialCount;
 
-  /// Carrega a página [page] de comentários (0-based).
   final Future<CommentsPage> Function(PostFeedModel post, int page) onFetchPage;
 
-  /// Envia um novo comentário e devolve o criado (ou `null` em falha).
   final Future<CommentPostModel?> Function(PostFeedModel post, String content)?
       onSubmit;
 
-  /// Apaga um comentário. Devolve `true` quando removido.
   final Future<bool> Function(PostFeedModel post, CommentPostModel comment)?
       onDelete;
 
-  /// Habilita o botão de apagar para o comentário informado.
   final bool Function(CommentPostModel comment)? canDelete;
 
-  /// Notifica o card com o total atualizado de comentários.
   final void Function(int count)? onCountChanged;
 
-  /// Abre a sheet. Retorna o total de comentários no momento do fechamento.
   static Future<int?> show(
     BuildContext context, {
     required PostFeedModel post,
@@ -207,8 +201,6 @@ class _FeedCommentsSheetState extends State<FeedCommentsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    // O Padding com viewInsets.bottom encolhe a sheet junto com o teclado, então
-    // o FractionallySizedBox e o campo de escrever ficam sempre visíveis.
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: FractionallySizedBox(
@@ -405,8 +397,6 @@ class _CommentTile extends StatelessWidget {
             ? 'removido pela moderação'
             : null;
 
-    // Só comentários aprovados exibem o texto. Enquanto estiver pendente ou
-    // marcado como violação, o conteúdo fica ofuscado.
     final isApproved = status.isEmpty || status == 'APROVADO';
     final displayContent =
         isApproved ? (comment.content ?? '') : _maskContent(comment.content);
@@ -502,8 +492,6 @@ class _CommentTile extends StatelessWidget {
   }
 }
 
-/// Ofusca o conteúdo de um comentário ainda não aprovado, preservando apenas a
-/// separação entre palavras (ex.: "boa noite" -> "**** *****").
 String _maskContent(String? content) {
   final text = (content ?? '').trim();
   if (text.isEmpty) return '****';

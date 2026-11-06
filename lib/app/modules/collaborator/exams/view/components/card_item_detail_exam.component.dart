@@ -37,7 +37,6 @@ class _CardItemDetailExamsComponentState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    /// Nome
                     TextComponent(
                       value: widget.data.tipoExame ?? '',
                       fontWeight: FontWeight.bold,
@@ -69,7 +68,6 @@ class _CardItemDetailExamsComponentState
                     ),
                     const SizedBox(height: 2),
 
-                    /// Próximo período
                     TextComponent(
                       value:
                           'Data do próximo exame: ${widget.data.proximoPeriodo}',
@@ -78,7 +76,6 @@ class _CardItemDetailExamsComponentState
                       fontSize: 13,
                     ),
 
-                    /// Médico responsável
                     if (widget.data.medicoResponsavel != null &&
                         widget.data.medicoResponsavel!.isNotEmpty)
                       TextComponent(
@@ -88,7 +85,6 @@ class _CardItemDetailExamsComponentState
                         fontSize: 12,
                       ),
 
-                    /// Posto de trabalho
                     if (widget.data.postoTrabalho != null &&
                         widget.data.postoTrabalho!.isNotEmpty)
                       TextComponent(

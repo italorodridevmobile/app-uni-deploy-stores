@@ -20,7 +20,6 @@ class _ProgressCheckInComponentState extends State<ProgressCheckInComponent> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      // -> Checkins concluidos de um total de 2 ao dia
       double progress = checkInService.checkInsDay.length / totalDay;
       int currentCheckIn = checkInService.checkInsDay.length;
 
@@ -55,7 +54,6 @@ class _ProgressCheckInComponentState extends State<ProgressCheckInComponent> {
                   padding: EdgeInsets.all(20),
                   child: Stack(
                     children: [
-                      // Fundo branco da barra
                       Container(
                         height: 20,
                         decoration: BoxDecoration(
@@ -65,7 +63,6 @@ class _ProgressCheckInComponentState extends State<ProgressCheckInComponent> {
                       ),
                       LayoutBuilder(
                         builder: (context, constraints) {
-                          // Barra de progresso
                           return AnimatedContainer(
                             curve: Curves.bounceInOut,
                             duration: Duration(seconds: 3),

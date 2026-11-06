@@ -11,7 +11,6 @@ class LanguageModel {
     this.nivel = LanguageLevelEnum.basico,
   });
 
-  /// Mapeia `CareerLanguageResponse` do backend `career`.
   LanguageModel.fromJson(Map<String, dynamic> json)
     : id = '${json['id']}',
       idioma = json['language'] ?? '',

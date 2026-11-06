@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 class VaccineModel {
-  final int? periodicity; // dias
+  final int? periodicity;
   final DateTime dtApplication;
   final int? dose;
   final String name;

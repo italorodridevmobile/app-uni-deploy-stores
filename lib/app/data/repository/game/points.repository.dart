@@ -24,11 +24,12 @@ class PointsRepository {
     required int page,
     required int size,
     bool skipLoading = false,
+    String? userId,
   }) async {
-    String userId = getUser().userSession.value!.userId;
+    final id = userId ?? getUser().userSession.value!.userId;
     final res = await AsyncExtension.retry(
       () => api.sendGet(
-        router: '/api/users/$userId/coins/transactions',
+        router: '/api/users/$id/coins/transactions',
         query: {'page': '$page', 'size': '$size'},
         skipLoading: skipLoading,
       ),

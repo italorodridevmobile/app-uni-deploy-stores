@@ -40,7 +40,7 @@ class _PulsingDotState extends State<PulsingDot>
         width: 10,
         height: 10,
         decoration: const BoxDecoration(
-          color: Color(0xFFCEDC00), // pantone382C
+          color: Color(0xFFCEDC00),
           shape: BoxShape.circle,
         ),
       ),

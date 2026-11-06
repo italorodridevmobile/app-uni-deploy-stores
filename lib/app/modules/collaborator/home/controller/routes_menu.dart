@@ -9,6 +9,13 @@ import '../view/components/list_menu_home.component.dart';
 class RoutesMenu {
   static final itemsMenu = [
     CardModel(
+      icon: Icons.volunteer_activism_outlined,
+      title: 'Campanhas solidárias',
+      subtitle: 'Contribua com campanhas de doação e acumule pontos.',
+      router: RoutesApp.FOOD_DONATIONS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
       icon: Icons.trending_up_outlined,
       title: 'Minha Carreira',
       subtitle: 'Vagas internas, seu perfil profissional e candidaturas.',
@@ -81,6 +88,13 @@ class RoutesMenu {
       router: RoutesApp.PROJETOS,
       type: TypeHomeEnum.ROUTER,
     ),
+    CardModel(
+      icon: Icons.storefront_outlined,
+      title: 'Classificados',
+      subtitle: 'Anuncie produtos e serviços para os colegas.',
+      router: RoutesApp.CLASSIFIEDS,
+      type: TypeHomeEnum.ROUTER,
+    ),
   ];
 
   static final meuRHAndroid = [
@@ -89,7 +103,7 @@ class RoutesMenu {
       title: 'Meus dados',
       subtitle: 'Visualize seus dados.',
       router: RoutesApp.MEUS_DADOS,
-      type: TypeHomeEnum.ROUTER
+      type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
       icon: Icons.newspaper_outlined,
@@ -110,7 +124,7 @@ class RoutesMenu {
       title: 'Central de downloads',
       subtitle: 'Formulários, acordos coletivos, cartilhas e manuais.',
       router: RoutesApp.CENTRAL_DOWNLOADS,
-      type: TypeHomeEnum.ROUTER
+      type: TypeHomeEnum.ROUTER,
     ),
   ];
 
@@ -196,6 +210,13 @@ class RoutesMenu {
       subtitle: 'Conheça o código de conduta da Unimed JP.',
       router: CODIGO_CONDUTA,
       type: TypeHomeEnum.PDF,
+    ),
+    CardModel(
+      icon: CupertinoIcons.phone,
+      title: 'Canal de denúncia',
+      subtitle: 'Canal de denúncias da Unimed JP.',
+      router: CANAL_DENUNCIAS,
+      type: TypeHomeEnum.LINK,
     ),
   ];
 

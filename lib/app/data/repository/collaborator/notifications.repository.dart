@@ -7,19 +7,12 @@ import '../../provider/api.provider.dart';
 class NotificationsRepository {
   ApiProvider api = ApiProvider();
 
-  /// Valor de `userId` que faz o backend devolver só as notificações gerais.
   static const String allUsers = 'ALL';
 
   AuthenticationService getUser() {
     return Get.find<AuthenticationService>();
   }
 
-  /// Notificações PUSH paginadas por mês.
-  ///
-  /// - [general] `false`: apenas as endereçadas ao colaborador logado;
-  /// - [general] `true`: apenas as gerais (sem destinatário específico).
-  ///
-  /// [month] no formato `yyyy-MM`.
   Future<Response> getNotifications({
     required bool general,
     required String month,

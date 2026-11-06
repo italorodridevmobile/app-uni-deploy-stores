@@ -66,7 +66,6 @@ class CardMovie extends StatelessWidget {
               ),
             ),
 
-            // AO VIVO
             if (data.isLive == true)
               Positioned(
                 top: 12,
@@ -97,7 +96,6 @@ class CardMovie extends StatelessWidget {
                 ),
               ),
 
-            // Informações embaixo
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Column(

@@ -76,8 +76,6 @@ class _StoriesRowState extends State<StoriesRow> {
         itemCount: groups.length,
         itemBuilder: (context, index) {
           final group = groups[index];
-          // O avatar mostra sempre o Story mais recente do setor; ao tocar,
-          // abre o viewer com todos os Stories daquele setor.
           final cover = group.value.last;
           return _StoryAvatar(
             key: ValueKey('story_category_${group.key}'),
@@ -102,6 +100,13 @@ class _StoriesRowState extends State<StoriesRow> {
     List<Story> categoryStories,
   ) {
     _markCategoryViewed(categoryKey);
+    var closed = false;
+    void closeViewer() {
+      if (closed) return;
+      closed = true;
+      Navigator.of(context).pop();
+    }
+
     Navigator.of(context).push(
       PageRouteBuilder(
         opaque: true,
@@ -110,8 +115,8 @@ class _StoriesRowState extends State<StoriesRow> {
         pageBuilder: (context, animation, secondaryAnimation) {
           return StoryViewer(
             stories: categoryStories,
-            onClose: () => Navigator.of(context).pop(),
-            onComplete: () => Navigator.of(context).pop(),
+            onClose: closeViewer,
+            onComplete: closeViewer,
           );
         },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
@@ -122,11 +127,6 @@ class _StoriesRowState extends State<StoriesRow> {
   }
 }
 
-/// Agrupa os Stories por setor (categoria), cada grupo ordenado do mais
-/// antigo para o mais novo — é essa ordem que o viewer percorre quando o
-/// usuário toca no avatar. Os grupos em si vêm ordenados pelo Story mais
-/// recente de cada um, do mais novo pro mais antigo, para decidir a ordem
-/// dos avatares na fileira.
 List<MapEntry<String, List<Story>>> _groupByCategoryMostRecentFirst(
   List<Story> stories,
 ) {
@@ -145,10 +145,6 @@ List<MapEntry<String, List<Story>>> _groupByCategoryMostRecentFirst(
   return groups;
 }
 
-/// Chave de agrupamento normalizada (trim + lowercase): o cadastro de
-/// categorias não garante texto idêntico entre registros do mesmo setor
-/// ("Eventos" vs "eventos", espaço sobrando etc.) — sem normalizar isso,
-/// cada variação vira um avatar duplicado em vez de cair no mesmo setor.
 String _categoryKey(Story story) {
   final category = story.category?.trim().toLowerCase();
   return category?.isNotEmpty == true ? category! : 'story_${story.id}';
@@ -217,8 +213,6 @@ class _StoryAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLive = story.isLive ?? false;
     final emphasis = story.emphasis ?? false;
-    // Já visto tem prioridade sobre destaque/"ao vivo": vira um anel cinza
-    // sólido, como no Instagram.
     final ringColors = viewed
         ? const [AppColor.neutral2, AppColor.neutral2]
         : isLive

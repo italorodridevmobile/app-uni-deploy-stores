@@ -44,11 +44,10 @@ class _ToolbarRewardsComponentState extends State<ToolbarRewardsComponent>
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _textSlide = Tween<Offset>(
-      begin: const Offset(0, 0.9), // começa mais para baixo
-      end: Offset.zero, // posição normal
+      begin: const Offset(0, 0.9),
+      end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-    // inicia animação com um pequeno atraso
     Future.delayed(const Duration(milliseconds: 300), () {
       _controller.forward();
     });
@@ -81,7 +80,6 @@ class _ToolbarRewardsComponentState extends State<ToolbarRewardsComponent>
               ),
               child: Column(
                 children: [
-                  // Row do nome
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -120,7 +118,6 @@ class _ToolbarRewardsComponentState extends State<ToolbarRewardsComponent>
                     ],
                   ),
 
-                  // Texto animado
                   SlideTransition(
                     position: _textSlide,
                     child: Column(
@@ -173,7 +170,6 @@ class _ToolbarRewardsComponentState extends State<ToolbarRewardsComponent>
               ),
             ),
 
-            // Card de check-in
             Positioned(
               top: 200,
               right: 0,

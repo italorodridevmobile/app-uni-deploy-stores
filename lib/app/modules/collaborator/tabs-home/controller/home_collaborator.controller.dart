@@ -99,7 +99,7 @@ class TabsHomeCollaboratorController extends GetxController {
             value:
                 'Faça seu check-in de saúde e acompanhe seu bem-estar \n todos os dias.',
           ),
-          const SizedBox(height: 4), // Espaçamento entre as linhas
+          const SizedBox(height: 4),
           TextComponent(
             value: 'Leva menos de 1 minuto.',
             textAlign: TextAlign.center,

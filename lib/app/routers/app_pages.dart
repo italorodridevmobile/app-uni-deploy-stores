@@ -3,6 +3,8 @@ import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/bindings/fee
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/create_post.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/feed/view/feed.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/tabs-home/bidings/tabs_home_collaborator.bind.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/share-app/bindings/share_app.bind.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/share-app/view/share_app.dart';
 import 'package:get/get.dart';
 
 import '../config/colors/colors.dart';
@@ -18,6 +20,16 @@ import '../modules/collaborator/calendar-module/calendar-events/bindings/calenda
 import '../modules/collaborator/calendar-module/calendar-events/view/calendar_events.dart';
 import '../modules/collaborator/central-downloads/bindings/central_downloads.bind.dart';
 import '../modules/collaborator/central-downloads/view/central_downloads.dart';
+import '../modules/collaborator/classifieds/bindings/classifieds.bind.dart';
+import '../modules/collaborator/classifieds/view/classified_form.dart';
+import '../modules/collaborator/classifieds/view/classifieds.dart';
+import '../modules/collaborator/food_donations/bindings/food_donations.bind.dart';
+import '../modules/collaborator/food_donations/view/donate.dart';
+import '../modules/collaborator/food_donations/view/food_donations.dart';
+import '../modules/collaborator/quiz_game/bindings/quiz_game.bind.dart';
+import '../modules/collaborator/quiz_game/view/quiz_courses.dart';
+import '../modules/collaborator/quiz_game/view/quiz_path.dart';
+import '../modules/collaborator/quiz_game/view/quiz_play.dart';
 import '../modules/collaborator/club/bindings/club.bind.dart';
 import '../modules/collaborator/club/view/club.dart';
 import '../modules/collaborator/exams/bind/exams.bind.dart';
@@ -42,11 +54,13 @@ import '../modules/collaborator/jobportal/view/career_languages.dart';
 import '../modules/collaborator/jobportal/view/career_profile_hub.dart';
 import '../modules/collaborator/jobportal/view/career_profile_personal_form.dart';
 import '../modules/collaborator/jobportal/view/career_skills.dart';
+import '../modules/collaborator/jobportal/view/coordinator_talents.dart';
 import '../modules/collaborator/jobportal/view/future_opportunities.dart';
 import '../modules/collaborator/jobportal/view/job_details.dart';
 import '../modules/collaborator/jobportal/view/job_list.dart';
 import '../modules/collaborator/jobportal/view/jobportal_home.dart';
 import '../modules/collaborator/jobportal/view/recommended_jobs.dart';
+import '../modules/collaborator/jobportal/view/talent_curriculum.dart';
 import '../modules/collaborator/library-module/detail-gallery/bindings/detail_gallery.bind.dart';
 import '../modules/collaborator/library-module/detail-gallery/view/detail_gallery.dart';
 import '../modules/collaborator/library-module/detail-notice/bindings/detail_notice.bind.dart';
@@ -138,12 +152,6 @@ class AppPages {
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: LoginBinding(),
     ),
-    //GetPage(
-    //  name: RoutesApp.NOT_ALLOWED_USER,
-    //  page: () => NotAllowedUserPage(),
-    //  transition: animation,
-    //  transitionDuration: const Duration(milliseconds: timeAnimation),
-    //),
     GetPage(
       name: RoutesApp.INTRO_APP,
       page: () => IntroAppModal(),
@@ -168,8 +176,8 @@ class AppPages {
       ],
       page: () {
         return TabsController(
-          selectedColor: AppColor.primary, // Cor quando selecionado
-          unselectedColor: AppColor.highlight6, // Cor quando não selecionado
+          selectedColor: AppColor.primary,
+          unselectedColor: AppColor.highlight6,
           backgroundColor: AppColor.background,
           items: [
             TabItemData(
@@ -215,8 +223,8 @@ class AppPages {
       ],
       page: () {
         return TabsController(
-          selectedColor: AppColor.primary, // Cor quando selecionado
-          unselectedColor: AppColor.highlight6, // Cor quando não selecionado
+          selectedColor: AppColor.primary,
+          unselectedColor: AppColor.highlight6,
           backgroundColor: AppColor.background,
           items: [
             TabItemData(
@@ -418,6 +426,13 @@ class AppPages {
       binding: ShareIdeaBinding(),
     ),
     GetPage(
+      name: RoutesApp.COMPARTILHAR_APP,
+      page: () => ShareAppPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ShareAppBinding(),
+    ),
+    GetPage(
       name: RoutesApp.FAQ,
       page: () => FaqPage(),
       transition: animation,
@@ -501,6 +516,55 @@ class AppPages {
       binding: ClubBinding(),
     ),
     GetPage(
+      name: RoutesApp.CLASSIFIEDS,
+      page: () => const ClassifiedsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ClassifiedsBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.CLASSIFIEDS_FORM,
+      page: () => const ClassifiedFormPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ClassifiedFormBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.FOOD_DONATIONS,
+      page: () => const FoodDonationsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: FoodDonationsBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.FOOD_DONATIONS_DONATE,
+      page: () => const DonatePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: DonateBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME,
+      page: () => const QuizCoursesPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizCoursesBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME_PATH,
+      page: () => const QuizPathPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizPathBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME_PLAY,
+      page: () => const QuizPlayPage(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizPlayBinding(),
+    ),
+    GetPage(
       name: RoutesApp.CENTRAL_DOWNLOADS,
       page: () => CentralDownloadsPage(),
       transition: animation,
@@ -508,7 +572,6 @@ class AppPages {
       binding: CentralDownloadsBinding(),
     ),
 
-    // Portal de Carreira e Talentos Internos
     GetPage(
       name: RoutesApp.JOBPORTAL_HOME,
       page: () => const JobPortalHomePage(),
@@ -643,8 +706,29 @@ class AppPages {
       binding: JobPortalBinding(),
     ),
     GetPage(
+      name: RoutesApp.DOAR,
+      page: () => const DonatePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: DonateBinding(),
+    ),
+    GetPage(
       name: RoutesApp.JOBPORTAL_APPLICATION_SUCCESS,
       page: () => const ApplicationSuccessPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_COORDINATOR_TALENTS,
+      page: () => const CoordinatorTalentsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: JobPortalBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.JOBPORTAL_TALENT_CURRICULUM,
+      page: () => const TalentCurriculumPage(),
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: JobPortalBinding(),

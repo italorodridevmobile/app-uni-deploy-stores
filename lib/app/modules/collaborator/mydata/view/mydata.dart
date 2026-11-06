@@ -111,10 +111,10 @@ class MyDataPage extends GetView<MyDataController> {
                     fontWeight: FontWeight.w600,
                   ),
                   QrImageView(
-                    data: code, // The data to encode in the QR code
+                    data: code,
                     version: QrVersions
-                        .auto, // Automatically determines the QR code version
-                    size: 200.0, // The size of the QR code image
+                        .auto,
+                    size: 200.0,
                   ),
                   const Spacer(),
                 ],

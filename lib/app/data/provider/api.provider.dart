@@ -150,9 +150,6 @@ class ApiProvider extends GetConnect {
     );
   }
 
-  /// GetConnect's client force-decodes response bodies as UTF-8 text,
-  /// which corrupts binary payloads. Use Dio with [dio.ResponseType.bytes]
-  /// to fetch raw bytes (e.g. images) intact.
   Future<Uint8List?> sendGetBytes({
     required String router,
     bool skipAuthorization = false,
@@ -187,13 +184,57 @@ class ApiProvider extends GetConnect {
     bool skipAuthorization = false,
     bool skipLoading = false,
     int? millisecondsRequest,
+    Map<String, String>? extraHeaders,
   }) async {
     return _handleRequest(
-      (headers) => post(baseUrl + router, body, headers: headers),
+      (headers) => post(
+        baseUrl + router,
+        body,
+        headers: {...headers, ...?extraHeaders},
+      ),
       skipAuthorization,
       skipLoading,
       millisecondsRequest,
     );
+  }
+
+  Future<Response> sendPostMultipart({
+    required String router,
+    required FormData body,
+    bool skipLoading = false,
+  }) async {
+    return _handleRequest(
+      (headers) => post(
+        baseUrl + router,
+        body,
+        headers: _withoutContentType(headers),
+      ),
+      false,
+      skipLoading,
+      null,
+    );
+  }
+
+  Future<Response> sendPutMultipart({
+    required String router,
+    required FormData body,
+    bool skipLoading = false,
+  }) async {
+    return _handleRequest(
+      (headers) => put(
+        baseUrl + router,
+        body,
+        headers: _withoutContentType(headers),
+      ),
+      false,
+      skipLoading,
+      null,
+    );
+  }
+
+  Map<String, String> _withoutContentType(Map<String, String> headers) {
+    return Map.of(headers)
+      ..removeWhere((key, _) => key.toLowerCase() == 'content-type');
   }
 
   Future<Response> sendPatch({

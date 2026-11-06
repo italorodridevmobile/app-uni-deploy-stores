@@ -15,8 +15,6 @@ class CommentPostModel {
     this.author,
   });
 
-  /// Parsing tolerante: nenhum campo com tipo inesperado pode lançar exceção
-  /// (isso travava o carregamento/envio de comentários).
   CommentPostModel.fromJson(Map<String, dynamic> json) {
     final rawId = json['id'];
     id = rawId is int ? rawId : int.tryParse('${rawId ?? ''}');
@@ -45,7 +43,6 @@ class CommentPostModel {
 }
 
 class AuthorPostFeedModel {
-  /// user_id da origem (VARCHAR no backend) — sempre tratado como texto.
   String? userId;
   String? name;
 
@@ -79,5 +76,3 @@ class SendCommentModel {
     return data;
   }
 }
-
-

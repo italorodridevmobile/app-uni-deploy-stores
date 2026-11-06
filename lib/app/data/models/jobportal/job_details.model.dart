@@ -23,9 +23,6 @@ class JobDetailsModel {
     this.informacoesAdicionais,
   });
 
-  /// Mapeia o `JobDetailsResponse` FLAT do backend `career`. Os blocos de texto
-  /// (`responsibilities`, `requiredRequirements`, ...) vêm como String única e
-  /// são quebrados por linha para a UI de bullets.
   JobDetailsModel.fromJson(Map<String, dynamic> json)
     : job = InternalJobModel.fromFlatDetails(json),
       jornada = json['workSchedule'],

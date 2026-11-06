@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
+import 'package:lottie/lottie.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
@@ -10,6 +11,7 @@ import '../../../utils/components/text_app.component.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/jobportal.controller.dart';
 import 'components/section_progress_tile.component.dart';
+import 'components/solides_webview_page.dart';
 import 'components/summary_stat_card.component.dart';
 
 class JobPortalHomePage extends GetView<JobPortalController> {
@@ -39,6 +41,11 @@ class JobPortalHomePage extends GetView<JobPortalController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  LottieBuilder.asset(
+                    'assets/animations/profissional_anim.json',
+                    width: 350,
+                  ),
+
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
                     child: TextAppComponent(
@@ -53,7 +60,7 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: TextAppComponent(
                       value:
-                          'Descubra oportunidades internas, cuide do seu perfil profissional e acompanhe suas candidaturas.',
+                          'Mantenha seu perfil atualizado para que os coordenadores possam identificar futuras oportunidades para você.',
                       fontSize: 13,
                       color: AppColor.neutral1,
                     ),
@@ -74,6 +81,18 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                           color: AppColor.pantone7722C,
                         ),
                         const SizedBox(height: 12),
+                        SizedBox(height: 10),
+                        SizedBox(height: 20),
+                        SectionProgressTileComponent(
+                          icon: Icons.work_outline,
+                          title: 'Vagas solides',
+                          subtitle: 'Oportunidades do solides da Unimed JP',
+                          filled: false,
+                          onTap: () {
+                            toPageSolides(context);
+                          },
+                        ),
+                        const SizedBox(height: 10),
                         SectionProgressTileComponent(
                           icon: Icons.work_outline,
                           title: 'Vagas internas',
@@ -151,6 +170,38 @@ class JobPortalHomePage extends GetView<JobPortalController> {
                             RoutesApp.JOBPORTAL_FUTURE_OPPORTUNITIES,
                           ),
                         ),
+                        ValueListenableBuilder(
+                          valueListenable: controller.coordinatorTalents,
+                          builder: (context, _, __) {
+                            if (!controller.isCoordinator) {
+                              return const SizedBox.shrink();
+                            }
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 20),
+                                TextAppComponent(
+                                  value: 'Coordenação',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: AppFont.UnimedSlab,
+                                  color: AppColor.pantone7722C,
+                                ),
+                                const SizedBox(height: 12),
+                                SectionProgressTileComponent(
+                                  icon: Icons.groups_outlined,
+                                  title: 'Meu banco de talentos',
+                                  subtitle:
+                                      'Colaboradores interessados na sua área',
+                                  filled: false,
+                                  onTap: () => Get.toNamed(
+                                    RoutesApp.JOBPORTAL_COORDINATOR_TALENTS,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ),
@@ -163,9 +214,16 @@ class JobPortalHomePage extends GetView<JobPortalController> {
     );
   }
 
+  toPageSolides(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SolidesWebViewPage()),
+    );
+  }
+
   Widget _buildStats() {
     return SizedBox(
-      height: 116,
+      height: 125,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),

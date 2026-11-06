@@ -5,8 +5,6 @@ class EducationModel {
   String instituicao;
   String curso;
   String grauFormacao;
-
-  /// Datas no formato ISO 8601 (yyyy-MM-dd).
   String dataInicial;
   String? dataFinal;
   EducationStatusEnum situacao;
@@ -21,7 +19,6 @@ class EducationModel {
     this.situacao = EducationStatusEnum.concluido,
   });
 
-  /// Mapeia `CareerEducationResponse` do backend `career`.
   EducationModel.fromJson(Map<String, dynamic> json)
     : id = '${json['id']}',
       instituicao = json['institution'] ?? '',

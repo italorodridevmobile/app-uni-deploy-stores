@@ -1,11 +1,13 @@
 import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:app_colabora_unimedjp/app/config/fonts/fonts.dart';
 import 'package:app_colabora_unimedjp/app/modules/game/points/enums/level_ranking.enum.dart';
+import 'package:app_colabora_unimedjp/app/modules/game/points/view/components/ranking_linear_progress.component.dart';
 import 'package:app_colabora_unimedjp/app/modules/game/points/view/components/toolbar_points.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
 
+import '../../../../services/coins.service.dart';
 import '../../../../services/config.service.dart';
 import '../../../utils/components/alerts/info_list_clear_app.component.dart';
 import '../../../utils/components/progress_app.component.dart';
@@ -19,6 +21,7 @@ import 'components/list_purchase.component.dart';
 
 class PointsPage extends GetView<PointsController> {
   final ConfigService configService = Get.find<ConfigService>();
+  final CoinsService coinsService = Get.find<CoinsService>();
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +31,30 @@ class PointsPage extends GetView<PointsController> {
           child: Column(
             children: [
               ToolbarPointsComponent(),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: TextAppComponent(
+                  value: getIntervalLabel(DateTime.now()),
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppFont.UnimedSlab,
+                  color: AppColor.pantone1585C,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsetsGeometry.all(16),
+                child: Obx(() {
+                  final coins = coinsService.coins;
+                  return RankingLinearProgress(
+                    currentValue: coins.value,
+                    steps: [
+                      LevelRankingEnum.iniciante,
+                      LevelRankingEnum.bronze,
+                      LevelRankingEnum.prata,
+                      LevelRankingEnum.ouro,
+                    ],
+                  );
+                }),
+              ),
               Padding(
                 padding: EdgeInsetsGeometry.only(
                   left: 18,
@@ -79,34 +106,6 @@ class PointsPage extends GetView<PointsController> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SizedBox(height: 10),
-        Image.asset('assets/images/mockup_vr.png', width: 150),
-        SizedBox(height: 10),
-        /*
-        Padding(
-          padding: EdgeInsets.only(left: 16, right: 16),
-          child: TextAppComponent(
-            value:
-                'Cada nível vale um acrescimo no saldo do VR.',
-            textAlign: TextAlign.center,
-            fontSize: 18,
-            color: AppColor.pantone348C,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        */
-        SizedBox(height: 10),
-        /* 
-        Padding(
-          padding: EdgeInsets.only(left: 16, right: 16),
-          child: TextAppComponent(
-            value:
-                'A recompensa do ranking é um aumento no saldo do VR para quem estiver nos níveis Bronze, Prata e Ouro.',
-            textAlign: TextAlign.center,
-            fontSize: 16,
-            color: AppColor.neutral2,
-          ),
-        ),
-        */
         Padding(
           padding: EdgeInsets.all(16),
           child: TextAppComponent(
@@ -119,13 +118,12 @@ class PointsPage extends GetView<PointsController> {
         ),
         SizedBox(height: 10),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(2060),
+        buildCardInfoLevel(LevelRankingEnum.bronze.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(2884),
+        buildCardInfoLevel(LevelRankingEnum.prata.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-        buildCardInfoLevel(3296),
+        buildCardInfoLevel(LevelRankingEnum.ouro.minPoints),
         Divider(height: 0, color: AppColor.neutral3),
-
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -190,6 +188,14 @@ class PointsPage extends GetView<PointsController> {
                 textAlign: TextAlign.center,
               ),
             ),
+            SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset('assets/images/mockup_vr.png', width: 150),
+              ],
+            ),
+            SizedBox(height: 10),
           ],
         ),
       ],
@@ -256,28 +262,30 @@ class PointsPage extends GetView<PointsController> {
                 });
               }
 
-              return NotificationListener<ScrollNotification>(
-                onNotification: (scrollInfo) {
-                  if (scrollInfo.metrics.axis == Axis.vertical &&
-                      scrollInfo.metrics.pixels >=
-                          scrollInfo.metrics.maxScrollExtent - 200) {
-                    controller.loadMoreHistoricPoints();
-                  }
+              return NotificationListener<ScrollMetricsNotification>(
+                onNotification: (metricsInfo) {
+                  _loadMoreIfNearEnd(metricsInfo.metrics);
                   return false;
                 },
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: controller.isLoadingMorePointsEvent,
-                  builder: (context, isLoadingMore, _) {
-                    return Padding(
-                      padding: EdgeInsets.only(left: 18, right: 18),
-                      child: CardsListPoints(
-                        points: list,
-                        numberItems: list.length,
-                        paginated: true,
-                        isLoadingMore: isLoadingMore,
-                      ),
-                    );
+                child: NotificationListener<ScrollUpdateNotification>(
+                  onNotification: (scrollInfo) {
+                    _loadMoreIfNearEnd(scrollInfo.metrics);
+                    return false;
                   },
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: controller.isLoadingMorePointsEvent,
+                    builder: (context, isLoadingMore, _) {
+                      return Padding(
+                        padding: EdgeInsets.only(left: 18, right: 18),
+                        child: CardsListPoints(
+                          points: list,
+                          numberItems: list.length,
+                          paginated: true,
+                          isLoadingMore: isLoadingMore,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               );
             },
@@ -286,6 +294,13 @@ class PointsPage extends GetView<PointsController> {
         Divider(height: 0, color: AppColor.neutral2),
       ],
     );
+  }
+
+  void _loadMoreIfNearEnd(ScrollMetrics metrics) {
+    if (metrics.axis == Axis.vertical &&
+        metrics.pixels >= metrics.maxScrollExtent - 200) {
+      controller.loadMoreHistoricPoints();
+    }
   }
 
   Widget buildCardInfoLevel(int coins) {
@@ -322,5 +337,17 @@ class PointsPage extends GetView<PointsController> {
         ),
       ),
     );
+  }
+
+  String getIntervalLabel(DateTime date) {
+    final year = date.year;
+
+    if (date.month <= 4) {
+      return 'Disputado entre 1 de janeiro a 30 de abril de $year';
+    } else if (date.month <= 8) {
+      return 'Disputado entre 1 de maio a 31 de agosto de $year';
+    } else {
+      return 'Disputado entre 1 de setembro a 31 de dezembro de $year';
+    }
   }
 }

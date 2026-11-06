@@ -30,7 +30,6 @@ class CardEventCalendar extends StatelessWidget {
       },
       child: Stack(
           children: [
-            // Fundo
             FutureBuilder(
               future: loadImage(data.bg.toString()),
               builder: (context, snapshot) {
@@ -56,7 +55,6 @@ class CardEventCalendar extends StatelessWidget {
                 );
               },
             ),
-            // Degradê
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
@@ -69,14 +67,12 @@ class CardEventCalendar extends StatelessWidget {
               ),
             ),
 
-            // Informações embaixo
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  
                   Text(
                     data.title.toString(),
                     style: TextStyle(

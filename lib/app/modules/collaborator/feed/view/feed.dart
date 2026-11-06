@@ -8,6 +8,7 @@ import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.comp
 import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -347,7 +348,6 @@ class _FeedCardSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Cabeçalho: avatar + nome/data
           Row(
             children: [
               _box(width: 44, height: 44, radius: 22),

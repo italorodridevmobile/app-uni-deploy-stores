@@ -36,17 +36,14 @@ enum StatusEmotionCheckInEnum {
     this.iconColor,
   );
 
-  /// caminho do ícone
   String get iconPath => 'assets/svg/$icon';
 
-  /// busca pelo code (ex: 1 → muitoMal)
   static StatusEmotionCheckInEnum fromCode(int code) =>
       StatusEmotionCheckInEnum.values.firstWhere(
         (e) => e.code == code,
         orElse: () => StatusEmotionCheckInEnum.naoMarcado,
       );
 
-  /// busca pela key (ex: "MAL" → mal)
   static StatusEmotionCheckInEnum fromKey(String key) =>
       StatusEmotionCheckInEnum.values.firstWhere(
         (e) => e.key == key,

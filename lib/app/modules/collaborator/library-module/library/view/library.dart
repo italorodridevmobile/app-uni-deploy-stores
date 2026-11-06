@@ -262,7 +262,6 @@ class LibraryPage extends GetView<LibraryController> {
                   titles: list.map((el) => el.title.toString()).toList(),
                   descriptions: list.map((el) => "Ver detalhes").toList(),
                   onClick: (index) {
-                    // showDetailPostModal(context, list[index]);
                   },
                 ),
               );

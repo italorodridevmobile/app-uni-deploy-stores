@@ -6,16 +6,6 @@ import 'story_colors.dart';
 import 'story_content.dart';
 import 'story_image.dart';
 
-/// Conteúdo de um Story do tipo "text": sem vídeo, a apresentação inteira
-/// é construída a partir de [Story.bg] — cor sólida, OU imagem de fundo
-/// (URL http(s) ou base64, resolvida pelo mesmo [StoryImage] usado pelos
-/// Stories de imagem) — [Story.title], [Story.description],
-/// [Story.category] (exibida no cabeçalho do [StoryViewer], não aqui),
-/// [Story.date], [Story.isLive] e [Story.emphasis].
-///
-/// Quando [Story.emphasis] é true e há título, ele ganha um destaque
-/// centralizado (like uma "manchete"); nesse caso ele não se repete no
-/// rodapé de metadados, só descrição/data/selo AO VIVO.
 class StoryText extends StatelessWidget {
   final Story story;
   final VoidCallback? onShowDetails;

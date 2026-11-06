@@ -21,7 +21,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
     return Scaffold(
       body: SafeArea(
         child: Obx(() {
-          if (controller.isLoading.value) { 
+          if (controller.isLoading.value) {
             return Center(
               child: ProgressAppComponent(),
             );
@@ -35,12 +35,13 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                 showButtonBack: true,
                 tryAgainFunction: () {
                   controller.loadNotice();
-                } 
+                }
               ),
             );
           }
 
           return SingleChildScrollView(
+            controller: controller.scrollController,
             child: Column(
               children: [
                 Stack(
@@ -60,7 +61,6 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                             fit: BoxFit.cover,
                             loadingBuilder: (context, child, loadingProgress) {
                               if (loadingProgress == null) return child;
-                        
                               return SizedBox(
                                 height: 265,
                                 width: double.infinity,

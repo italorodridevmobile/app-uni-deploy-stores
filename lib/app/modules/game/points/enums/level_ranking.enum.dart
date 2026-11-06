@@ -1,42 +1,18 @@
 import 'package:flutter/material.dart';
+import '../../../../config/colors/colors.dart';
 
 enum LevelRankingEnum {
-  iniciante(
-    0,
-    'INICIANTE',
-    'Iniciante',
-    Color(0xFF9E9E9E),
-  ),
-  bronze(
-    2060,
-    'BRONZE',
-    'Bronze',
-    Color(0xFFCD7F32),
-  ),
-  prata(
-    2884,
-    'PRATA',
-    'Prata',
-    Color(0xFFC0C0C0),
-  ),
-  ouro(
-    3296,
-    'OURO',
-    'Ouro',
-    Color(0xFFFFD700),
-  );
+  iniciante(0, 'INICIANTE', 'Iniciante', AppColor.neutral2),
+  bronze(2060, 'BRONZE', 'Bronze', AppColor.pantone1585C),
+  prata(2884, 'PRATA', 'Prata', AppColor.pantone382C),
+  ouro(3296, 'OURO', 'Ouro', AppColor.pantone348C);
 
   final int minPoints;
   final String key;
   final String label;
   final Color color;
 
-  const LevelRankingEnum(
-    this.minPoints,
-    this.key,
-    this.label,
-    this.color,
-  );
+  const LevelRankingEnum(this.minPoints, this.key, this.label, this.color);
 
   static LevelRankingEnum fromKey(String key) =>
       LevelRankingEnum.values.firstWhere(

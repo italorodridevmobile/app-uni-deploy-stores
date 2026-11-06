@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="89" viewBox="0 0 102 89">
+  <g id="box_tempo" transform="translate(-164 -678)">
+    <g id="Grupo_108" data-name="Grupo 108" transform="translate(-122)">
+      <path id="Caminho_46" data-name="Caminho 46" d="M16,0H86a16,16,0,0,1,16,16V73A16,16,0,0,1,86,89H16A16,16,0,0,1,0,73V16A16,16,0,0,1,16,0Z" transform="translate(286 678)" fill="#47b9b9"/>
+      <rect id="Retângulo_33" data-name="Retângulo 33" width="96" height="62" rx="16" transform="translate(289 681)" fill="#fff"/>
+    </g>
+    <g id="Icon_ionic-md-time" data-name="Icon ionic-md-time" transform="translate(175.375 698.754)">
+      <path id="Caminho_47" data-name="Caminho 47" d="M15.363,3.375a12,12,0,1,0,12.012,12A12,12,0,0,0,15.363,3.375Zm.012,21.6a9.6,9.6,0,1,1,9.6-9.6A9.6,9.6,0,0,1,15.375,24.975Z" fill="#47b9b9"/>
+      <path id="Caminho_48" data-name="Caminho 48" d="M18.731,10.688H16.538v9.351l7.678,4.908,1.1-1.918L18.731,18.87Z" transform="translate(-3.375 -2.824)" fill="#47b9b9"/>
+    </g>
+    <text id="Tempo" transform="translate(215 759)" fill="#fff" font-size="12" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-21.348" y="0">Tempo</tspan></text>
+  </g>
+</svg>

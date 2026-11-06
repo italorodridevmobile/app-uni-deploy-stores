@@ -1,149 +1,96 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:loading_overlay/loading_overlay.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../../config/colors/colors.dart';
-import '../../../../data/models/collaborator/item_club.model.dart';
-import '../../../../services/config.service.dart';
+import '../../../utils/components/button_app.component.dart';
 import '../../../utils/components/progress_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
-import '../../../utils/components/toolbars/filter_search.dart';
 import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/club.controller.dart';
-import 'components/card_enterprise_club.dart';
-import 'components/card_item_club.dart';
-import 'components/detail_item_club.dart';
 
 class ClubPage extends GetView<ClubController> {
-  final ConfigService configService = Get.find<ConfigService>();
+  const ClubPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      return LoadingOverlay(
-        color: Colors.black.withAlpha(40),
-        isLoading: configService.isLoading,
-        progressIndicator: ProgressAppComponent(),
-        child: Scaffold(
-          appBar: AppBar(
-            bottom: PreferredSize(
-              preferredSize: const Size(double.infinity, 0),
-              child: ToolbarAppComponent(
-                onPressedMenu: () {},
-                title: "Meu Uni Clube",
-              ),
-            ),
-          ),
-          body: SafeArea(
-            child: Obx(() {
-              return Column(
-                children: [
-                  Image.asset('assets/images/club_banner.jpg'),
-                  Padding(
-                    padding: EdgeInsets.all(16),
-                    child: TextAppComponent(
-                      value:
-                          'A Unimed JP oferece para você e sua família benefícios exclusivos em estabelecimentos parceiros nos mais diversos segmentos.',
-                      color: AppColor.neutral1,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  ValueListenableBuilder(
-                    valueListenable: controller.listEnterprises,
-                    builder: (context, enterprises, child) {
-                      return SizedBox(
-                        height: 80,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: enterprises.length,
-                          itemBuilder: (context, index) {
-                            final data = enterprises[index];
-                            return CardEnterpriseClub(
-                              data: data,
-                              onPressed: () {
-                                showDetail(context, data);
-                              },
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 20),
-                  ValueListenableBuilder(
-                    valueListenable: controller.selectedCategory,
-                    builder: (context, selected, child) {
-                      return ValueListenableBuilder(
-                        valueListenable: controller.categoriesFilter,
-                        builder: (context, categories, child) {
-                          return FilterSearch(
-                            listItems: [
-                              FilterItem(label: 'Todos', value: 'all'),
-                              ...categories,
-                            ],
-                            onPress: (category) {
-                              controller.selectedCategory.value = category;
-                              controller.filterByCategory();
-                            },
-                            selectedValue: selected,
-                          );
-                        },
-                      );
-                    },
-                  ),
-                  SizedBox(height: 20),
-                  Divider(height: 0, color: AppColor.neutral2),
-                  controller.isLoading.value
-                      ? Padding(
-                          padding: EdgeInsets.symmetric(vertical: 200),
-                          child: ProgressAppComponent(),
-                        )
-                      : Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: ValueListenableBuilder(
-                              valueListenable: controller.listEnterprises,
-                              builder:
-                                  (
-                                    context,
-                                    List<EnterpriseClubModel> list,
-                                    child,
-                                  ) {
-                                    if (list.isNotEmpty) {
-                                      return ListView.builder(
-                                        itemCount: list.length,
-                                        itemBuilder: (context, index) {
-                                          final data = list[index];
-                                          return CardItemClub(
-                                            data: data,
-                                            onPressed: () {
-                                              showDetail(context, data);
-                                            },
-                                          );
-                                        },
-                                      );
-                                    } else {
-                                      return const Center(
-                                        child: Text("Nenhum encontrado."),
-                                      );
-                                    }
-                                  },
-                            ),
-                          ),
-                        ),
-                ],
-              );
-            }),
+    return Scaffold(
+      appBar: AppBar(
+        bottom: PreferredSize(
+          preferredSize: const Size(double.infinity, 0),
+          child: ToolbarAppComponent(
+            onPressedMenu: () {},
+            onPressedBack: () => Navigator.pop(context),
+            showMenu: false,
+            title: "Meu Uni Clube",
           ),
         ),
-      );
-    });
-  }
+      ),
+      body: SafeArea(
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            return Center(child: ProgressAppComponent());
+          }
 
-  void showDetail(BuildContext context, EnterpriseClubModel data) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => DetailItemClub(data: data)),
+          final bytes = controller.pdfBytes.value;
+          if (controller.isUnavailable.value || bytes == null) {
+            return _UnavailableState(onRetry: controller.loadDataClub);
+          }
+
+          return SfPdfViewer.memory(bytes);
+        }),
+      ),
+    );
+  }
+}
+
+class _UnavailableState extends StatelessWidget {
+  const _UnavailableState({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.card_giftcard_outlined,
+              size: 56,
+              color: AppColor.pantone348C,
+            ),
+            const SizedBox(height: 16),
+            TextAppComponent(
+              value: 'Catálogo indisponível no momento',
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColor.pantone7722C,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            TextAppComponent(
+              value:
+                  'Não foi possível carregar os benefícios do Uni Clube. '
+                  'Tente novamente em instantes.',
+              color: AppColor.neutral1,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: ButtonAppComponent(
+                label: 'Tentar novamente',
+                color: AppColor.pantone382C,
+                textColor: AppColor.secondary,
+                onPressed: onRetry,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -30,7 +30,6 @@ class RankingController extends GetxController
   final RxList<PositionRankingSectorModel> rankingSector =
       <PositionRankingSectorModel>[].obs;
 
-  // Paginação por rolagem infinita (mesma ideia da tela de feed).
   static const int _pageSize = 20;
 
   int _individualPage = 0;
@@ -142,7 +141,6 @@ class RankingController extends GetxController
     }
   }
 
-  /// `true` quando a resposta paginada (`PageResponse`) já é a última página.
   bool _isLastPage(dynamic body) {
     final number = (body is Map ? body['number'] : null) ?? 0;
     final totalPages = (body is Map ? body['totalPages'] : null) ?? 0;
@@ -200,8 +198,6 @@ class RankingController extends GetxController
           errorMessageLoadColaborators.value = null;
         },
         (error) {
-          // Falha ao paginar não descarta a lista já carregada; só a primeira
-          // página troca a tela pela mensagem de erro.
           if (isFirstPage) errorMessageLoadColaborators.value = error;
         },
       );
@@ -217,8 +213,6 @@ class RankingController extends GetxController
     }
   }
 
-  /// Carrega a próxima página do ranking individual. Ignorado na última página
-  /// ou quando já há uma requisição em andamento.
   Future<void> loadMoreRankingCollaborators() async {
     if (_individualIsLast || loadingMoreIndividual.value) return;
     await loadRankingCollaborators(page: _individualPage + 1);
@@ -278,7 +272,6 @@ class RankingController extends GetxController
     }
   }
 
-  /// Carrega a próxima página do ranking setorial.
   Future<void> loadMoreRankingSectors() async {
     if (_sectorIsLast || loadingMoreSectors.value) return;
     await loadRankingSectors(page: _sectorPage + 1);

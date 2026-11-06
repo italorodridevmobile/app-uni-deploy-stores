@@ -67,7 +67,9 @@ class PointsController extends GetxController {
         (message) async {
           if (res.body['content'] != null) {
             paginationHistoricPoints.value = PaginationModel.fromJson(res.body);
-            _isLastPoints = paginationHistoricPoints.value?.last ?? true;
+            final number = res.body['number'] ?? page;
+            final totalPages = res.body['totalPages'] ?? 0;
+            _isLastPoints = (number + 1) >= totalPages;
             _currentPointsPage = page;
 
             final novos = (res.body['content'] as List)
@@ -93,8 +95,6 @@ class PointsController extends GetxController {
     }
   }
 
-  /// Carrega a próxima página do histórico de pontos. Ignorado quando já está
-  /// na última página ou quando há uma requisição em andamento.
   Future<void> loadMoreHistoricPoints() async {
     if (_isLastPoints || isLoadingMorePointsEvent.value) return;
     await getHistoricPoints(

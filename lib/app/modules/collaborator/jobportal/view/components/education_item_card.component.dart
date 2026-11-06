@@ -8,14 +8,15 @@ import '../../../../utils/extensions/date_time_extensions.dart';
 
 class EducationItemCardComponent extends StatelessWidget {
   final EducationModel data;
-  final VoidCallback onEdit;
-  final VoidCallback onRemove;
+
+  final VoidCallback? onEdit;
+  final VoidCallback? onRemove;
 
   const EducationItemCardComponent({
     super.key,
     required this.data,
-    required this.onEdit,
-    required this.onRemove,
+    this.onEdit,
+    this.onRemove,
   });
 
   String _period() {
@@ -59,14 +60,16 @@ class EducationItemCardComponent extends StatelessWidget {
                   ],
                 ),
               ),
-              IconButton(
-                onPressed: onEdit,
-                icon: Icon(Icons.edit_outlined, color: AppColor.pantone348C, size: 20),
-              ),
-              IconButton(
-                onPressed: onRemove,
-                icon: Icon(Icons.delete_outline, color: AppColor.danger, size: 20),
-              ),
+              if (onEdit != null)
+                IconButton(
+                  onPressed: onEdit,
+                  icon: Icon(Icons.edit_outlined, color: AppColor.pantone348C, size: 20),
+                ),
+              if (onRemove != null)
+                IconButton(
+                  onPressed: onRemove,
+                  icon: Icon(Icons.delete_outline, color: AppColor.danger, size: 20),
+                ),
             ],
           ),
           TextAppComponent(value: _period(), fontSize: 12, color: AppColor.neutral1),

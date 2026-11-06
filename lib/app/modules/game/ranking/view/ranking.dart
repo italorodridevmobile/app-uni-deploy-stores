@@ -17,6 +17,7 @@ import '../../../utils/components/toolbars/toolbar_app.component.dart';
 import '../controller/ranking.controller.dart';
 import 'components/card_ranking_individual.dart';
 import 'components/card_ranking_setorial.dart';
+import 'components/collaborator_points.sheet.dart';
 
 class RankingPage extends GetView<RankingController> {
   final ConfigService configService = Get.find<ConfigService>();
@@ -215,13 +216,22 @@ class RankingPage extends GetView<RankingController> {
                                     child: ValueListenableBuilder(
                                       valueListenable: isVisibleLevelEvent,
                                       builder: (context, isVisibleLevel, child) {
-                                        return CardRankingIndividual(
-                                          position: positionEntity.position,
-                                          score: positionEntity.score,
-                                          name: positionEntity.name,
-                                          sector: positionEntity.sector,
-                                          photo: positionEntity.photo,
-                                          isVisibleLevel: isVisibleLevel,
+                                        return InkWell(
+                                          borderRadius: BorderRadius.circular(12),
+                                          onTap: positionEntity.userId == null
+                                              ? null
+                                              : () => CollaboratorPointsSheet.show(
+                                                    context,
+                                                    collaborator: positionEntity,
+                                                  ),
+                                          child: CardRankingIndividual(
+                                            position: positionEntity.position,
+                                            score: positionEntity.score,
+                                            name: positionEntity.name,
+                                            sector: positionEntity.sector,
+                                            photo: positionEntity.photo,
+                                            isVisibleLevel: isVisibleLevel,
+                                          ),
                                         );
                                       },
                                     ),

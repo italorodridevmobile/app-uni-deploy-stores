@@ -69,7 +69,7 @@ class _ToolbarPostComponentState extends State<ToolbarDetailPostComponent>
       builder: (context, _) {
         return Stack(
           children: [
-            Container(height: 330, color: Colors.white), // altura total da área
+            Container(height: 330, color: Colors.white),
             Stack(
               children: [
                 FutureBuilder(

@@ -49,8 +49,6 @@ class _CarrouselImageAppComponentState
   late PageController _controller;
   bool _ownsController = false;
 
-  // Página inicial alta para haver espaço de scroll em ambos os sentidos.
-  // É alinhada ao tamanho da lista para que o índice real comece em 0.
   static const int _anchor = 100000;
 
   int get _length => widget.imageUrls.length;
@@ -73,9 +71,6 @@ class _CarrouselImageAppComponentState
 
     activeIndex = _realIndex(_controller.initialPage);
 
-    // Um controller externo normalmente começa na página 0 (parede do
-    // PageView). Reposiciona para o meio da faixa virtual para permitir
-    // arrastar "para trás" já a partir da primeira imagem.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _length <= 1 || !_controller.hasClients) return;
       final page = _controller.page ?? _controller.initialPage.toDouble();
@@ -104,8 +99,6 @@ class _CarrouselImageAppComponentState
     return index % _length;
   }
 
-  // Recentraliza silenciosamente quando o scroll se aproxima da página 0,
-  // mantendo a mesma imagem visível, para que nunca se atinja a parede.
   void _recenterIfNeeded(int page, int realIndex) {
     if (_length <= 1 || page >= _length * 2) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
