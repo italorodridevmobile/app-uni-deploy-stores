@@ -41,6 +41,8 @@ const CARTILHA_INTEGRACAO =
     'https://intranet.unimedjp.com.br/arquivos/rh/cartilha-integracao.pdf';
 const CARTILHA_LGPD =
     'https://intranet.unimedjp.com.br/arquivos/pdf/cartilha-lgpd.pdf';
+const TERMOS_USO_PRIVACIDADE =
+    'https://termo-uso-colabora.unimedjp.com.br/termos-colaborajp';
 
 const GUIA_GESTORES_BOAS_VINDAS =
     'https://intranet.unimedjp.com.br/arquivos/rh/guia-boas-vindas.pdf';

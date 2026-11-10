@@ -44,7 +44,7 @@ class _IntroSlideMentalMedModalState extends State<IntroSlideMentalMedModal> {
       logo: "logo_mentalmed.png",
       title: "Acolhimento e Escuta Psicológica",
       description:
-          "Espaço seguro de acolhimento e escuta psicológica, promovendo saúde mental, equilíbrio emocional e bem-estar no cotidiano.",
+          "Espaço seguro de acolhimento e escuta psicológica, promovendo saúde mental, equilíbrio emocional e bem-estar no cotidiano, com total sigilo.",
     ),
     ItemData(
       color: AppColor.success.shade100,

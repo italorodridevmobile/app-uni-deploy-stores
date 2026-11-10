@@ -132,7 +132,11 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
       case null:
         return 'Sem conexão com o servidor. Tente novamente.';
       default:
-        return 'Não foi possível alterar a senha. Tente novamente: Erro ${res.statusCode}';
+        Get.log(
+          'ChangePasswordSheet: falha ao alterar senha (status ${res.statusCode})',
+          isError: true,
+        );
+        return 'Não foi possível alterar a senha. Tente novamente.';
     }
   }
 

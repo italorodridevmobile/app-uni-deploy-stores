@@ -315,7 +315,9 @@ class _ClassifiedDetailSheetState extends State<ClassifiedDetailSheet> {
             value:
                 'As comercializações não podem ser feitas dentro da Unimed João '
                 'Pessoa, que também não se responsabiliza por qualquer transação '
-                'realizada através deste serviço.',
+                'realizada através deste serviço. É proibido anunciar '
+                'medicamentos, produtos sujeitos à vigilância sanitária, '
+                'itens ilegais ou serviços de saúde.',
             fontSize: 11,
             color: AppColor.neutral1,
           ),

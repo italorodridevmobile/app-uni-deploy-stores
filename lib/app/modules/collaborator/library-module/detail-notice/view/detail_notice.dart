@@ -1,6 +1,5 @@
-
-
 import 'dart:io';
+import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -22,9 +21,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
       body: SafeArea(
         child: Obx(() {
           if (controller.isLoading.value) {
-            return Center(
-              child: ProgressAppComponent(),
-            );
+            return Center(child: ProgressAppComponent());
           }
 
           if (controller.errorMessage.value != null) {
@@ -35,7 +32,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                 showButtonBack: true,
                 tryAgainFunction: () {
                   controller.loadNotice();
-                }
+                },
               ),
             );
           }
@@ -66,9 +63,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                                 width: double.infinity,
                                 child: Padding(
                                   padding: const EdgeInsets.only(top: 100),
-                                  child: Center(
-                                    child: ProgressAppComponent(),
-                                  ),
+                                  child: Center(child: ProgressAppComponent()),
                                 ),
                               );
                             },
@@ -115,7 +110,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                               Icons.arrow_back_ios,
                               color: Colors.white,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -127,15 +122,15 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           constraints: BoxConstraints(
-                            maxWidth: Get.width * 0.8
+                            maxWidth: Get.width * 0.8,
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.pantone348C,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(24),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(24)),
                             image: DecorationImage(
-                              image: AssetImage("assets/images/background_card_checkin_rewards.png"),
+                              image: AssetImage(
+                                "assets/images/background_card_checkin_rewards.png",
+                              ),
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -154,9 +149,10 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                 ),
                 SizedBox(height: 70),
                 Divider(height: 1, color: AppColor.neutral2),
+
                 Padding(
                   padding: EdgeInsetsGeometry.all(10),
-                  child: Html (
+                  child: Html(
                     data: controller.noticeFull.value!.text,
                     extensions: [],
                     onLinkTap: (url, attributes, element) async {
@@ -172,10 +168,32 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                     },
                   ),
                 ),
+                Padding(
+                  padding: EdgeInsetsGeometry.only(
+                    left: 16,
+                    right: 16,
+                    top: 8,
+                    bottom: 8,
+                  ),
+                  child: Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppColor.highlight4.withAlpha(60),
+                      border: Border.all(color: AppColor.pantone7722C),
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
+                    child: TextAppComponent(
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.pantone7722C,
+                      value:
+                          'Fonte: Todas as postagens de notícias e galerias de fotos estão integradas ao portal de intranet da Unimed João Pessoa e são publicadas pelo Departamento de Comunicação Interna.',
+                    ),
+                  ),
+                ),
               ],
             ),
           );
-        })
+        }),
       ),
     );
   }

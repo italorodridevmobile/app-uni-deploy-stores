@@ -1,5 +1,3 @@
-
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
@@ -11,6 +9,7 @@ import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 import '../../../../utils/components/alerts/error_screen.dart';
 import '../../../../utils/components/progress_app.component.dart';
+import '../../../../utils/components/text_app.component.dart';
 import '../controller/detail_gallery.controller.dart';
 
 class DetailGalleryPage extends GetView<DetailGalleryController> {
@@ -22,9 +21,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
       body: SafeArea(
         child: Obx(() {
           if (controller.isLoading.value) {
-            return Center(
-              child: ProgressAppComponent(),
-            );
+            return Center(child: ProgressAppComponent());
           }
 
           if (controller.errorMessage.value != null) {
@@ -35,7 +32,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                 showButtonBack: true,
                 tryAgainFunction: () {
                   controller.loadGallery();
-                }
+                },
               ),
             );
           }
@@ -65,9 +62,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                                 width: double.infinity,
                                 child: Padding(
                                   padding: const EdgeInsets.only(top: 100),
-                                  child: Center(
-                                    child: ProgressAppComponent(),
-                                  ),
+                                  child: Center(child: ProgressAppComponent()),
                                 ),
                               );
                             },
@@ -114,7 +109,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                               Icons.arrow_back_ios,
                               color: Colors.white,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -126,15 +121,15 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           constraints: BoxConstraints(
-                            maxWidth: Get.width * 0.8
+                            maxWidth: Get.width * 0.8,
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.pantone348C,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(24),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(24)),
                             image: DecorationImage(
-                              image: AssetImage("assets/images/background_card_checkin_rewards.png"),
+                              image: AssetImage(
+                                "assets/images/background_card_checkin_rewards.png",
+                              ),
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -162,12 +157,11 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                       itemCount: controller.galleryFull.value!.photos.length,
                       itemBuilder: (context, index) {
                         final id = controller.galleryFull.value!.id;
-                        final photo = controller.galleryFull.value!.photos[index];
+                        final photo =
+                            controller.galleryFull.value!.photos[index];
                         return Row(
                           children: [
-                            SizedBox(
-                              width: index == 0 ? 18 : 12,
-                            ),
+                            SizedBox(width: index == 0 ? 18 : 12),
                             InkWell(
                               onTap: () {
                                 Get.dialog(
@@ -178,8 +172,12 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                                         minScale: 0.5,
                                         maxScale: 4,
                                         child: SizedBox(
-                                          width: MediaQuery.of(context).size.width,
-                                          height: MediaQuery.of(context).size.height,
+                                          width: MediaQuery.of(
+                                            context,
+                                          ).size.width,
+                                          height: MediaQuery.of(
+                                            context,
+                                          ).size.height,
                                           child: Center(
                                             child: Image.network(
                                               'https://intranet.unimedjp.com.br/arquivos/galeria/$id/${photo.photo}',
@@ -192,34 +190,41 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                                       Container(
                                         color: Colors.black.withAlpha(70),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
                                           children: [
                                             Padding(
-                                              padding: const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: IconButton(
-                                                icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                                                icon: const Icon(
+                                                  Icons.close,
+                                                  color: Colors.white,
+                                                  size: 30,
+                                                ),
                                                 onPressed: () => Get.back(),
                                               ),
                                             ),
                                           ],
                                         ),
-                                      )
+                                      ),
                                     ],
                                   ),
                                   barrierDismissible: true,
-                                  barrierColor: Colors.black.withAlpha(200)
+                                  barrierColor: Colors.black.withAlpha(200),
                                 );
                               },
                               child: ClipRRect(
                                 borderRadius: BorderRadiusGeometry.circular(16),
                                 child: Image.network(
-                                  'https://intranet.unimedjp.com.br/arquivos/galeria/$id/${photo.photo}'
+                                  'https://intranet.unimedjp.com.br/arquivos/galeria/$id/${photo.photo}',
                                 ),
                               ),
                             ),
-                            if (index == controller.galleryFull.value!.photos.length - 1) SizedBox(
-                              width: 18,
-                            )
+                            if (index ==
+                                controller.galleryFull.value!.photos.length - 1)
+                              SizedBox(width: 18),
                           ],
                         );
                       },
@@ -228,7 +233,7 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                 ),
                 Padding(
                   padding: EdgeInsetsGeometry.all(10),
-                  child: Html (
+                  child: Html(
                     data: controller.galleryFull.value!.text,
                     extensions: [],
                     onLinkTap: (url, attributes, element) async {
@@ -244,10 +249,32 @@ class DetailGalleryPage extends GetView<DetailGalleryController> {
                     },
                   ),
                 ),
+                Padding(
+                  padding: EdgeInsetsGeometry.only(
+                    left: 16,
+                    right: 16,
+                    top: 8,
+                    bottom: 8,
+                  ),
+                  child: Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppColor.highlight4.withAlpha(60),
+                      border: Border.all(color: AppColor.pantone7722C),
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
+                    child: TextAppComponent(
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.pantone7722C,
+                      value:
+                          'Fonte: Todas as postagens de notícias e galerias de fotos estão integradas ao portal de intranet da Unimed João Pessoa e são publicadas pelo Departamento de Comunicação Interna.',
+                    ),
+                  ),
+                ),
               ],
             ),
           );
-        })
+        }),
       ),
     );
   }

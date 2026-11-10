@@ -26,6 +26,10 @@ import '../modules/collaborator/classifieds/view/classifieds.dart';
 import '../modules/collaborator/food_donations/bindings/food_donations.bind.dart';
 import '../modules/collaborator/food_donations/view/donate.dart';
 import '../modules/collaborator/food_donations/view/food_donations.dart';
+import '../modules/collaborator/quiz_game/bindings/quiz_game.bind.dart';
+import '../modules/collaborator/quiz_game/view/quiz_courses.dart';
+import '../modules/collaborator/quiz_game/view/quiz_path.dart';
+import '../modules/collaborator/quiz_game/view/quiz_play.dart';
 import '../modules/collaborator/club/bindings/club.bind.dart';
 import '../modules/collaborator/club/view/club.dart';
 import '../modules/collaborator/exams/bind/exams.bind.dart';
@@ -538,6 +542,27 @@ class AppPages {
       transition: animation,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: DonateBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME,
+      page: () => const QuizCoursesPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizCoursesBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME_PATH,
+      page: () => const QuizPathPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizPathBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.QUIZ_GAME_PLAY,
+      page: () => const QuizPlayPage(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: QuizPlayBinding(),
     ),
     GetPage(
       name: RoutesApp.CENTRAL_DOWNLOADS,

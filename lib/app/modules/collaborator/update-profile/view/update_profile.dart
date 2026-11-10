@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
 import '../../../../data/models/collaborator/profile.model.dart';
+import '../../../../data/urls/urls.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../../services/config.service.dart';
 import '../../../../services/profile.service.dart';
@@ -84,7 +86,27 @@ class UpdateProfilePage extends GetView<UpdateProfileController> {
                               'Atualize seus dados direto pelo app para manter seu cadastro atualizado sem necessidade de ir até o RH presencial.',
                         ),
                       ),
-                      SizedBox(height: 30),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: TextAppComponent(
+                          fontSize: 12,
+                          textAlign: TextAlign.center,
+                          fontFamily: AppFont.UnimedSans,
+                          color: AppColor.neutral1,
+                          value:
+                              'Seus dados e documentos serão usados exclusivamente pelo RH para atualizar seu cadastro funcional, conforme nossa Política de Privacidade.',
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () =>
+                            launchUrl(Uri.parse(TERMOS_USO_PRIVACIDADE)),
+                        child: TextAppComponent(
+                          value: 'Ver Termos de Uso e Privacidade',
+                          fontSize: 12,
+                          color: AppColor.primary,
+                        ),
+                      ),
+                      SizedBox(height: 20),
                       ValueListenableBuilder(
                         valueListenable: profileService.dataProfile,
                         builder: (context, data, child) {

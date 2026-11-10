@@ -82,6 +82,14 @@ class _UpdatePhotoState extends State<UpdatePhoto> {
                     color: AppColor.pantone348C,
                   ),
                 ),
+                const SizedBox(height: 8),
+                TextAppComponent(
+                  value:
+                      'A detecção do rosto é feita apenas no seu aparelho, para ajudar no enquadramento. A foto enviada será usada no seu cadastro funcional.',
+                  textAlign: TextAlign.center,
+                  fontSize: 12,
+                  color: AppColor.neutral1,
+                ),
                 const SizedBox(height: 50),
                 _buildSubmitSection(),
                 Obx(() {
@@ -180,7 +188,7 @@ class _UpdatePhotoState extends State<UpdatePhoto> {
             child: ButtonAppComponent(
               label: file != null
                   ? 'Capturar foto novamente'
-                  : 'Iniciar reconhecimento facial',
+                  : 'Iniciar captura da foto',
               color: AppColor.pantone348C,
               textColor: Colors.white,
               borderRadius: 100,
@@ -238,7 +246,7 @@ class _UpdatePhotoState extends State<UpdatePhoto> {
       context,
       imageUrl: 'assets/images/photo_example.jpg',
       titleText: 'Foto de Exemplo',
-      contentText: 'A foto deve ser profissional, sem selfies nem o uso de acessórios como boné ou óculos escuros. A imagem deve ser feita com a pessoa em pé, diante de uma parede branca, em um ambiente bem iluminado. Não são permitidas fotos sem camisa, deitado ou em selfies com outras pessoas.',
+      contentText: 'A foto deve ter aparência profissional: rosto centralizado, de frente, diante de uma parede clara e em ambiente bem iluminado. Não use boné ou óculos escuros (acessórios de uso religioso são permitidos). Não são aceitas fotos sem camisa, deitado ou com outras pessoas.',
       colorTitle: AppColor.pantone348C,
       colorText: AppColor.neutral1,
       fontSizeTitle: 18,

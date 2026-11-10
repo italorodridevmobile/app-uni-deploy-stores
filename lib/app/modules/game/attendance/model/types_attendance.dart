@@ -36,11 +36,11 @@ enum StatusRoutineUser {
   String toStringPT() {
     switch (this) {
       case StatusRoutineUser.constant:
-        return "Presença";
+        return "2 check-ins";
       case StatusRoutineUser.delayed:
-        return "Atraso";
+        return "1 check-in";
       case StatusRoutineUser.absent:
-        return "Falta";
+        return "Nenhum check-in";
       case StatusRoutineUser.nd:
         return "ND";
     }

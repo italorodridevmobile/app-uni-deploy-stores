@@ -25,7 +25,7 @@ class ShareYourIdeaPage extends GetView<ShareIdeaController> {
           preferredSize: Size(double.infinity, 0),
           child: ToolbarAppComponent(
             onPressedMenu: () {},
-            title: "Inovação & você",
+            title: "Compartilhe sua ideia",
           ),
         ),
       ),
@@ -141,13 +141,12 @@ class ShareYourIdeaPage extends GetView<ShareIdeaController> {
   }
 
   Widget buildLoading(int isLoading) {
-    
     int maxLength = 1000;
     late Widget widgetBody;
     switch (isLoading) {
       case 0:
         widgetBody = ValueListenableBuilder(
-          valueListenable: controller. counterTextEvent,
+          valueListenable: controller.counterTextEvent,
           builder: (context, int value, child) {
             return InputTextAppComponent(
               textEditingController: controller.editTextOpinionCtrl,

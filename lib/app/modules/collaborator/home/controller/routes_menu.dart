@@ -66,7 +66,7 @@ class RoutesMenu {
     ),
     CardModel(
       icon: Icons.lightbulb_outline,
-      title: 'Inovação & Você',
+      title: 'Compartilhe sua ideia',
       subtitle: 'Compartilhe suas ideias e sugestões.',
       router: RoutesApp.COMPARTILHE_SUA_IDEIA,
       type: TypeHomeEnum.ROUTER,

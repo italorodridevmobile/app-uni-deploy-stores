@@ -10,26 +10,26 @@ class CardStatusAchivement extends StatelessWidget {
   getTitleStatusRoutineUser() {
     switch (statusRoutineUser) {
       case StatusRoutineUser.constant:
-        return "Parabéns por manter uma rotina positiva!";
+        return "Parabéns! Você está mantendo uma ótima rotina!";
       case StatusRoutineUser.delayed:
-        return "Alguns check-ins estão atrasados.";
+        return "Atenção! Você tem check-ins pendentes.";
       case StatusRoutineUser.absent:
-        return "Percebemos alguns atrasos.";
+        return "Você deixou de realizar alguns check-ins de saída, o que impactou sua pontuação.";
       case StatusRoutineUser.nd:
-        return "ND";
+        return "Status não disponível";
     }
   }
 
   getDescriptionStatusRoutineUser() {
     switch (statusRoutineUser) {
       case StatusRoutineUser.constant:
-        return "Sua presença constante mostra compromisso e responsabilidade no trabalho.";
+        return "Manter essa constância é uma ótima forma de acompanhar seu bem-estar e entender melhor como você se sente.";
       case StatusRoutineUser.delayed:
-        return "Organizar seus horários pode ajudar a manter seu bem-estar em dia.";
+        return "Que tal reservar um momento para registrar como você está se sentindo? Seu bem-estar merece atenção.";
       case StatusRoutineUser.absent:
-        return "Organizar seus horários pode ajudar a começar o dia com mais tranquilidade.";
+        return "Sentimos sua falta! Retome seus check-ins quando puder. É importante reservar um momento para cuidar de você.";
       case StatusRoutineUser.nd:
-        return "ND";
+        return "Informações indisponíveis no momento.";
     }
   }
 

@@ -11,6 +11,7 @@ import '../../../../data/models/collaborator/vaccine.model.dart';
 import '../../../../data/repository/collaborator/vaccines.repository.dart';
 import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../services/calendar.service.dart';
+import '../../../utils/components/alerts/calendar_privacy_notice.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../../../utils/extensions/date_time_extensions.dart';
 
@@ -61,7 +62,7 @@ class VacinnesController extends GetxController {
   }
 
   scheduleDoseCalendar(VaccineModel data) async {
-    await addMyCalendar(data);
+    await showCalendarPrivacyNotice(onConfirm: () => addMyCalendar(data));
   }
 
   addMyCalendar(VaccineModel data) {
@@ -119,12 +120,18 @@ class VacinnesController extends GetxController {
         });
   }
 
+  // Sem nome da vacina/dose: a agenda do aparelho pode sincronizar com outras
+  // contas. A data da próxima dose mantém o título único por lembrete.
   String getTitle(VaccineModel data) {
-    return 'Lembrete de vacinação ${data.dose != null ? '${data.name} - ${data.dose}º Dose' : data.name} - ${data.dtApplication.formatDatePT()}';
+    final nextDose = DateTimeExtensions.formatDate(
+      data.getNextDoseDate().toString(),
+      'dd/MM/yyyy',
+    );
+    return 'Lembrete – Medicina Ocupacional - $nextDose';
   }
 
   String getDescription(VaccineModel data) {
-    return '${data.dose != null ? '${data.name} - ${data.dose}º Dose' : data.name} - ${data.dtApplication.formatDatePT()}';
+    return 'Em caso de dúvidas, entre em contato com a Medicina Ocupacional, ramal 8629.';
   }
 
   showInfoCardVaccines() async {
@@ -133,7 +140,8 @@ class VacinnesController extends GetxController {
       imageUrl: '',
       titleText: 'Deseja enviar seu cartão de vacinação?',
       contentText:
-          'Mantenha seu cartão de vacinação atualizado. Envie uma foto do seu cartão pelo nosso WhatsApp e nossa equipe irá realizar a atualização.',
+          'Mantenha seu cartão de vacinação atualizado. Envie uma foto do seu cartão pelo nosso WhatsApp e nossa equipe irá realizar a atualização.\n\n'
+          'A foto do seu cartão será usada exclusivamente pela equipe do SSO para atualizar seu histórico vacinal, conforme nossos Termos de Uso e Privacidade (disponíveis no menu do app).',
       confirmText: 'Enviar pelo WhatsApp',
       colorPrimary: AppColor.pantone348C,
       colorText: AppColor.pantone7722C,

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="89" viewBox="0 0 102 89">
+  <g id="box_acertos" transform="translate(-286 -678)">
+    <g id="Grupo_107" data-name="Grupo 107">
+      <rect id="Retângulo_32" data-name="Retângulo 32" width="102" height="89" rx="16" transform="translate(286 678)" fill="#8bc500"/>
+      <rect id="Retângulo_33" data-name="Retângulo 33" width="96" height="62" rx="16" transform="translate(289 681)" fill="#fff"/>
+    </g>
+    <path id="Icon_awesome-check-double" data-name="Icon awesome-check-double" d="M22.64,7.836,20.865,6.061a1.072,1.072,0,0,0-1.52,0L8.607,16.8l-4.995-5a1.072,1.072,0,0,0-1.52,0L.313,13.58a1.077,1.077,0,0,0,0,1.524l7.532,7.537a1.072,1.072,0,0,0,1.52,0L22.636,9.361A1.081,1.081,0,0,0,22.64,7.836ZM8.1,12.589a.712.712,0,0,0,1.013,0l9.326-9.334a.72.72,0,0,0,0-1.013L16.413.21A.712.712,0,0,0,15.4.21L8.607,7,6.123,4.514a.712.712,0,0,0-1.013,0L3.079,6.545a.72.72,0,0,0,0,1.013Z" transform="translate(303.002 702.651)" fill="#8bc500"/>
+    <text id="Acertou" transform="translate(338 759)" fill="#fff" font-size="12" font-family="Poppins-SemiBold, Poppins" font-weight="600"><tspan x="-24.156" y="0">Acertou</tspan></text>
+  </g>
+</svg>

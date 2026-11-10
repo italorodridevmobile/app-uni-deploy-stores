@@ -43,35 +43,23 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 
-	<key>NSAppleMusicUsageDescription</key>
-	<string>Este aplicativo pode acessar recursos de mídia utilizados por bibliotecas de terceiros.</string>
-
 	<key>NSCameraUsageDescription</key>
-	<string>Este aplicativo precisa acessar a câmera para capturar sua foto durante a atualização cadastral.</string>
+	<string>Usamos a câmera para tirar sua foto cadastral e fotos de anúncios, digitalizar documentos e ler códigos de barras.</string>
 
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Este aplicativo pode acessar o microfone durante a gravação de vídeos.</string>
-
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Este aplicativo pode solicitar sua localização quando necessário para funcionalidades específicas.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Usamos o Face ID para você entrar no app com segurança, sem digitar a senha.</string>
 
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Este aplicativo precisa acessar sua galeria para selecionar e enviar uma foto.</string>
 
-	<key>NSUserNotificationUsageDescription</key>
-	<string>Este aplicativo envia notificações para avisos, lembretes e novidades.</string>
-
 	<key>NSCalendarsUsageDescription</key>
-	<string>Este aplicativo acessa o calendário para criar ou visualizar eventos.</string>
+	<string>Usamos sua agenda para adicionar lembretes de exames, vacinas e eventos e mostrar os eventos da agenda Colabora no app.</string>
 
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Este aplicativo precisa de acesso completo ao calendário para gerenciar eventos.</string>
+	<string>Usamos sua agenda para adicionar lembretes de exames, vacinas e eventos e mostrar os eventos da agenda Colabora no app.</string>
 
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>Este aplicativo adiciona eventos ao seu calendário.</string>
-
-	<key>NSContactsUsageDescription</key>
-	<string>Este aplicativo pode acessar seus contatos para selecionar participantes.</string>
+	<string>Usamos sua agenda para adicionar lembretes de exames, vacinas e eventos.</string>
 
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>

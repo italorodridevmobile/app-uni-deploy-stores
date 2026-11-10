@@ -61,7 +61,7 @@ class RankingPage extends GetView<RankingController> {
                   ),
                 );
               }
-              
+
               if (controller.loadingSectorsList.value ||
                   controller.listSetors.isEmpty) {
                 return Padding(
@@ -164,7 +164,15 @@ class RankingPage extends GetView<RankingController> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 12),
+                    TextAppComponent(
+                      value:
+                          'Sua pontuação e seu histórico de pontos ficam visíveis para os demais colaboradores por transparência.',
+                      fontSize: 12,
+                      color: AppColor.neutral1,
+                      fontFamily: AppFont.UnimedSans,
+                    ),
+                    const SizedBox(height: 12),
                     Expanded(
                       child: RefreshIndicator(
                         color: AppColor.primary,
@@ -182,8 +190,11 @@ class RankingPage extends GetView<RankingController> {
                           },
                           child: ListView.builder(
                             physics: const AlwaysScrollableScrollPhysics(),
-                            itemCount: controller.rankingIndividual.length +
-                                (controller.loadingMoreIndividual.value ? 1 : 0),
+                            itemCount:
+                                controller.rankingIndividual.length +
+                                (controller.loadingMoreIndividual.value
+                                    ? 1
+                                    : 0),
                             itemBuilder: (context, index) {
                               if (index >=
                                   controller.rankingIndividual.length) {
@@ -206,10 +217,11 @@ class RankingPage extends GetView<RankingController> {
                                     animation: controller.animation,
                                     builder: (context, child) {
                                       return Opacity(
-                                        opacity: controller.computeTimeAnimation(
-                                          index,
-                                          controller.animation.value,
-                                        ),
+                                        opacity: controller
+                                            .computeTimeAnimation(
+                                              index,
+                                              controller.animation.value,
+                                            ),
                                         child: child,
                                       );
                                     },
@@ -217,13 +229,17 @@ class RankingPage extends GetView<RankingController> {
                                       valueListenable: isVisibleLevelEvent,
                                       builder: (context, isVisibleLevel, child) {
                                         return InkWell(
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                           onTap: positionEntity.userId == null
                                               ? null
-                                              : () => CollaboratorPointsSheet.show(
-                                                    context,
-                                                    collaborator: positionEntity,
-                                                  ),
+                                              : () =>
+                                                    CollaboratorPointsSheet.show(
+                                                      context,
+                                                      collaborator:
+                                                          positionEntity,
+                                                    ),
                                           child: CardRankingIndividual(
                                             position: positionEntity.position,
                                             score: positionEntity.score,
@@ -291,7 +307,8 @@ class RankingPage extends GetView<RankingController> {
                     },
                     child: ListView.builder(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      itemCount: controller.rankingSector.length +
+                      itemCount:
+                          controller.rankingSector.length +
                           (controller.loadingMoreSectors.value ? 1 : 0),
                       itemBuilder: (context, index) {
                         if (index >= controller.rankingSector.length) {

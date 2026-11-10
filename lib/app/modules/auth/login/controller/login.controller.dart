@@ -140,12 +140,13 @@ class LoginController extends GetxController
       errorEvent.value = 'Aplicativo em manutenção, volte mais tarde.';
     } else {
       setLoading(false);
-      if (res.statusCode == null) {
-        errorEvent.value = 'Algo saiu errado, tente novamente: Erro 2254';
-      } else {
-        errorEvent.value =
-            'Algo saiu errado, tente novamente: Erro ${res.statusCode}';
-      }
+      Get.log(
+        'LoginController: falha no login (status ${res.statusCode ?? 'sem resposta'})',
+        isError: true,
+      );
+      errorEvent.value = res.statusCode == null
+          ? 'Não foi possível conectar. Verifique sua internet e tente novamente.'
+          : 'Algo saiu errado. Tente novamente em instantes.';
     }
   }
 

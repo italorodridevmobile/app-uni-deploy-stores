@@ -29,6 +29,11 @@ import '../enums/job_type.enum.dart';
 import '../enums/language_level.enum.dart';
 
 class JobPortalController extends GetxController {
+  /// Banco de talentos da coordenação oculto até haver aviso/consentimento
+  /// ao colaborador de que o perfil e os interesses ficam visíveis à
+  /// coordenação (LGPD art. 9º). Para reativar, troque para `true`.
+  static const bool showCoordinatorTalents = false;
+
   final JobPortalRepository repo = JobPortalRepository();
 
   ProfileService get profileService => Get.find<ProfileService>();
@@ -1227,7 +1232,8 @@ class JobPortalController extends GetxController {
     }, (error) {});
   }
 
-  bool get isCoordinator => coordinatorTalents.value.coordenador;
+  bool get isCoordinator =>
+      showCoordinatorTalents && coordinatorTalents.value.coordenador;
 
   String get coordinatorSector => coordinatorTalents.value.setor ?? '';
 
@@ -1287,6 +1293,7 @@ class JobPortalController extends GetxController {
   }
 
   Future<void> loadCoordinatorTalents() async {
+    if (!showCoordinatorTalents) return;
     isLoadingCoordinatorTalents.value = true;
     errorCoordinatorTalents.value = false;
     selectedCoordinatorArea.value = null;

@@ -84,7 +84,7 @@ class MentalMedPage extends GetView<MentalMedController> {
                     ),
                     TextAppComponent(
                       value:
-                          "Agendamento exclusivo com psicologia do trabalho.",
+                          "Agendamento exclusivo com psicologia do trabalho. O atendimento é sigiloso e não passa pelo seu gestor.",
                       color: AppColor.neutral1,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,

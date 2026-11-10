@@ -76,6 +76,12 @@ class ClassifiedFormPage extends GetView<ClassifiedFormController> {
               showError: false,
               maxLength: 15,
             ),
+            TextAppComponent(
+              value:
+                  'Este número ficará visível para todos os colaboradores que virem o anúncio.',
+              fontSize: 12,
+              color: AppColor.neutral1,
+            ),
             const SizedBox(height: 16),
             InputTextAppComponent(
               labelText: 'Descrição do anúncio',
@@ -174,7 +180,9 @@ class ClassifiedFormPage extends GetView<ClassifiedFormController> {
                   text:
                       'As comercializações não podem ser feitas dentro da '
                       'Unimed João Pessoa, que também não se responsabiliza '
-                      'por qualquer transação realizada através desse serviço.',
+                      'por qualquer transação realizada através desse serviço. '
+                      'É proibido anunciar medicamentos, produtos sujeitos à '
+                      'vigilância sanitária, itens ilegais ou serviços de saúde.',
                 ),
               ],
             ),
@@ -347,7 +355,10 @@ class ClassifiedFormPage extends GetView<ClassifiedFormController> {
                       'Estou ciente de que as comercializações não podem ser '
                       'feitas dentro da Unimed João Pessoa, que também não se '
                       'responsabiliza por qualquer transação realizada através '
-                      'deste serviço.',
+                      'deste serviço. Não anunciarei medicamentos, produtos '
+                      'sujeitos à vigilância sanitária, itens ilegais ou '
+                      'serviços de saúde, e estou ciente de que meu telefone '
+                      'ficará visível no anúncio.',
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: AppColor.neutral1,

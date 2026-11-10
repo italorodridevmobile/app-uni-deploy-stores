@@ -18,6 +18,8 @@ import '../../../utils/components/tab_app.component.dart';
 import '../../../utils/components/text_app.component.dart';
 import '../../mentalmed/view/intro_mentalmed.dart';
 import '../../menu/view/menu_collaborator.dart';
+import '../../quiz_game/view/components/owl_speech.component.dart';
+import '../../quiz_game/view/components/quiz_colors.dart';
 import '../controller/home_collaborator.controller.dart';
 import '../controller/routes_menu.dart';
 import 'components/list_menu_home.component.dart';
@@ -69,6 +71,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
   buildSectionMenu(BuildContext context) {
     return Column(
       children: [
+        cardGame(),
         Padding(
           padding: EdgeInsets.only(left: 30, right: 30, top: 10),
           child: AnimatedCardsListHome(
@@ -77,6 +80,86 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget cardGame() {
+    return InkWell(
+      onTap: () {
+        Get.toNamed(RoutesApp.QUIZ_GAME);
+      },
+      child: Container(
+        margin: EdgeInsets.only(left: 30, right: 30),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            colors: [QuizColors.primary, QuizColors.primaryShadow],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Row(
+          children: [
+            OwlComponent(size: 84, animation: 'medical_anim.json'),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsetsGeometry.all(4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextAppComponent(
+                      value: 'Aprenda com Quizzes',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.gamepad,
+                          color: QuizColors.gold,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: TextAppComponent(
+                            value:
+                                'Acesse nossos quizzes para aprimorar seu conhecimento.',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        TextAppComponent(
+                          value: 'Acessar',
+                          color: AppColor.pantone382C,
+                          fontSize: 18,
+                          fontFamily: AppFont.UnimedSlab,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        Padding(
+                          padding: EdgeInsetsGeometry.only(top: 2),
+                          child: Icon(
+                            Icons.arrow_forward_ios,
+                            color: AppColor.pantone382C,
+                            size: 15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -397,7 +480,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
     double lng,
   ) {
     return Container(
-      margin: EdgeInsets.only(top: 16),
+      margin: EdgeInsets.only(top: 8, bottom: 8),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 30),
         child: InkWell(
@@ -527,17 +610,9 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                   ],
                 ),
                 SizedBox(height: 8),
-
                 TextAppComponent(
                   value:
-                      "Observação: Caso precise de transporte entre as unidades, entre em contato com seu gestor para solicitar o serviço.",
-                  color: AppColor.pantone7722C,
-                  fontSize: 14,
-                  fontFamily: AppFont.UnimedSans,
-                ),
-                TextAppComponent(
-                  value:
-                      "Clique abaixo para ver a rota no mapa ou cotar sua viagem no Uber, Obs: Não solicite uber sem a permissão do seu gestor.",
+                      "Não solicite transporte sem a autorização prévia do seu gestor. A Unimed JP não se responsabiliza por deslocamentos realizados sem a devida autorização e comunicação prévia.",
                   color: AppColor.pantone7722C,
                   fontSize: 14,
                   fontFamily: AppFont.UnimedSans,
@@ -557,7 +632,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                       ),
                       ButtonAppComponent(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        label: 'Abrir rota no Uber',
+                        label: 'Ver rota no Uber',
                         onPressed: () {
                           openUber(lat: lat, lng: lng);
                         },

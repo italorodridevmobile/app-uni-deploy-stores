@@ -101,7 +101,10 @@ class PermissionsPage extends GetView<PermissionsController> {
                             SizedBox(
                               width: Get.width * maxPercentSize,
                               child: Text(
-                                "Para oferecer a melhor experiência, este aplicativo solicita acesso a alguns recursos do seu dispositivo.",
+                                "Para oferecer a melhor experiência, o app vai pedir acesso a:\n\n"
+                                "• Notificações: avisos, campanhas de vacinação e exames.\n"
+                                "• Câmera: foto cadastral, fotos de anúncios, documentos e código de barras.\n"
+                                "• Agenda: lembretes de exames, vacinas e eventos.",
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,

@@ -52,6 +52,9 @@ abstract class RoutesApp {
   static const CLASSIFIEDS_FORM = '/classifieds/form';
   static const FOOD_DONATIONS = '/food-donations';
   static const FOOD_DONATIONS_DONATE = '/food-donations/donate';
+  static const QUIZ_GAME = '/quiz-game';
+  static const QUIZ_GAME_PATH = '/quiz-game/course';
+  static const QUIZ_GAME_PLAY = '/quiz-game/play';
   static const DOAR = '/doar';
 
   static const JOBPORTAL_HOME = '/jobportal';

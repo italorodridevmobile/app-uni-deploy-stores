@@ -7,6 +7,7 @@ import '../../../../data/models/collaborator/exam.model.dart';
 import '../../../../data/repository/collaborator/exams.repository.dart';
 import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../services/calendar.service.dart';
+import '../../../utils/components/alerts/calendar_privacy_notice.dart';
 import '../../../utils/components/alerts/snackbar_app.component.dart';
 import '../../../utils/extensions/date_time_extensions.dart';
 
@@ -50,6 +51,12 @@ class ExamsController extends GetxController {
   }
 
   addMyCalendar(ExamModel data) async {
+    await showCalendarPrivacyNotice(
+      onConfirm: () => _scheduleExam(data),
+    );
+  }
+
+  _scheduleExam(ExamModel data) async {
     await createScheduleDevice(
       title: getTitle(data),
       description: getDescription(data),
@@ -104,11 +111,13 @@ class ExamsController extends GetxController {
 
   String getTitle(ExamModel data) {
     var date = formateDate(data);
-    return 'Exame ${data.tipoExame} - ${date} - Unimed JP';
+    // Sem o tipo do exame: a agenda do aparelho pode sincronizar com outras
+    // contas e tipos como "Demissional" revelam dado sensível.
+    return 'Compromisso – Medicina Ocupacional - $date';
   }
 
   String getDescription(ExamModel data) {
-    return 'Dia da realização do exame: ${data.tipoExame}, entrar em contato com Entrar em contato com a Medicina Ocupacional, Ramal 8629';
+    return 'Em caso de dúvidas, entre em contato com a Medicina Ocupacional, ramal 8629.';
   }
 
   String formateDate(ExamModel data) {

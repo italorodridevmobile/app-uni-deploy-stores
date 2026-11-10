@@ -50,7 +50,7 @@ class ShareAppPage extends GetView<ShareAppController> {
                   color: AppColor.pantone7722C,
                   value:
                       'Informe a matrícula de um colega que ainda não usa o app. '
-                      'Quando ele validar seu código de indicação, você ganha 10 pontos!',
+                      'Quando o colega validar seu código de indicação, você ganha 10 pontos!',
                 ),
                 const SizedBox(height: 24),
                 _buildInviteSection(),

@@ -117,7 +117,7 @@ class UpdateProfileController extends GetxController {
 
     await PopupAppComponent.show(
       Get.context!,
-      titleText: 'Aguarde o novo perído de atualização',
+      titleText: 'Aguarde o novo período de atualização',
       contentText:
           """
 Você já solicitou uma atualização em $formattedDate.

@@ -40,7 +40,7 @@ class EmblemConquestComponent extends StatelessWidget {
           }
           if (snapshot.hasError) {
             return Center(
-              child: Text('Erro ao carregar ícones: ${snapshot.error}'),
+              child: Text('Não foi possível carregar os ícones.'),
             );
           }
 
