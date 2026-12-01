@@ -46,6 +46,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Usamos a câmera para tirar sua foto cadastral e fotos de anúncios, digitalizar documentos e ler códigos de barras.</string>
 
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Usamos o microfone apenas quando você grava um vídeo ou áudio dentro do app, como em anúncios ou etapas de processos seletivos.</string>
+
 	<key>NSFaceIDUsageDescription</key>
 	<string>Usamos o Face ID para você entrar no app com segurança, sem digitar a senha.</string>
 
