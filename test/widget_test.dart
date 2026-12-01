@@ -1,5 +1,3 @@
-
-
 void main() {
   /**
    É um exemplo básico de teste de widget, ou seja, 
@@ -12,8 +10,6 @@ void main() {
     expect(find.text('Texto'), findsOneWidget);
   });
    */
-
- 
 
   /* 
   testWidgets('Não exibe mensagem de erro ao iniciar',

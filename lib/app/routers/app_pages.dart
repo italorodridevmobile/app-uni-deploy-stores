@@ -26,6 +26,10 @@ import '../modules/collaborator/classifieds/view/classifieds.dart';
 import '../modules/collaborator/food_donations/bindings/food_donations.bind.dart';
 import '../modules/collaborator/food_donations/view/donate.dart';
 import '../modules/collaborator/food_donations/view/food_donations.dart';
+import '../modules/collaborator/colleagues/bindings/colleagues.bind.dart';
+import '../modules/collaborator/colleagues/view/colleague_follows.dart';
+import '../modules/collaborator/colleagues/view/colleague_profile.dart';
+import '../modules/collaborator/colleagues/view/colleagues_search.dart';
 import '../modules/collaborator/quiz_game/bindings/quiz_game.bind.dart';
 import '../modules/collaborator/quiz_game/view/quiz_courses.dart';
 import '../modules/collaborator/quiz_game/view/quiz_path.dart';
@@ -88,8 +92,6 @@ import '../modules/collaborator/profile/bindings/profile.bind.dart';
 import '../modules/collaborator/profile/view/profile.dart';
 import '../modules/collaborator/projects/bindings/projects.bind.dart';
 import '../modules/collaborator/projects/view/projects.dart';
-import '../modules/collaborator/scandocuments/bindings/scandocument.bind.dart';
-import '../modules/collaborator/scandocuments/view/scandocument.dart';
 import '../modules/collaborator/tabs-home/controller/tabs_controller.dart';
 import '../modules/collaborator/tickets/bindings/tickets.bind.dart';
 import '../modules/collaborator/tickets/view/tickets.dart';
@@ -474,13 +476,6 @@ class AppPages {
       binding: TicketsBinding(),
     ),
     GetPage(
-      name: RoutesApp.ESCANER_DOCUMENTOS,
-      page: () => ScanDocumentsPage(),
-      transition: animation,
-      transitionDuration: const Duration(milliseconds: timeAnimation),
-      binding: ScanDocumentsBinding(),
-    ),
-    GetPage(
       name: RoutesApp.NOTIFICACOES,
       page: () => NotificationsPage(),
       transition: animation,
@@ -563,6 +558,25 @@ class AppPages {
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: timeAnimation),
       binding: QuizPlayBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.COLLEAGUES,
+      page: () => const ColleaguesSearchPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+      binding: ColleaguesSearchBinding(),
+    ),
+    GetPage(
+      name: RoutesApp.COLLEAGUE_PROFILE,
+      page: () => const ColleagueProfilePage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
+    ),
+    GetPage(
+      name: RoutesApp.COLLEAGUE_FOLLOWS,
+      page: () => const ColleagueFollowsPage(),
+      transition: animation,
+      transitionDuration: const Duration(milliseconds: timeAnimation),
     ),
     GetPage(
       name: RoutesApp.CENTRAL_DOWNLOADS,

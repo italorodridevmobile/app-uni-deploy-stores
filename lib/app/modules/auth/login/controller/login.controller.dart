@@ -10,23 +10,121 @@ import '../../../../services/biometric.service.dart';
 import '../../../utils/components/alerts/popup_app.component.dart';
 import '../../../utils/extensions/app_version_check.dart';
 import '../../../utils/extensions/secure_service.dart';
-import '../enums/login_type.enum.dart';
 import '../view/widgets/change_password.sheet.dart';
+import '../view/widgets/report_problem.sheet.dart';
 
-class LoginController extends GetxController
-    with GetSingleTickerProviderStateMixin {
+class LoginController extends GetxController {
   final AuthenticationService authService = Get.find<AuthenticationService>();
   TextEditingController editUserCtrl = TextEditingController();
   TextEditingController editPasswordCtrl = TextEditingController();
   ValueNotifier<String?> errorEvent = ValueNotifier(null);
   ValueNotifier<bool> isLoading = ValueNotifier(false);
   late ScrollController scrollController;
-  late TabController tabController;
 
-  LoginTypeEnum get selectedLoginType => tabController.index == 1
-      ? LoginTypeEnum.COOPERADO
-      : LoginTypeEnum.COLABORADOR;
-  ValueNotifier<int> currentTypeLogin = ValueNotifier(0);
+  BiometricService get biometric => Get.find<BiometricService>();
+
+  /// Estado do toggle "Deseja usar biometria?" / botão "Entrar com …".
+  final ValueNotifier<bool> biometricEnabled = ValueNotifier(false);
+
+  /// Incrementado quando a ativação falha, para o switch voltar a "Não"
+  /// (ele guarda estado interno).
+  final ValueNotifier<int> biometricToggleVersion = ValueNotifier(0);
+
+  /// Verificação "arraste para confirmar" (SliderCaptcha) do login por senha.
+  final ValueNotifier<bool> captchaVerified = ValueNotifier(false);
+
+  /// Muda a `key` do SliderCaptcha para exigir a verificação de novo.
+  final ValueNotifier<int> captchaVersion = ValueNotifier(0);
+
+  /// O captcha só aparece depois de [maxLoginFailures] senhas erradas
+  /// seguidas; some depois de verificado e reaparece em [resetCaptcha].
+  final ValueNotifier<bool> captchaVisible = ValueNotifier(false);
+
+  /// Senhas erradas (401) seguidas. Persistido: fechar o app não zera.
+  final ValueNotifier<int> loginFailures = ValueNotifier(0);
+
+  /// A partir de quantas senhas erradas o quebra-cabeça passa a ser exigido.
+  static const maxLoginFailures = 3;
+
+  bool get captchaRequired => loginFailures.value >= maxLoginFailures;
+
+  Future<void> _loadLoginFailures() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      loginFailures.value = sp.getInt(LOGIN_FAILED_ATTEMPTS_KEY) ?? 0;
+      if (captchaRequired && !captchaVerified.value) resetCaptcha();
+    } catch (_) {}
+  }
+
+  Future<void> _setLoginFailures(int value) async {
+    loginFailures.value = value;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.setInt(LOGIN_FAILED_ATTEMPTS_KEY, value);
+    } catch (_) {}
+  }
+
+  /// Tempo em que o ✓ fica visível antes de o captcha recolher.
+  static const captchaHideDelay = Duration(milliseconds: 500);
+
+  void onCaptchaVerified() {
+    captchaVerified.value = true;
+    errorEvent.value = null;
+
+    final version = captchaVersion.value;
+    Future.delayed(captchaHideDelay, () {
+      // Não esconde se, nesse meio-tempo, um novo desafio foi exigido.
+      if (captchaVersion.value == version && captchaVerified.value) {
+        captchaVisible.value = false;
+      }
+    });
+  }
+
+  /// Quebra-cabeça errado 3 vezes (`SliderCaptcha.maxFailures`): pede a
+  /// biometria do aparelho (só prova presença — não faz login nem lê a senha
+  /// salva). Aprovada, libera o formulário; recusada ou indisponível, volta a
+  /// um desafio novo.
+  Future<void> onCaptchaMaxFailures() async {
+    final version = captchaVersion.value;
+    try {
+      await biometric.checkBiometrics();
+    } catch (_) {}
+
+    // Sem biometria e sem bloqueio de tela: não há o que validar.
+    if (biometric.kind.value == BiometricKind.none &&
+        !biometric.deviceSecure.value) {
+      resetCaptcha();
+      errorEvent.value = 'Muitas tentativas. Resolva o novo desafio.';
+      return;
+    }
+
+    // Biometria ou, sem ela, o PIN/padrão/senha do aparelho.
+    final ok = await biometric.verifyDeviceOwner();
+    if (captchaVersion.value != version) return;
+    if (ok) {
+      onCaptchaVerified();
+    } else {
+      resetCaptcha();
+      errorEvent.value =
+          'Não foi possível confirmar sua identidade. Resolva o quebra-cabeça para continuar.';
+    }
+  }
+
+  /// Texto da etapa de segurança quando as tentativas acabam.
+  String get captchaLockedLabel => biometric.kind.value == BiometricKind.none
+      ? 'Use o PIN, padrão ou senha do celular para entrar'
+      : 'Valide sua biometria para entrar';
+
+  IconData get captchaLockedIcon => biometric.kind.value == BiometricKind.none
+      ? Icons.lock_outline_rounded
+      : Icons.fingerprint_rounded;
+
+  /// Exige nova verificação (chamado após cada tentativa que falha).
+  void resetCaptcha() {
+    captchaVerified.value = false;
+    captchaVersion.value++;
+    captchaVisible.value = true;
+  }
 
   @override
   void onInit() {
@@ -34,11 +132,8 @@ class LoginController extends GetxController
       keepScrollOffset: true,
       initialScrollOffset: 0.0,
     );
-    tabController = TabController(length: 2, vsync: this);
-    tabController.addListener(() {
-      currentTypeLogin.value = selectedLoginType.index;
-      errorEvent.value = null;
-    });
+    _loadBiometricState();
+    _loadLoginFailures();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppVersionChecker.checkVersion();
     });
@@ -48,13 +143,11 @@ class LoginController extends GetxController
   @override
   void onReady() {
     resetForm();
+    // A tela de login sempre abre "parada": nenhum loading herdado de um
+    // login anterior.
+    setLoading(false);
+    authService.isLoading.value = false;
     super.onReady();
-  }
-
-  @override
-  void onClose() {
-    tabController.dispose();
-    super.onClose();
   }
 
   void loginForm() {
@@ -71,6 +164,12 @@ class LoginController extends GetxController
       return;
     }
 
+    if (captchaRequired && !captchaVerified.value) {
+      errorEvent.value =
+          "Arraste o botão para confirmar que você não é um robô.";
+      return;
+    }
+
     sendLogin(userName: user, password: password);
   }
 
@@ -78,14 +177,28 @@ class LoginController extends GetxController
     authService.isLoading.value = true;
 
     try {
-      final data = await SecureStorageService.getCredentials();
-      Get.find<BiometricService>().authenticate(
-        onSuccess: () {
-          sendLogin(userName: data.uToken, password: data.pToken);
-          authService.isLoading.value = false;
+      if (!await SecureStorageService.hasCredentials()) {
+        authService.isLoading.value = false;
+        errorEvent.value =
+            'Entre com usuário e senha uma vez para reativar a biometria.';
+        return;
+      }
+      biometric.authenticate(
+        onSuccess: () async {
+          // Só lê a senha depois que a biometria foi aprovada.
+          try {
+            final data = await SecureStorageService.getCredentials();
+            sendLogin(userName: data.uToken, password: data.pToken);
+          } catch (_) {
+            errorEvent.value = 'Entre com usuário e senha.';
+          } finally {
+            authService.isLoading.value = false;
+          }
         },
         onError: () {
           authService.isLoading.value = false;
+          final message = biometric.lastErrorMessage;
+          if (message != null) errorEvent.value = message;
         },
       );
     } catch (_) {
@@ -107,15 +220,52 @@ class LoginController extends GetxController
       password: password,
     );
 
-    Response res = selectedLoginType == LoginTypeEnum.COOPERADO
-        ? await authService.authenticateCoop(model)
-        : await authService.authenticate(model);
+    var outcome = _LoginOutcome.otherError;
+    try {
+      outcome = await _sendLogin(model, userName, password);
+    } catch (e) {
+      // Ex.: InitBalanceException quando /users/created falha. Antes a exceção
+      // escapava e o spinner ficava ligado para sempre.
+      Get.log('LoginController: erro após autenticar: $e', isError: true);
+      await authService.clearSession();
+      errorEvent.value =
+          'Não foi possível carregar seus dados. Tente novamente em instantes.';
+    } finally {
+      // Sempre desliga o loading — inclusive no sucesso, quando o app já
+      // navegou para a home (antes ficava true e reaparecia na volta ao login).
+      setLoading(false);
+      switch (outcome) {
+        case _LoginOutcome.success:
+          await _setLoginFailures(0);
+        case _LoginOutcome.badCredentials:
+          // Senha errada: conta a tentativa. Da 3ª em diante, cada nova
+          // tentativa exige o quebra-cabeça (com desafio novo). O usuário
+          // digitado é mantido; só a senha é limpa.
+          editPasswordCtrl.clear();
+          await _setLoginFailures(loginFailures.value + 1);
+          if (captchaRequired) {
+            resetCaptcha();
+            errorEvent.value =
+                'Usuário ou senha incorretos. Por segurança, resolva o quebra-cabeça para tentar de novo.';
+          }
+        case _LoginOutcome.otherError:
+          // Rede/servidor: não é culpa do usuário, não conta tentativa.
+          editPasswordCtrl.clear();
+      }
+    }
+  }
+
+  Future<_LoginOutcome> _sendLogin(
+    AuthenticationModel model,
+    String userName,
+    String password,
+  ) async {
+    final Response res = await authService.authenticateAny(model);
 
     if (res.statusCode == 200 || res.statusCode == 201) {
       var effectivePassword = password;
 
-      if (selectedLoginType == LoginTypeEnum.COOPERADO &&
-          authService.mustChangeCoopPassword) {
+      if (authService.mustChangeCoopPassword) {
         setLoading(false);
 
         final newPassword = await ChangePasswordSheet.show(
@@ -126,7 +276,7 @@ class LoginController extends GetxController
 
         if (newPassword == null) {
           await authService.clearSession();
-          return;
+          return _LoginOutcome.otherError;
         }
 
         effectivePassword = newPassword;
@@ -135,9 +285,18 @@ class LoginController extends GetxController
 
       await authService.validLogin(userName, effectivePassword);
       resetForm();
+      return _LoginOutcome.success;
     } else if (res.statusCode == 503) {
       setLoading(false);
       errorEvent.value = 'Aplicativo em manutenção, volte mais tarde.';
+    } else if (res.statusCode == 401) {
+      setLoading(false);
+      errorEvent.value = 'Usuário ou senha incorretos.';
+      return _LoginOutcome.badCredentials;
+    } else if (res.statusCode == 502) {
+      setLoading(false);
+      errorEvent.value =
+          'Serviço de autenticação indisponível. Tente novamente em instantes.';
     } else {
       setLoading(false);
       Get.log(
@@ -148,13 +307,57 @@ class LoginController extends GetxController
           ? 'Não foi possível conectar. Verifique sua internet e tente novamente.'
           : 'Algo saiu errado. Tente novamente em instantes.';
     }
+    return _LoginOutcome.otherError;
   }
 
+  /// Liga/desliga o login biométrico.
+  ///
+  /// Ao ligar, pede uma autenticação de confirmação: só ativa se o aparelho
+  /// tiver biometria forte cadastrada e o próprio usuário a validar.
   Future<void> enableBiometric() async {
     final sp = await SharedPreferences.getInstance();
     final isEnabledBiometric = sp.getBool(ACTIVATE_BIOMETRIC_KEY) ?? false;
-    await sp.setBool(ACTIVATE_BIOMETRIC_KEY, !isEnabledBiometric);
+
+    if (isEnabledBiometric) {
+      await sp.setBool(ACTIVATE_BIOMETRIC_KEY, false);
+      // Ao desativar a biometria, a senha salva não tem mais motivo para existir.
+      await SecureStorageService.deleteCredentials();
+      biometricEnabled.value = false;
+      return;
+    }
+
+    await biometric.checkBiometrics();
+    if (biometric.kind.value == BiometricKind.none) {
+      errorEvent.value =
+          'Cadastre uma digital ou o reconhecimento facial nas configurações do aparelho para usar a biometria.';
+      biometricEnabled.value = false;
+      biometricToggleVersion.value++;
+      return;
+    }
+
+    await biometric.authenticate(
+      onSuccess: () async {
+        await sp.setBool(ACTIVATE_BIOMETRIC_KEY, true);
+        biometricEnabled.value = true;
+        errorEvent.value = null;
+      },
+      onError: () {
+        biometricEnabled.value = false;
+        biometricToggleVersion.value++;
+        errorEvent.value = biometric.lastErrorMessage;
+      },
+    );
   }
+
+  /// Reavalia a biometria a cada abertura do login (o usuário pode ter
+  /// cadastrado ou removido digital/rosto nas configurações do aparelho).
+  Future<void> _loadBiometricState() async {
+    await biometric.checkBiometrics();
+    biometricEnabled.value = await getStatusToggleBiometric();
+  }
+
+  /// "Entrar com Face ID", "Entrar com digital", ...
+  String get biometricButtonText => 'Entrar com ${biometric.label}';
 
   Future<bool> getStatusToggleBiometric() async {
     final sp = await SharedPreferences.getInstance();
@@ -177,16 +380,25 @@ class LoginController extends GetxController
       titleText: 'Como acessar',
       contentText:
           '• Colaborador\n'
-          'Selecione a opção "Colaborador" e utilize o mesmo usuário e senha que você usa para acessar o Portal GP, a Intranet ou o computador da empresa.\n\n'
+          'Utilize o mesmo usuário e senha que você usa para acessar o Portal GP, a Intranet ou o computador da empresa.\n\n'
           '• Superintendente / Cooperado\n'
-          'Selecione a opção "Gestão / Cooperado" e utilize o usuário e a senha fornecidos pelo RH.',
+          'Utilize o usuário e a senha fornecidos pelo RH.',
       imageUrl: '',
       titleButton: 'Voltar ao login',
       colorTitle: AppColor.pantone348C,
       colorText: AppColor.pantone348C,
       fontSizeTitle: 18,
       onPressedConfirm: () {},
+      titleSecondaryButton: 'Reportar um problema',
+      onPressedSecondary: () {
+        ReportProblemSheet.show(
+          context,
+          initialUsername: editUserCtrl.text.toLowerCase(),
+        );
+      },
     );
     FocusManager.instance.primaryFocus?.unfocus();
   }
 }
+
+enum _LoginOutcome { success, badCredentials, otherError }

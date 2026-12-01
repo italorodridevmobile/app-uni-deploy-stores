@@ -12,3 +12,5 @@ const ACTIVATE_BIOMETRIC_KEY = 'activate_biometric_v2';
 const BIOMETRIC_TOKEN = 'biometric-token_v2';
 const PERMISSIONS_ACCEPTED = 'permission_accepted_v2';
 const VIEWED_STORIES_KEY = 'viewed_stories_v2';
+/// Logins com senha errada seguidos (a partir de 3, exige o quebra-cabeça).
+const LOGIN_FAILED_ATTEMPTS_KEY = 'login_failed_attempts_v1';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:app_colabora_unimedjp/app/modules/utils/extensions/safe_url.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/colors/colors.dart';
 import 'story.model.dart';
@@ -103,12 +103,7 @@ class StoryDetailsSheet extends StatelessWidget {
                   if (description.isNotEmpty)
                     Html(
                       data: description,
-                      onLinkTap: (url, attributes, element) async {
-                        if (url == null) return;
-                        try {
-                          await launchUrl(Uri.parse(url));
-                        } catch (_) {}
-                      },
+                      onLinkTap: (url, attributes, element) => SafeUrl.openExternal(url),
                     )
                   else
                     const Text(

@@ -15,10 +15,10 @@ class AsyncExtension {
     while (true) {
       try {
         final result = await fn();
-        if (logDebug != null) print('✅ [$logDebug] CARREGADO');
+        if (kDebugMode && logDebug != null) debugPrint('✅ [$logDebug] CARREGADO');
         return result;
       } catch (e) {
-        print('[$logDebug]: ${e.toString()}');
+        if (kDebugMode) debugPrint('[$logDebug]: ${e.toString()}');
         attempt++;
         if (attempt >= retries) {
           rethrow;

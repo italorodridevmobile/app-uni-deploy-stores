@@ -47,6 +47,23 @@ class LibraryRepository {
     );
   }
 
+  /// Stories (posts) de uma categoria, paginados e mais recentes primeiro.
+  /// Retorna um PageResponse: { content, totalPages, totalElements, size, number }.
+  Future<Response> getStories({
+    required String category,
+    int page = 0,
+    int size = 10,
+  }) async {
+    return await AsyncExtension.retry(
+      () => api.sendGet(
+        router: '/media/stories/page',
+        query: {'category': category, 'page': '$page', 'size': '$size'},
+        skipLoading: true,
+      ),
+      logDebug: 'getStories',
+    );
+  }
+
   Future<Response> getCategories() async {
     return await AsyncExtension.retry(
       () => api.sendGet(router: '/media/categories', skipLoading: true),

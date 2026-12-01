@@ -2,6 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:app_colabora_unimedjp/app/data/environments/environment.prod.dart';
 import 'package:app_colabora_unimedjp/app/routers/app_routers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -37,12 +38,16 @@ class ConfigService extends GetxService {
     OneSignal.logout();
     OneSignal.initialize(EnvironmentProd.APP_ID_ONE_SIGNAL);
     OneSignal.login(userName);
-    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    // Log verbose do SDK nativo vai direto ao logcat/Console (fora do alcance
+    // do filtro de print do Dart) e inclui IDs, tokens de push e payloads.
+    OneSignal.Debug.setLogLevel(
+      kReleaseMode ? OSLogLevel.none : OSLogLevel.verbose,
+    );
     OneSignal.Notifications.addForegroundWillDisplayListener((ev) {
-      print(ev);
+      if (kDebugMode) debugPrint('OneSignal foreground: ${ev.notification.notificationId}');
     });
     OneSignal.Notifications.addClickListener((ev) {
-      print(ev);
+      if (kDebugMode) debugPrint('OneSignal click: ${ev.notification.notificationId}');
     });
   }
 

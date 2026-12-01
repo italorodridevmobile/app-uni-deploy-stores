@@ -9,6 +9,7 @@ import '../../../../services/profile.service.dart';
 import '../../../utils/components/alerts/error_screen.dart';
 import '../../../utils/components/card_profile_app.component.dart';
 import '../../../utils/extensions/string_extensions.dart';
+import '../../colleagues/view/colleague_navigation.dart';
 import '../../update-profile/controller/update_profile.controller.dart';
 import '../../update-profile/enums/status_ticket.enum.dart';
 import '../../update-profile/view/update_address.dart';
@@ -60,6 +61,17 @@ class ProfilePage extends GetView<ProfileController> {
                           padding: const EdgeInsets.all(20),
                           child: Column(
                             children: [
+                              if (!profileService.isAppleUser) ...[
+                                CardItemMenuProfileComponent(
+                                  label: 'Meu perfil público',
+                                  description:
+                                      'Bio, seguidores e sua posição no ranking',
+                                  showBtnUpdate: false,
+                                  onPressed: () =>
+                                      ColleagueNavigation.openProfile(null),
+                                ),
+                                const SizedBox(height: 20),
+                              ],
                               CardItemMenuProfileComponent(
                                 label: 'Endereço',
                                 description: getAddress(data),

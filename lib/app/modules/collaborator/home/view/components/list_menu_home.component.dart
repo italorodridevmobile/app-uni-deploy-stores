@@ -1,10 +1,10 @@
+import 'package:app_colabora_unimedjp/app/modules/utils/extensions/safe_url.dart';
 import 'package:app_colabora_unimedjp/app/config/fonts/fonts.dart';
 import 'package:app_colabora_unimedjp/app/modules/collaborator/web_view/view/web_view.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/preview_pdf.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../config/colors/colors.dart';
 import '../../../../../services/mentalmed.service.dart';
@@ -231,8 +231,8 @@ void toPreviewPDF(BuildContext context, String title, String url) {
   );
 }
 
-openLink(url) async {
-  await launchUrl(Uri.parse(url));
+Future<void> openLink(String url) async {
+  await SafeUrl.openExternal(url);
 }
 
 class CardModel {

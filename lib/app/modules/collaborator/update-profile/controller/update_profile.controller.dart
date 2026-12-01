@@ -13,7 +13,6 @@ import '../../../../data/repository/collaborator/update_profile.repository.dart'
 import '../../../../data/utils/statuscode_validator.dart';
 import '../../../../routers/app_routers.dart';
 import '../../../../services/config.service.dart';
-import '../../../../services/ocr_service.service.dart';
 import '../../../../services/process_image.service.dart';
 import '../../../../services/profile.service.dart';
 import '../../../utils/components/alerts/popup_app.component.dart';
@@ -25,7 +24,6 @@ class UpdateProfileController extends GetxController {
   final ConfigService configService = Get.find<ConfigService>();
   final ProcessImageService processImageService =
       Get.find<ProcessImageService>();
-  final OcrService ocrService = Get.find<OcrService>();
   final UpdateRepository repo = UpdateRepository();
   final TicketsRepository ticketsRepo = TicketsRepository();
 

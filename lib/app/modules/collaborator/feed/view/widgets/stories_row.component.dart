@@ -21,7 +21,7 @@ class StoriesRow extends StatefulWidget {
 class _StoriesRowState extends State<StoriesRow> {
   final StoriesLoader _loader = StoriesLoader();
   final StoryViewedStore _viewedStore = StoryViewedStore();
-  List<Story> _stories = const [];
+  List<StoryCategoryFeed> _feeds = const [];
   Set<String> _viewedIds = const {};
   bool _isLoading = false;
 
@@ -29,7 +29,7 @@ class _StoriesRowState extends State<StoriesRow> {
   void initState() {
     super.initState();
     if (widget.stories != null) {
-      _stories = widget.stories!;
+      _feeds = _fixedFeedsByCategory(widget.stories!);
     } else {
       _load();
     }
@@ -46,16 +46,16 @@ class _StoriesRowState extends State<StoriesRow> {
   void didUpdateWidget(covariant StoriesRow oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.stories != null && widget.stories != oldWidget.stories) {
-      _stories = widget.stories!;
+      _feeds = _fixedFeedsByCategory(widget.stories!);
     }
   }
 
   Future<void> _load() async {
     setState(() => _isLoading = true);
-    final stories = await _loader.loadHomeStories();
+    final feeds = await _loader.loadHomeFeeds();
     if (!mounted) return;
     setState(() {
-      _stories = stories;
+      _feeds = feeds;
       _isLoading = false;
     });
   }
@@ -63,9 +63,7 @@ class _StoriesRowState extends State<StoriesRow> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) return const _StoriesRowSkeleton();
-    if (_stories.isEmpty) return const SizedBox.shrink();
-
-    final groups = _groupByCategoryMostRecentFirst(_stories);
+    if (_feeds.isEmpty) return const SizedBox.shrink();
 
     return SizedBox(
       height: _rowHeight,
@@ -73,15 +71,14 @@ class _StoriesRowState extends State<StoriesRow> {
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        itemCount: groups.length,
+        itemCount: _feeds.length,
         itemBuilder: (context, index) {
-          final group = groups[index];
-          final cover = group.value.last;
+          final feed = _feeds[index];
           return _StoryAvatar(
-            key: ValueKey('story_category_${group.key}'),
-            story: cover,
-            viewed: _viewedIds.contains(group.key),
-            onTap: () => _openViewer(context, group.key, group.value),
+            key: ValueKey('story_category_${feed.key}'),
+            story: feed.cover,
+            viewed: _viewedIds.contains(feed.key),
+            onTap: () => _openViewer(context, feed),
           );
         },
       ),
@@ -94,12 +91,8 @@ class _StoriesRowState extends State<StoriesRow> {
     _viewedStore.markViewed(categoryKey);
   }
 
-  void _openViewer(
-    BuildContext context,
-    String categoryKey,
-    List<Story> categoryStories,
-  ) {
-    _markCategoryViewed(categoryKey);
+  void _openViewer(BuildContext context, StoryCategoryFeed feed) {
+    _markCategoryViewed(feed.key);
     var closed = false;
     void closeViewer() {
       if (closed) return;
@@ -114,7 +107,8 @@ class _StoriesRowState extends State<StoriesRow> {
         transitionDuration: const Duration(milliseconds: 220),
         pageBuilder: (context, animation, secondaryAnimation) {
           return StoryViewer(
-            stories: categoryStories,
+            stories: feed.stories,
+            loadMore: feed.hasMore ? feed.loadMore : null,
             onClose: closeViewer,
             onComplete: closeViewer,
           );
@@ -127,32 +121,31 @@ class _StoriesRowState extends State<StoriesRow> {
   }
 }
 
-List<MapEntry<String, List<Story>>> _groupByCategoryMostRecentFirst(
-  List<Story> stories,
-) {
+/// Agrupa stories injetados no widget em feeds sem paginacao, na mesma ordem
+/// do carregamento remoto: posts e categorias mais recentes primeiro.
+List<StoryCategoryFeed> _fixedFeedsByCategory(List<Story> stories) {
   final byCategory = <String, List<Story>>{};
   for (final story in stories) {
     byCategory.putIfAbsent(_categoryKey(story), () => []).add(story);
   }
-  for (final group in byCategory.values) {
-    group.sort((a, b) => _storyDate(a).compareTo(_storyDate(b)));
-  }
-
-  final groups = byCategory.entries.toList();
-  groups.sort(
-    (a, b) => _storyDate(b.value.last).compareTo(_storyDate(a.value.last)),
-  );
-  return groups;
+  final feeds = byCategory.entries.map((entry) {
+    final sorted = List.of(entry.value)
+      ..sort((a, b) => storyDate(b).compareTo(storyDate(a)));
+    final label = sorted.first.category?.trim();
+    return StoryCategoryFeed.fixed(
+      key: entry.key,
+      label: label?.isNotEmpty == true ? label! : entry.key,
+      stories: sorted,
+    );
+  }).toList();
+  feeds.sort((a, b) => storyDate(b.cover).compareTo(storyDate(a.cover)));
+  return feeds;
 }
 
 String _categoryKey(Story story) {
   final category = story.category?.trim().toLowerCase();
   return category?.isNotEmpty == true ? category! : 'story_${story.id}';
 }
-
-DateTime _storyDate(Story story) =>
-    DateTime.tryParse(story.date?.trim() ?? '') ??
-    DateTime.fromMillisecondsSinceEpoch(0);
 
 class _StoriesRowSkeleton extends StatelessWidget {
   const _StoriesRowSkeleton();

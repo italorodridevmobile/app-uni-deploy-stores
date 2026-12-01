@@ -19,6 +19,13 @@ class ProfileRepository {
     return Get.find<ProfileService>();
   }
 
+  Future<Response> getBirthdays() async {
+    return await AsyncExtension.retry(
+      () => api.sendGet(router: '/profile/birthdays', skipLoading: true),
+      logDebug: 'getBirthdays',
+    );
+  }
+
   Future<Response> getProfile() async {
     String userId = getUser().userSession.value!.userId;
     return await AsyncExtension.retry(

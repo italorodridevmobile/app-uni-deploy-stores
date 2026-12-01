@@ -64,8 +64,10 @@ android {
     release {
         signingConfig = signingConfigs.getByName("release")
 
-        isMinifyEnabled = false
-        isShrinkResources = false 
+        // R8: remove código/recursos sem uso e ofusca Java/Kotlin.
+        // O Dart é ofuscado à parte com --obfuscate (ver CLAUDE.md, "Build de release").
+        isMinifyEnabled = true
+        isShrinkResources = true
 
         proguardFiles(
             getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -82,5 +84,7 @@ flutter {
 dependencies {
     // Adiciona okhttp para o ucrop
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Prompt biométrico restrito a BIOMETRIC_STRONG (MainActivity)
+    implementation("androidx.biometric:biometric:1.1.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

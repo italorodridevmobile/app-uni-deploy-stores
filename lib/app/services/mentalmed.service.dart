@@ -52,7 +52,7 @@ class MentalMedService extends GetxService {
     ),
     BenefitMentalMedModel(
       id: 2,
-      img: 'assets/images/ventosaterapia.png',
+      img: 'assets/images/ventosaterapia.jpg',
       title: 'Ventosaterapia',
       description:
           'Serviço ofertado mediante disponibilidade das instituições de ensino. Os serviços serão alinhados diretamente com cada gestor da sua área.',

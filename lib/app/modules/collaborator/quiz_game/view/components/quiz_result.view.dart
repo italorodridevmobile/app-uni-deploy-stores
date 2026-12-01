@@ -39,10 +39,7 @@ class QuizResultView extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      OwlComponent(
-                        size: 150,
-                        animation: 'medical_anim.json',
-                      ),
+                      OwlComponent(size: 150, animation: 'medical_anim.json'),
                       const SizedBox(height: 8),
                       Semantics(
                         header: true,
@@ -152,7 +149,6 @@ class QuizResultView extends StatelessWidget {
     );
   }
 
-  /// Banner shown once, when this section completed the course.
   Widget _courseCompleted(QuizFinishResultModel result) {
     final course = result.courseTitle ?? 'o curso';
     final bonus = result.courseBonusAwarded > 0

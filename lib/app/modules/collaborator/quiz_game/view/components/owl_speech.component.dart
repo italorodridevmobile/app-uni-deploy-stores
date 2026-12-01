@@ -4,13 +4,11 @@ import 'package:lottie/lottie.dart';
 
 import 'quiz_colors.dart';
 
-/// Pasta das animações; os componentes recebem só o nome do arquivo.
 const String kAnimationsPath = 'assets/animations/';
 
 class OwlComponent extends StatelessWidget {
   final double size;
 
-  /// Nome do arquivo `.json` em `assets/animations/`, ex.: `coins_anim.json`.
   final String animation;
 
   const OwlComponent({super.key, this.size = 120, required this.animation});

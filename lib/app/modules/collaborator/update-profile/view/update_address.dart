@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import '../../../../config/colors/colors.dart';
 import '../../../../config/fonts/fonts.dart';
-import '../../../../routers/app_routers.dart';
 import '../../../../services/config.service.dart';
 import '../../../utils/components/button_app.component.dart';
 import '../../../utils/components/inputs/input_app.component.dart';
@@ -316,23 +315,6 @@ class _UpdateAddressState extends State<UpdateAddress> {
                         ? Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Platform.isAndroid
-                                  ? SizedBox(
-                                      width: 200,
-                                      child: ButtonAppComponent(
-                                        onPressed: () {
-                                          Get.toNamed(
-                                            RoutesApp.ESCANER_DOCUMENTOS,
-                                          );
-                                        },
-                                        padding: EdgeInsetsGeometry.all(10),
-                                        borderRadius: 100,
-                                        label: 'Escanear documento',
-                                        color: AppColor.pantone7722C,
-                                      ),
-                                    )
-                                  : Container(),
-                              const SizedBox(height: 10),
                               SizedBox(
                                 width: 200,
                                 child: ButtonAppComponent(

@@ -5,7 +5,6 @@ import 'quiz_colors.dart';
 
 enum OptionVisualState { idle, selected, correct, wrong, disabled }
 
-/// Answer option card with a 3D bottom border, letter badge and feedback colors.
 class OptionButtonComponent extends StatelessWidget {
   final String letter;
   final String text;
@@ -23,15 +22,35 @@ class OptionButtonComponent extends StatelessWidget {
   ({Color border, Color background, Color text}) get _colors {
     switch (state) {
       case OptionVisualState.selected:
-        return (border: const Color(0xFF84D8FF), background: const Color(0xFFDDF4FF), text: const Color(0xFF1899D6));
+        return (
+          border: const Color(0xFF84D8FF),
+          background: const Color(0xFFDDF4FF),
+          text: const Color(0xFF1899D6),
+        );
       case OptionVisualState.correct:
-        return (border: QuizColors.correct, background: QuizColors.correctBackground, text: QuizColors.correct);
+        return (
+          border: QuizColors.correct,
+          background: QuizColors.correctBackground,
+          text: QuizColors.correct,
+        );
       case OptionVisualState.wrong:
-        return (border: QuizColors.wrong, background: QuizColors.wrongBackground, text: QuizColors.wrong);
+        return (
+          border: QuizColors.wrong,
+          background: QuizColors.wrongBackground,
+          text: QuizColors.wrong,
+        );
       case OptionVisualState.disabled:
-        return (border: QuizColors.border, background: Colors.white, text: QuizColors.lockedIcon);
+        return (
+          border: QuizColors.border,
+          background: Colors.white,
+          text: QuizColors.lockedIcon,
+        );
       case OptionVisualState.idle:
-        return (border: QuizColors.border, background: Colors.white, text: QuizColors.text);
+        return (
+          border: QuizColors.border,
+          background: Colors.white,
+          text: QuizColors.text,
+        );
     }
   }
 

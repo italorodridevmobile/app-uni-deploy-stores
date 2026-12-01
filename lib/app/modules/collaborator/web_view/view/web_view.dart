@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/modules/utils/extensions/safe_url.dart';
 import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/progress_app.component.dart';
 import 'package:flutter/material.dart';
@@ -31,11 +32,23 @@ class _WebViewComponentState extends State<WebViewComponent> {
             setState(() => _isLoading = true);
           },
           onPageFinished: (_) {
-            setState(() => _isLoading = false);
+            if (mounted) setState(() => _isLoading = false);
           },
+          // A URL vem do backend: só HTTPS é carregado aqui dentro; demais
+          // esquemas são bloqueados ou enviados para o app do sistema.
+          onNavigationRequest: SafeUrl.webViewDecision,
         ),
-      )
-      ..loadRequest(Uri.parse(widget.url));
+      );
+
+    if (SafeUrl.isAllowedInWebView(widget.url)) {
+      _controller.loadRequest(Uri.parse(widget.url));
+    } else {
+      // URL fora do padrão (ex.: http claro): abre no navegador, não na WebView.
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await SafeUrl.openExternal(widget.url);
+        if (mounted) Navigator.of(context).maybePop();
+      });
+    }
   }
 
   @override

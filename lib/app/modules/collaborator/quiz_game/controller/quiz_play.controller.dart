@@ -8,14 +8,10 @@ import '../services/quiz_audio.service.dart';
 
 enum QuizPhase { intro, loading, question, finishing, result }
 
-/// One play of a section: owl introduction, questions with immediate feedback
-/// and the final score. Every answer is saved by the backend, so leaving the
-/// page and coming back resumes from the first unanswered question.
 class QuizPlayController extends GetxController {
   final QuizGameRepository repo = QuizGameRepository();
   final QuizAudioService audio = Get.find<QuizAudioService>();
 
-  /// Section opened from the path (title/intro are shown before starting).
   late final QuizPathSectionModel section;
 
   final Rx<QuizPhase> phase = QuizPhase.intro.obs;
@@ -27,7 +23,6 @@ class QuizPlayController extends GetxController {
   final RxBool isSending = false.obs;
   final Rxn<QuizFinishResultModel> result = Rxn<QuizFinishResultModel>();
 
-  /// Set when the section was edited/removed: the play page closes back to the path.
   final RxnString blockedMessage = RxnString();
 
   @override
@@ -50,17 +45,15 @@ class QuizPlayController extends GetxController {
     return index < questions.length ? questions[index] : null;
   }
 
-  int get totalQuestions => attempt.value?.questions.length ?? section.totalQuestions;
+  int get totalQuestions =>
+      attempt.value?.questions.length ?? section.totalQuestions;
 
-  /// 0..1, counting the question being answered once it has a result.
   double get progress {
     final total = totalQuestions;
     if (total == 0) return 0;
     final done = currentIndex.value + (answerResult.value != null ? 1 : 0);
     return (done / total).clamp(0, 1).toDouble();
   }
-
-  // ------------------------------------------------------------------ flow
 
   Future<void> start() async {
     phase.value = QuizPhase.loading;
@@ -71,7 +64,9 @@ class QuizPlayController extends GetxController {
         _handleError(res);
         return;
       }
-      final data = QuizAttemptModel.fromJson(Map<String, dynamic>.from(res.body));
+      final data = QuizAttemptModel.fromJson(
+        Map<String, dynamic>.from(res.body),
+      );
       attempt.value = data;
       correctCount.value = data.correctCount;
       _resetQuestion();
@@ -88,7 +83,9 @@ class QuizPlayController extends GetxController {
       }
     } catch (_) {
       phase.value = QuizPhase.intro;
-      _snack('Não foi possível iniciar o quiz. Verifique sua conexão e tente novamente.');
+      _snack(
+        'Não foi possível iniciar o quiz. Verifique sua conexão e tente novamente.',
+      );
     }
   }
 
@@ -102,7 +99,11 @@ class QuizPlayController extends GetxController {
     final question = currentQuestion;
     final optionId = selectedOptionId.value;
     final current = attempt.value;
-    if (question == null || optionId == null || current == null || isSending.value) return;
+    if (question == null ||
+        optionId == null ||
+        current == null ||
+        isSending.value)
+      return;
 
     isSending.value = true;
     try {
@@ -113,14 +114,15 @@ class QuizPlayController extends GetxController {
       );
       if (!_ok(res)) {
         if (_code(res) == 'QUIZ_QUESTION_ALREADY_ANSWERED') {
-          // Answered from another device or a lost response: reload the saved progress.
           await start();
           return;
         }
         _handleError(res);
         return;
       }
-      final answer = QuizAnswerResultModel.fromJson(Map<String, dynamic>.from(res.body));
+      final answer = QuizAnswerResultModel.fromJson(
+        Map<String, dynamic>.from(res.body),
+      );
       answerResult.value = answer;
       if (answer.correct) {
         correctCount.value++;
@@ -158,13 +160,17 @@ class QuizPlayController extends GetxController {
         _handleError(res);
         return;
       }
-      result.value = QuizFinishResultModel.fromJson(Map<String, dynamic>.from(res.body));
+      result.value = QuizFinishResultModel.fromJson(
+        Map<String, dynamic>.from(res.body),
+      );
       phase.value = QuizPhase.result;
       audio.fanfare();
       HapticFeedback.mediumImpact();
     } catch (_) {
       phase.value = QuizPhase.question;
-      _snack('Não foi possível finalizar o quiz. Seu progresso está salvo; tente novamente.');
+      _snack(
+        'Não foi possível finalizar o quiz. Seu progresso está salvo; tente novamente.',
+      );
     }
   }
 
@@ -175,12 +181,13 @@ class QuizPlayController extends GetxController {
     answerResult.value = null;
   }
 
-  // ---------------------------------------------------------------- errors
-
   bool _ok(Response res) =>
-      (res.statusCode ?? 0) >= 200 && (res.statusCode ?? 0) < 300 && res.body is Map;
+      (res.statusCode ?? 0) >= 200 &&
+      (res.statusCode ?? 0) < 300 &&
+      res.body is Map;
 
-  String? _code(Response res) => res.body is Map ? res.body['code']?.toString() : null;
+  String? _code(Response res) =>
+      res.body is Map ? res.body['code']?.toString() : null;
 
   String? _message(Response res) =>
       res.body is Map ? res.body['message']?.toString() : null;
@@ -196,7 +203,7 @@ class QuizPlayController extends GetxController {
       blockedMessage.value = res.statusCode == 404
           ? 'Esta sessão foi removida e não pode mais ser jogada.'
           : 'Esta sessão foi atualizada e o progresso anterior não vale mais. '
-              'Volte ao caminho e comece a nova versão.';
+                'Volte ao caminho e comece a nova versão.';
       return;
     }
     _snack(_message(res) ?? 'Ocorreu um erro inesperado. Tente novamente.');

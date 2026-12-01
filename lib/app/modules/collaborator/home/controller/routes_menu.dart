@@ -9,20 +9,6 @@ import '../view/components/list_menu_home.component.dart';
 class RoutesMenu {
   static final itemsMenu = [
     CardModel(
-      icon: Icons.volunteer_activism_outlined,
-      title: 'Campanhas solidárias',
-      subtitle: 'Contribua com campanhas de doação e acumule pontos.',
-      router: RoutesApp.FOOD_DONATIONS,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
-      icon: Icons.trending_up_outlined,
-      title: 'Minha Carreira',
-      subtitle: 'Vagas internas, seu perfil profissional e candidaturas.',
-      router: RoutesApp.JOBPORTAL_HOME,
-      type: TypeHomeEnum.ROUTER,
-    ),
-    CardModel(
       icon: Icons.leaderboard_outlined,
       title: 'Ranking',
       subtitle: 'Acompanhe sua posição no ranking de pontos.',
@@ -34,6 +20,13 @@ class RoutesMenu {
       title: 'Pontuação',
       subtitle: 'Acompanhe o histórico da sua pontuação.',
       router: RoutesApp.PONTOS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.people_alt_outlined,
+      title: 'Colegas',
+      subtitle: 'Encontre colegas de trabalho, siga e veja o perfil deles.',
+      router: RoutesApp.COLLEAGUES,
       type: TypeHomeEnum.ROUTER,
     ),
     CardModel(
@@ -69,6 +62,28 @@ class RoutesMenu {
       title: 'Compartilhe sua ideia',
       subtitle: 'Compartilhe suas ideias e sugestões.',
       router: RoutesApp.COMPARTILHE_SUA_IDEIA,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.volunteer_activism_outlined,
+      title: 'Campanhas solidárias',
+      subtitle: 'Contribua com campanhas de doação e acumule pontos.',
+      router: RoutesApp.FOOD_DONATIONS,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.trending_up_outlined,
+      title: 'Minha Carreira',
+      subtitle: 'Vagas internas, seu perfil profissional e candidaturas.',
+      router: RoutesApp.JOBPORTAL_HOME,
+      type: TypeHomeEnum.ROUTER,
+    ),
+    CardModel(
+      icon: Icons.share_outlined,
+      title: 'Indique e ganhe pontos',
+      subtitle:
+          'Convide seus amigos para conhecer o app e ganhe pontos a cada compartilhamento.',
+      router: RoutesApp.COMPARTILHAR_APP,
       type: TypeHomeEnum.ROUTER,
     ),
   ];

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../utils/components/text_app.component.dart';
 import 'quiz_colors.dart';
 
-/// Chunky "3D" button: a darker base below the face that sinks when pressed.
 class GameButtonComponent extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
@@ -83,7 +82,10 @@ class _GameButtonComponentState extends State<GameButtonComponent> {
                         ? SizedBox(
                             width: 22,
                             height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2.5, color: text),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: text,
+                            ),
                           )
                         : TextAppComponent(
                             value: widget.label.toUpperCase(),

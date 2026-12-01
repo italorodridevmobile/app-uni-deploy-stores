@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:app_colabora_unimedjp/app/data/models/collaborator/collaborator_birthday.model.dart';
+import 'package:app_colabora_unimedjp/app/modules/collaborator/home/view/components/card_happy_birthday.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:get/get.dart';
@@ -50,6 +52,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                       Get.toNamed(RoutesApp.CHECKIN);
                     },
                   ),
+                  SizedBox(height: 8),
                   TabsAppComponent(
                     fontSize: 16,
                     titlesTabs: ['Início', 'Colaborador'],
@@ -68,6 +71,51 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
     });
   }
 
+  buildHappyBirthDay(BuildContext context) {
+    return ValueListenableBuilder<List<CollaboratorBirthDayModel>>(
+      valueListenable: controller.listCollaboratorsBirthDay,
+      builder: (context, list, child) {
+        if (list.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Column(
+          children: [
+            SizedBox(
+              height: 115,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsetsGeometry.only(left: 32),
+                    child: TextAppComponent(
+                      value: 'Aniversariantes do dia',
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppFont.UnimedSlab,
+                      color: AppColor.pantone7722C,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 8),
+            ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: list.length,
+              separatorBuilder: (context, index) => const SizedBox(width: 16),
+              itemBuilder: (context, index) {
+                final data = list[index];
+
+                return CardHappyBirthdayComponent(data: data);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   buildSectionMenu(BuildContext context) {
     return Column(
       children: [
@@ -84,20 +132,21 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
   }
 
   Widget cardGame() {
-    return InkWell(
-      onTap: () {
-        Get.toNamed(RoutesApp.QUIZ_GAME);
-      },
-      child: Container(
-        margin: EdgeInsets.only(left: 30, right: 30),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: const LinearGradient(
-            colors: [QuizColors.primary, QuizColors.primaryShadow],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+    return Container(
+      margin: EdgeInsets.only(left: 30, right: 30),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [QuizColors.primary, QuizColors.primaryShadow],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+        onTap: () {
+          Get.toNamed(RoutesApp.QUIZ_GAME);
+        },
         child: Row(
           children: [
             OwlComponent(size: 84, animation: 'medical_anim.json'),
@@ -197,6 +246,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
           title: 'Compliance e Governança',
           itemsMenu: RoutesMenu.complianceGovernanca,
         ),
+        SizedBox(height: 16),
         buildExpandedUnits(context),
         buildExpandedLinks(context),
       ],
@@ -369,7 +419,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
                 buildSectionLink(
                   context,
                   'Unimed Paraíba',
-                  'http://unimedpb.com.br',
+                  'https://unimedpb.com.br',
                 ),
                 buildSectionLink(
                   context,
@@ -940,7 +990,7 @@ class HomeCollaboratorPage extends GetView<HomeCollaboratorController> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.asset(
-                  'assets/images/posto_opcao_torre.jpg',
+                  'assets/images/posto_opcao_torre.png',
                   width: 250,
                 ),
               ),

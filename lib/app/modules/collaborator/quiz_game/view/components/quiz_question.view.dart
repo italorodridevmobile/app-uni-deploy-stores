@@ -9,7 +9,6 @@ import 'option_button.component.dart';
 import 'owl_speech.component.dart';
 import 'quiz_colors.dart';
 
-/// Visual state of an option given the selection and the answer result.
 OptionVisualState optionState({
   required int optionId,
   required int? selectedOptionId,
@@ -25,7 +24,6 @@ OptionVisualState optionState({
   return OptionVisualState.disabled;
 }
 
-/// One question: progress bar, the owl asking, options and the feedback panel.
 class QuizQuestionView extends StatelessWidget {
   final QuizPlayController controller;
   final VoidCallback onClose;

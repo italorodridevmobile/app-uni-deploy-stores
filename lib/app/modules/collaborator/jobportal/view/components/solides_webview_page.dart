@@ -1,3 +1,4 @@
+import 'package:app_colabora_unimedjp/app/modules/utils/extensions/safe_url.dart';
 import 'package:app_colabora_unimedjp/app/config/colors/colors.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/progress_app.component.dart';
 import 'package:flutter/material.dart';
@@ -30,8 +31,9 @@ class _SolidesWebViewPageState extends State<SolidesWebViewPage> {
             setState(() => _isLoading = true);
           },
           onPageFinished: (_) {
-            setState(() => _isLoading = false);
+            if (mounted) setState(() => _isLoading = false);
           },
+          onNavigationRequest: SafeUrl.webViewDecision,
         ),
       )
       ..loadRequest(Uri.parse('https://unimedjp.vagas.solides.com.br/'));

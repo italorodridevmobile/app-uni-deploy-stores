@@ -89,17 +89,12 @@ class ProfileService extends GetxService {
     return res;
   }
 
-  subscribeUserPush({required ProfileModel data}) async {
-    Response res = await oneSignalRepository.postSubscribeOneSignal(
-      externalId: data.codUsuario.toString(),
-      phoneNumber: '+55${data.telefone}',
+  Future<void> subscribeUserPush({required ProfileModel data}) async {
+    final telefone = data.telefone ?? '';
+    await oneSignalRepository.subscribeUser(
+      phoneNumber: telefone.isNotEmpty ? '+55$telefone' : null,
       email: '${data.codUsuario}@unimedjp.com.br',
-      pushToken: data.codUsuario.toString(),
     );
-
-    await AuthStatusCode.getStatus(res, (message) {}, (error) {
-      Exception(error);
-    });
   }
 
   Future searchExams() async {

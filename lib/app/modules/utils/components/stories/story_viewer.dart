@@ -6,8 +6,15 @@ import 'story_content.dart';
 import 'story_details_sheet.dart';
 import 'story_progress_bar.dart';
 
+/// Busca os proximos stories (proxima pagina). Lista vazia = nao ha mais.
+typedef StoryPageLoader = Future<List<Story>> Function();
+
 class StoryViewer extends StatefulWidget {
   final List<Story> stories;
+
+  /// Quando informado, o viewer pede a proxima pagina conforme o colaborador
+  /// se aproxima do ultimo story carregado.
+  final StoryPageLoader? loadMore;
   final int initialIndex;
   final Duration defaultDuration;
   final VoidCallback? onComplete;
@@ -17,6 +24,7 @@ class StoryViewer extends StatefulWidget {
   const StoryViewer({
     super.key,
     required this.stories,
+    this.loadMore,
     this.initialIndex = 0,
     this.defaultDuration = const Duration(seconds: 10),
     this.onComplete,
@@ -32,33 +40,71 @@ class _StoryViewerState extends State<StoryViewer>
     with SingleTickerProviderStateMixin {
   static const _transitionDuration = Duration(milliseconds: 250);
 
+  /// Comeca a buscar a proxima pagina quando faltam ate N stories carregados.
+  static const _prefetchThreshold = 2;
+
   late final PageController _pageController;
   late final AnimationController _progressController;
+  late final List<Story> _stories;
   late int _currentIndex;
 
   bool _isPaused = false;
   bool _videoReady = true;
   bool _completedNotified = false;
 
+  late bool _hasMore;
+  Future<void>? _loadingMore;
+  bool _waitingForMore = false;
+
   @override
   void initState() {
     super.initState();
-    _currentIndex = widget.stories.isEmpty
+    _stories = List.of(widget.stories);
+    _hasMore = widget.loadMore != null;
+    _currentIndex = _stories.isEmpty
         ? 0
-        : widget.initialIndex.clamp(0, widget.stories.length - 1);
+        : widget.initialIndex.clamp(0, _stories.length - 1);
     _pageController = PageController(initialPage: _currentIndex);
     _progressController = AnimationController(
       vsync: this,
       duration: widget.defaultDuration,
     )..addStatusListener(_handleAnimationStatus);
 
-    if (widget.stories.isNotEmpty) {
+    if (_stories.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _prepareStory(_currentIndex);
-        widget.onStoryChanged?.call(widget.stories[_currentIndex]);
+        widget.onStoryChanged?.call(_stories[_currentIndex]);
+        _prefetchIfNeeded();
       });
     }
+  }
+
+  void _prefetchIfNeeded() {
+    if (_currentIndex >= _stories.length - _prefetchThreshold) _fetchMore();
+  }
+
+  /// Busca a proxima pagina (uma por vez) e acrescenta ao final da lista.
+  Future<void> _fetchMore() {
+    final loader = widget.loadMore;
+    if (!_hasMore || loader == null) return Future.value();
+    return _loadingMore ??= () async {
+      try {
+        final next = await loader();
+        if (!mounted) return;
+        setState(() {
+          if (next.isEmpty) {
+            _hasMore = false;
+          } else {
+            _stories.addAll(next);
+          }
+        });
+      } catch (_) {
+        if (mounted) setState(() => _hasMore = false);
+      } finally {
+        _loadingMore = null;
+      }
+    }();
   }
 
   @override
@@ -78,7 +124,7 @@ class _StoryViewerState extends State<StoryViewer>
     _progressController.stop();
     _progressController.value = 0;
 
-    final story = widget.stories[index];
+    final story = _stories[index];
     final type = (story.type ?? '').toLowerCase();
 
     if (type == 'video') {
@@ -97,7 +143,8 @@ class _StoryViewerState extends State<StoryViewer>
     setState(() => _currentIndex = index);
     _completedNotified = false;
     _prepareStory(index);
-    widget.onStoryChanged?.call(widget.stories[index]);
+    widget.onStoryChanged?.call(_stories[index]);
+    _prefetchIfNeeded();
   }
 
   void _onVideoDuration(int index, Duration duration) {
@@ -130,7 +177,12 @@ class _StoryViewerState extends State<StoryViewer>
   }
 
   void _goToNext() {
-    if (_currentIndex >= widget.stories.length - 1) {
+    if (_waitingForMore) return;
+    if (_currentIndex >= _stories.length - 1) {
+      if (_hasMore) {
+        _waitForNextPage();
+        return;
+      }
       if (!_completedNotified) {
         _completedNotified = true;
         widget.onComplete?.call();
@@ -144,8 +196,18 @@ class _StoryViewerState extends State<StoryViewer>
     );
   }
 
+  /// Chegou ao ultimo story carregado antes da proxima pagina responder:
+  /// mostra um carregando e segue (ou encerra) quando a busca terminar.
+  Future<void> _waitForNextPage() async {
+    setState(() => _waitingForMore = true);
+    await _fetchMore();
+    if (!mounted) return;
+    setState(() => _waitingForMore = false);
+    _goToNext();
+  }
+
   void _goToPrevious() {
-    if (_currentIndex == 0) return;
+    if (_waitingForMore || _currentIndex == 0) return;
     _pageController.animateToPage(
       _currentIndex - 1,
       duration: _transitionDuration,
@@ -164,7 +226,7 @@ class _StoryViewerState extends State<StoryViewer>
 
   @override
   Widget build(BuildContext context) {
-    if (widget.stories.isEmpty) {
+    if (_stories.isEmpty) {
       return AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Scaffold(
@@ -202,10 +264,10 @@ class _StoryViewerState extends State<StoryViewer>
                 child: PageView.builder(
                   controller: _pageController,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: widget.stories.length,
+                  itemCount: _stories.length,
                   onPageChanged: _handlePageChanged,
                   itemBuilder: (context, index) {
-                    final story = widget.stories[index];
+                    final story = _stories[index];
                     final isCurrent = index == _currentIndex;
                     return StoryContent(
                       story: story,
@@ -219,6 +281,10 @@ class _StoryViewerState extends State<StoryViewer>
                 ),
               ),
               _buildHeader(),
+              if (_waitingForMore)
+                const Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
             ],
           ),
         ),
@@ -227,7 +293,7 @@ class _StoryViewerState extends State<StoryViewer>
   }
 
   Widget _buildHeader() {
-    final story = widget.stories[_currentIndex];
+    final story = _stories[_currentIndex];
     return Positioned(
       top: 0,
       left: 0,
@@ -239,7 +305,7 @@ class _StoryViewerState extends State<StoryViewer>
           child: Column(
             children: [
               StoryProgressBar(
-                itemCount: widget.stories.length,
+                itemCount: _stories.length,
                 currentIndex: _currentIndex,
                 animation: _progressController,
               ),

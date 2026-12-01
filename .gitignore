@@ -52,3 +52,18 @@ android/app/local.properties
 # Key sign
 unimedjp-colabora.jks
 android/key.properties
+
+# Segredos e artefatos que nunca devem ir para o repositório
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+.env
+.env.*
+android/key.properties
+google-services.json
+GoogleService-Info.plist
+*.rar
+*.zip
+*.7z

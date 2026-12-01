@@ -1,10 +1,9 @@
-import 'dart:io';
+import 'package:app_colabora_unimedjp/app/modules/utils/extensions/safe_url.dart';
 import 'package:app_colabora_unimedjp/app/modules/utils/components/text_app.component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_crise/components/text.component.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
@@ -155,17 +154,7 @@ class DetailNoticePage extends GetView<DetailNoticeController> {
                   child: Html(
                     data: controller.noticeFull.value!.text,
                     extensions: [],
-                    onLinkTap: (url, attributes, element) async {
-                      if (url != null) {
-                        try {
-                          if (Platform.isIOS) {
-                            await launchUrl(Uri.parse(url));
-                          } else {
-                            await launchUrl(Uri.parse(url));
-                          }
-                        } catch (_) {}
-                      }
-                    },
+                    onLinkTap: (url, attributes, element) => SafeUrl.openExternal(url),
                   ),
                 ),
                 Padding(

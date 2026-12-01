@@ -11,12 +11,10 @@ import 'package:app_colabora_unimedjp/app/services/config.service.dart';
 import 'package:app_colabora_unimedjp/app/services/process_image.service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../config/colors/colors.dart';
 import '../../../../data/models/game/conquest.model.dart';
-import '../../../utils/extensions/certificate_check.dart';
 
 class ConquestController extends GetxController {
   final ConfigService configService = Get.find<ConfigService>();

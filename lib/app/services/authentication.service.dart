@@ -45,18 +45,37 @@ class AuthenticationService extends GetxService {
 
   Future<AuthenticationService> init() async {
     sp = await SharedPreferences.getInstance();
-    _loadToken();
+    await _loadToken();
     _loadUser();
     return this;
   }
 
-  void _loadToken() {
-    final tokenString = sp.getString(TOKEN_KEY);
+  /// O JWT fica no armazenamento seguro (Keystore/Keychain), não em
+  /// SharedPreferences, que é texto puro no disco e entra em backups.
+  Future<void> _loadToken() async {
+    String? tokenString = await SecureStorageService.getSessionToken();
+
+    // Migração: versões anteriores gravavam o token em SharedPreferences.
+    final legacy = sp.getString(TOKEN_KEY);
+    if (legacy != null) {
+      tokenString ??= legacy;
+      await sp.remove(TOKEN_KEY);
+      await SecureStorageService.saveSessionToken(tokenString);
+    }
+
     if (tokenString == null) return;
 
-    final token = AuthenticationResponseModel.fromMap(jsonDecode(tokenString));
-    if (token.dateExpires.isAfter(DateTime.now())) {
-      tokenObject = token;
+    try {
+      final token = AuthenticationResponseModel.fromMap(
+        jsonDecode(tokenString),
+      );
+      if (token.dateExpires.isAfter(DateTime.now())) {
+        tokenObject = token;
+      } else {
+        await SecureStorageService.deleteSessionToken();
+      }
+    } catch (_) {
+      await SecureStorageService.deleteSessionToken();
     }
   }
 
@@ -90,6 +109,13 @@ class AuthenticationService extends GetxService {
     return res;
   }
 
+  Future<Response> authenticateAny(AuthenticationModel model) async {
+    mustChangeCoopPassword = false;
+    final res = await authenticate(model);
+    if (res.statusCode != 401) return res;
+    return authenticateCoop(model);
+  }
+
   Future<Response> changeCooperadoPassword({
     required String username,
     required String currentPassword,
@@ -108,26 +134,57 @@ class AuthenticationService extends GetxService {
     return res;
   }
 
+  Future<Response> reportProblem({
+    required String username,
+    String? contact,
+    required String description,
+    String? platform,
+    String? appVersion,
+  }) {
+    return _repo.reportProblem(
+      username: username.toLowerCase(),
+      contact: contact,
+      description: description,
+      platform: platform,
+      appVersion: appVersion,
+    );
+  }
+
   bool _isSuccess(int? statusCode) => statusCode == 200 || statusCode == 201;
 
   Future<void> _persistToken() async {
     if (tokenObject != null) {
-      await sp.setString(TOKEN_KEY, jsonEncode(tokenObject!.toMap()));
+      await SecureStorageService.saveSessionToken(
+        jsonEncode(tokenObject!.toMap()),
+      );
     }
   }
 
   Future<void> logout() async {
-    try {
-      await _repo.logout();
-    } finally {
-      await clearSession();
-      Get.offAndToNamed(RoutesApp.LOGIN);
-    }
+    // Dispara o logout no servidor já com o token atual (os headers são
+    // montados de forma síncrona no início da chamada), mas NÃO prende a
+    // navegação nele: com backend/Keycloak lento o usuário ficava esperando
+    // até o timeout para sair.
+    final Future<void> serverLogout = _repo
+        .logout()
+        .then<void>((_) {}, onError: (_) {})
+        .timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    await clearSession();
+    isLoading.value = false;
+
+    // offAllNamed (e não offAndToNamed): limpa a pilha inteira, então nenhuma
+    // tela antiga — inclusive um login anterior com o controller ainda em
+    // "carregando" — sobrevive ao logout.
+    Get.offAllNamed(RoutesApp.LOGIN);
+
+    await serverLogout;
   }
 
   Future<void> clearSession() async {
     tokenObject = null;
     mustChangeCoopPassword = false;
+    await SecureStorageService.deleteSessionToken();
     await sp.remove(TOKEN_KEY);
     await sp.remove(USER_KEY);
 
@@ -154,13 +211,13 @@ class AuthenticationService extends GetxService {
 
   String _homeRouteFor(UserCreatedTypeEnum userType) =>
       userType == UserCreatedTypeEnum.COLABORADOR
-          ? RoutesApp.TABS_MENU_COLLABORATOR
-          : RoutesApp.TABS_MENU_PJ;
+      ? RoutesApp.TABS_MENU_COLLABORATOR
+      : RoutesApp.TABS_MENU_PJ;
 
   String _introRouteFor(UserCreatedTypeEnum userType) =>
       userType == UserCreatedTypeEnum.COLABORADOR
-          ? RoutesApp.INTRO_APP
-          : RoutesApp.INTRO_APP_PJ;
+      ? RoutesApp.INTRO_APP
+      : RoutesApp.INTRO_APP_PJ;
 
   void _navigateAfterLogin(UserCreatedTypeEnum userType) {
     final introSeen = sp.getBool(INTRO_APP_VIEW_KEY) ?? false;
@@ -216,13 +273,18 @@ class AuthenticationService extends GetxService {
 
       final data = await SecureStorageService.getCredentials();
 
-      final res = await _repo.authenticate(
+      final res = await authenticateAny(
         AuthenticationModel(username: data.uToken, password: data.pToken),
       );
 
       if (_isSuccess(res.statusCode)) {
         await validLogin(data.uToken, data.pToken);
       } else {
+        // Senha salva não vale mais (trocada em outro canal): descarta para
+        // não continuar tentando login com credencial inválida.
+        if (res.statusCode == 401) {
+          await SecureStorageService.deleteCredentials();
+        }
         Get.toNamed(RoutesApp.LOGIN);
       }
     } catch (_) {

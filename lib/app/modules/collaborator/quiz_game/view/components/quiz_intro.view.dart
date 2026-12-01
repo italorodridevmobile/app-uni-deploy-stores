@@ -7,7 +7,6 @@ import 'game_button.component.dart';
 import 'owl_speech.component.dart';
 import 'quiz_colors.dart';
 
-/// The owl presents the section before the first question.
 class QuizIntroView extends StatelessWidget {
   final QuizPlayController controller;
 
@@ -99,11 +98,10 @@ class QuizIntroView extends StatelessWidget {
           Icons.arrow_forward_ios,
           '${section.perfectBonus} pontos de bônus acertando 100%',
         ),
-      if (section.cooldownDays > 0)
-        (
-          Icons.arrow_forward_ios,
-          'Depois de concluir, jogue de novo em ${section.cooldownDays} dias',
-        ),
+      (
+        Icons.arrow_forward_ios,
+        'Depois de concluir, jogue de novo no próximo quadrimestre',
+      ),
       (
         Icons.arrow_forward_ios,
         'Seu progresso fica salvo se você sair no meio',

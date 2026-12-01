@@ -8,6 +8,7 @@ import '../../../../../data/models/game/historic_points.model.dart';
 import '../../../../../data/models/game/ranking.model.dart';
 import '../../../../../data/repository/game/points.repository.dart';
 import '../../../../../data/utils/statuscode_validator.dart';
+import '../../../../collaborator/colleagues/view/colleague_navigation.dart';
 import '../../../points/enums/level_ranking.enum.dart';
 import '../../../points/view/components/list_points.component.dart';
 
@@ -192,6 +193,18 @@ class _CollaboratorPointsSheetState extends State<CollaboratorPointsSheet> {
               ],
             ),
           ),
+          if (collaborator.userId != null)
+            IconButton(
+              tooltip: 'Ver perfil',
+              onPressed: () {
+                Navigator.of(context).maybePop();
+                ColleagueNavigation.openProfile(collaborator.userId);
+              },
+              icon: const Icon(
+                Icons.person_search_outlined,
+                color: AppColor.pantone348C,
+              ),
+            ),
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.close, color: AppColor.neutral1),

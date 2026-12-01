@@ -192,7 +192,7 @@ class PointsPage extends GetView<PointsController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset('assets/images/mockup_vr.png', width: 150),
+                Image.asset('assets/images/mockup_vr.jpg', width: 150),
               ],
             ),
             SizedBox(height: 10),

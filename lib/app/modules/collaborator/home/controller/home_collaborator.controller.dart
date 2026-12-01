@@ -1,22 +1,29 @@
 import 'dart:async';
 
 import 'package:app_colabora_unimedjp/app/data/keys/shared_preferences.keys.dart';
+import 'package:app_colabora_unimedjp/app/data/models/collaborator/collaborator_birthday.model.dart';
+import 'package:app_colabora_unimedjp/app/data/repository/collaborator/profile.repository.dart';
 import 'package:app_colabora_unimedjp/app/services/checkin.services.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeCollaboratorController extends GetxController {
+  ProfileRepository profileRepo = ProfileRepository();
   RxBool showInfo = false.obs;
   final CheckInsService checkInService = Get.find<CheckInsService>();
   RxBool isVisibleMentalmed = false.obs;
   Timer? _timeNextCheckin;
   Rx<Duration?> durationToNextCheckIn = Rx(null);
   final RxBool stopHomeAnimations = false.obs;
+  ValueNotifier<List<CollaboratorBirthDayModel>> listCollaboratorsBirthDay =
+      ValueNotifier([]);
 
   @override
   void onInit() {
     Future.delayed(const Duration(seconds: 2), () {
       stopHomeAnimations.value = true;
+      getBirthdays();
     });
     validateInfo();
     isVisible();
@@ -29,6 +36,18 @@ class HomeCollaboratorController extends GetxController {
   void onClose() {
     if (_timeNextCheckin != null) _timeNextCheckin!.cancel();
     super.onClose();
+  }
+
+  getBirthdays() async {
+    try {
+      final res = await profileRepo.getBirthdays();
+      for (var i in res.body) {
+        CollaboratorBirthDayModel data = CollaboratorBirthDayModel.fromJson(i);
+        listCollaboratorsBirthDay.value.add(data);
+      }
+    } catch (e, s) {
+      print(e);
+    } finally {}
   }
 
   validateInfo() async {

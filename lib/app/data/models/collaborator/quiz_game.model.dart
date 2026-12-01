@@ -183,7 +183,6 @@ class QuizPathSectionModel {
   final int pointsPerCorrect;
   final int perfectBonus;
   final int maxPoints;
-  final int cooldownDays;
   final QuizSectionState state;
   final bool completed;
   final int answeredCount;
@@ -203,7 +202,6 @@ class QuizPathSectionModel {
     this.pointsPerCorrect = 0,
     this.perfectBonus = 0,
     this.maxPoints = 0,
-    this.cooldownDays = 0,
     this.state = QuizSectionState.locked,
     this.completed = false,
     this.answeredCount = 0,
@@ -225,7 +223,6 @@ class QuizPathSectionModel {
         pointsPerCorrect: _int(json['pointsPerCorrect']),
         perfectBonus: _int(json['perfectBonus']),
         maxPoints: _int(json['maxPoints']),
-        cooldownDays: _int(json['cooldownDays']),
         state: QuizSectionState.fromApi(json['state']?.toString()),
         completed: json['completed'] == true,
         answeredCount: _int(json['answeredCount']),

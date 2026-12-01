@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../../config/colors/colors.dart';
 
-/// Game palette: Unimed greens for progress, gold for completed sections and
-/// the classic green/red feedback, each with a darker "3D" shadow tone.
 class QuizColors {
   static const Color primary = AppColor.highlight1;
   static const Color primaryShadow = AppColor.highlight10;

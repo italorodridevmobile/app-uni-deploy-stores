@@ -15,6 +15,8 @@ class PopupAppComponent {
     Color colorText = Colors.black,
     Color colorTitle = Colors.black,
     Function? onPressedConfirm,
+    String? titleSecondaryButton,
+    Function? onPressedSecondary,
   }) {
     final double horizontalPadding = 16;
 
@@ -102,6 +104,38 @@ class PopupAppComponent {
             ),
           ],
         ),
+        // Botão secundário opcional (contornado), abaixo do principal.
+        if (titleSecondaryButton != null) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.pop(context!);
+                    if (onPressedSecondary != null) {
+                      onPressedSecondary();
+                    }
+                  },
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: AppColor.pantone348C, width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 5,
+                    ),
+                  ),
+                  child: Text(
+                    titleSecondaryButton,
+                    style: TextStyle(color: AppColor.pantone348C, fontSize: 14),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -117,6 +151,8 @@ class PopupAppComponent {
     Color colorTitle = AppColor.pantone348C,
     bool? isImageBackground,
     Function? onPressedConfirm,
+    String? titleSecondaryButton,
+    Function? onPressedSecondary,
   }) async {
     await showDialog<bool?>(
       barrierDismissible: false,
@@ -132,6 +168,8 @@ class PopupAppComponent {
           colorTitle: colorTitle,
           fontSizeTitle: fontSizeTitle,
           onPressedConfirm: onPressedConfirm,
+          titleSecondaryButton: titleSecondaryButton,
+          onPressedSecondary: onPressedSecondary,
         );
       },
     );

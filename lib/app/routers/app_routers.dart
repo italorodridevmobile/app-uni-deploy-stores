@@ -41,7 +41,6 @@ abstract class RoutesApp {
   static const INTRO_APP = '/intro-app';
   static const INTRO_APP_PJ = '/intro-app-pj';
   static const NOT_ALLOWED_USER = '/not-allowed-user';
-  static const ESCANER_DOCUMENTOS = '/scanner-documents';
   static const NOTIFICACOES = '/notifications';
   static const MEUS_DADOS = '/meusdados';
   static const CENTRAL_DOWNLOADS = '/central-downloads';
@@ -55,6 +54,9 @@ abstract class RoutesApp {
   static const QUIZ_GAME = '/quiz-game';
   static const QUIZ_GAME_PATH = '/quiz-game/course';
   static const QUIZ_GAME_PLAY = '/quiz-game/play';
+  static const COLLEAGUES = '/colleagues';
+  static const COLLEAGUE_PROFILE = '/colleagues/profile';
+  static const COLLEAGUE_FOLLOWS = '/colleagues/follows';
   static const DOAR = '/doar';
 
   static const JOBPORTAL_HOME = '/jobportal';

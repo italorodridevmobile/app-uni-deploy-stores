@@ -11,7 +11,6 @@ import '../controller/quiz_courses.controller.dart';
 import 'components/owl_speech.component.dart';
 import 'components/quiz_colors.dart';
 
-/// Colors of the course cards, picked by position so the same course keeps its color.
 const List<(Color, Color)> courseCardColors = [
   (QuizColors.primary, QuizColors.primaryShadow),
   (Color(0xFF1CB0F6), Color(0xFF1899D6)),
@@ -173,7 +172,6 @@ class QuizCoursesPage extends GetView<QuizCoursesController> {
   }
 }
 
-/// 3D card (darker bottom edge, like the game buttons) with the course progress.
 class _CourseCard extends StatelessWidget {
   final QuizCourseModel course;
   final (Color, Color) colors;

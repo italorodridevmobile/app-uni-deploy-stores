@@ -14,36 +14,39 @@ FoodVariantModel _variant(int id) => FoodVariantModel.fromJson({
 
 void main() {
   group('models', () {
-    test('campaign reads progress and requirements with decimal quantities', () {
-      final campaign = FoodCampaignModel.fromJson({
-        'id': 1,
-        'name': 'Natal Solidario',
-        'openForDonations': true,
-        'needBonusPercent': 20,
-        'progress': {
-          'targetBaskets': 10,
-          'completeBasketsPossible': 3,
-          'overallProgressPercent': 42.5,
-        },
-        'requirements': [
-          {
-            'id': 7,
-            'foodItemName': 'Arroz',
-            'unitLabel': 'kg',
-            'requiredQuantity': 50,
-            'receivedQuantity': 12.5,
-            'remainingQuantity': 37.5,
-            'needStatus': 'NEEDED',
-            'stillNeeded': true,
+    test(
+      'campaign reads progress and requirements with decimal quantities',
+      () {
+        final campaign = FoodCampaignModel.fromJson({
+          'id': 1,
+          'name': 'Natal Solidario',
+          'openForDonations': true,
+          'needBonusPercent': 20,
+          'progress': {
+            'targetBaskets': 10,
+            'completeBasketsPossible': 3,
+            'overallProgressPercent': 42.5,
           },
-        ],
-      });
+          'requirements': [
+            {
+              'id': 7,
+              'foodItemName': 'Arroz',
+              'unitLabel': 'kg',
+              'requiredQuantity': 50,
+              'receivedQuantity': 12.5,
+              'remainingQuantity': 37.5,
+              'needStatus': 'NEEDED',
+              'stillNeeded': true,
+            },
+          ],
+        });
 
-      expect(campaign.openForDonations, isTrue);
-      expect(campaign.progress!.overallProgressPercent, 42.5);
-      expect(campaign.requirements.single.receivedQuantity, 12.5);
-      expect(campaign.requirements.single.stillNeeded, isTrue);
-    });
+        expect(campaign.openForDonations, isTrue);
+        expect(campaign.progress!.overallProgressPercent, 42.5);
+        expect(campaign.requirements.single.receivedQuantity, 12.5);
+        expect(campaign.requirements.single.stillNeeded, isTrue);
+      },
+    );
 
     test('donation reads items and pending flag', () {
       final donation = DonationModel.fromJson({
@@ -107,7 +110,10 @@ void main() {
 
   group('labels', () {
     test('backend statuses are shown in Portuguese', () {
-      expect(FoodDonationStatusEnum.donation('PENDING').$1, 'Aguardando entrega');
+      expect(
+        FoodDonationStatusEnum.donation('PENDING').$1,
+        'Aguardando entrega',
+      );
       expect(FoodDonationStatusEnum.item('ACCEPTED').$1, 'Aceito');
       expect(FoodDonationStatusEnum.need('NEEDED').$1, 'Precisando');
       expect(FoodDonationStatusEnum.donation('UNKNOWN').$1, isEmpty);
