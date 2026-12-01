@@ -28,6 +28,9 @@ class AuthenticationException implements Exception {
 class InitBalanceException implements Exception {
   final String message;
   InitBalanceException(this.message);
+
+  @override
+  String toString() => 'InitBalanceException: $message';
 }
 
 class AuthenticationService extends GetxService {
@@ -199,11 +202,15 @@ class AuthenticationService extends GetxService {
       final session = UserSession.fromMap(res.body);
       userSession.value = session;
       await sp.setString(USER_KEY, session.toJson());
-    }, (error) => throw InitBalanceException("Erro ao validar usuário"));
+    }, (error) => throw InitBalanceException(
+          "Erro ao validar usuário (/users/created → HTTP ${res.statusCode})",
+        ));
 
     final session = userSession.value;
     if (session == null) {
-      throw InitBalanceException("Sessão inválida");
+      throw InitBalanceException(
+        "Sessão inválida (/users/created → HTTP ${res.statusCode})",
+      );
     }
 
     return session;
