@@ -111,8 +111,6 @@ class ExamsController extends GetxController {
 
   String getTitle(ExamModel data) {
     var date = formateDate(data);
-    // Sem o tipo do exame: a agenda do aparelho pode sincronizar com outras
-    // contas e tipos como "Demissional" revelam dado sensível.
     return 'Compromisso – Medicina Ocupacional - $date';
   }
 

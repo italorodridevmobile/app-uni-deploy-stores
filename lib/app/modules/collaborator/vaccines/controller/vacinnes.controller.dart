@@ -120,8 +120,6 @@ class VacinnesController extends GetxController {
         });
   }
 
-  // Sem nome da vacina/dose: a agenda do aparelho pode sincronizar com outras
-  // contas. A data da próxima dose mantém o título único por lembrete.
   String getTitle(VaccineModel data) {
     final nextDose = DateTimeExtensions.formatDate(
       data.getNextDoseDate().toString(),

@@ -9,7 +9,6 @@ import '../../controller/colleague_list.controller.dart';
 import '../colleague_navigation.dart';
 import 'colleague_tile.component.dart';
 
-/// Lista paginada de colegas com scroll infinito, vazio, erro e loading.
 class ColleagueListViewComponent extends StatelessWidget {
   const ColleagueListViewComponent({
     super.key,

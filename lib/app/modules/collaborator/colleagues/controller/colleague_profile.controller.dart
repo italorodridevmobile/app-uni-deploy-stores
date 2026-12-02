@@ -7,7 +7,6 @@ import '../../../../data/models/collaborator/colleague.model.dart';
 import '../../../../data/repository/collaborator/colleagues.repository.dart';
 import 'colleague_list.controller.dart';
 
-/// Perfil de um colega. [userId] null abre o perfil do próprio colaborador.
 class ColleagueProfileController extends GetxController {
   ColleagueProfileController({this.userId, ColleaguesRepository? repository})
     : repo = repository ?? ColleaguesRepository();
@@ -27,7 +26,6 @@ class ColleagueProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Mudança feita em outra tela (ex.: lista de seguidores aberta por cima).
     _busSubscription = ColleagueFollowBus.stream.listen((result) {
       final current = profile.value;
       if (current == null || current.userId != result.userId) return;
@@ -78,8 +76,6 @@ class ColleagueProfileController extends GetxController {
     }
   }
 
-  /// Atualização otimista: muda o botão e o contador na hora e desfaz se a
-  /// API falhar. Devolve false em caso de erro.
   Future<bool> toggleFollow() async {
     final current = profile.value;
     if (current == null || current.me || followPending.value) return true;
@@ -106,7 +102,6 @@ class ColleagueProfileController extends GetxController {
     return true;
   }
 
-  /// Salva a bio. Devolve a mensagem de erro, ou null se deu certo.
   Future<String?> saveBio(String text) async {
     final current = profile.value;
     if (current == null || !current.me) return 'Perfil indisponível';

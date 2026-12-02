@@ -15,12 +15,9 @@ import '../../../../utils/components/inputs/input_app.component.dart';
 import '../../../../utils/components/progress_app.component.dart';
 import '../../../../utils/components/text_app.component.dart';
 
-/// "Reportar um problema" da tela de login: grava em tb_report (POST /reports,
-/// sem token), para quem não consegue entrar no app.
 class ReportProblemSheet extends StatefulWidget {
   const ReportProblemSheet({super.key, this.initialUsername = ''});
 
-  /// Usuário já digitado no login, para não precisar digitar de novo.
   final String initialUsername;
 
   static Future<void> show(
@@ -44,7 +41,6 @@ class ReportProblemSheet extends StatefulWidget {
 }
 
 class _ReportProblemSheetState extends State<ReportProblemSheet> {
-  /// Mesmo limite de ReportRequest.description no backend.
   static const int _maxDescription = 1000;
 
   final _userCtrl = TextEditingController();

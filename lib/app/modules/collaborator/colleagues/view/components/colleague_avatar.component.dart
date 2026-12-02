@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-/// Foto redonda do colega: bytes, base64 ou o avatar padrão.
 class ColleagueAvatarComponent extends StatelessWidget {
   const ColleagueAvatarComponent({
     super.key,

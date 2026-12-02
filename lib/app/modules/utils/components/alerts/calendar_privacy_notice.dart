@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 
 import '../../../../config/colors/colors.dart';
 
-/// Avisa que o lembrete vai para a agenda do aparelho (que pode sincronizar
-/// com outras contas) antes de abrir o editor de eventos nativo.
 Future<void> showCalendarPrivacyNotice({required Function onConfirm}) async {
   await AlertDialogPopupsComponent.show(
     Get.context!,

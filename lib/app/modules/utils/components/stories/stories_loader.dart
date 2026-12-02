@@ -5,14 +5,10 @@ import 'story.model.dart';
 
 const _storyType = 'Post';
 
-/// Quantidade de posts buscados por pagina em cada categoria.
 const storiesPageSize = 5;
 
 const _excludedStoryCategories = {'videocast', 'videos', 'podcast'};
 
-/// Stories de uma categoria com paginacao sob demanda: a primeira pagina vem
-/// no carregamento da home e as seguintes sao buscadas conforme o colaborador
-/// avanca no viewer ([loadMore]). Posts mais recentes primeiro.
 class StoryCategoryFeed {
   final String key;
   final String category;
@@ -37,7 +33,6 @@ class StoryCategoryFeed {
        _nextPage = nextPage,
        _hasMore = hasMore;
 
-  /// Feed ja completo, sem paginacao (ex.: stories injetados no widget).
   factory StoryCategoryFeed.fixed({
     required String key,
     required String label,
@@ -61,8 +56,6 @@ class StoryCategoryFeed {
 
   Story get cover => _stories.first;
 
-  /// Busca a proxima pagina e devolve so os posts novos (vazio quando acabou
-  /// ou deu erro). Chamadas concorrentes reaproveitam a mesma requisicao.
   Future<List<Story>> loadMore() {
     if (!_hasMore) return Future.value(const []);
     return _pending ??= _fetchNextPage().whenComplete(() => _pending = null);
@@ -92,8 +85,6 @@ class StoriesLoader {
   StoriesLoader({LibraryRepository? libraryRepository})
     : libraryRepository = libraryRepository ?? LibraryRepository();
 
-  /// Primeira pagina de cada categoria de stories, com as categorias que tem
-  /// o post mais recente primeiro. Categorias sem posts ficam de fora.
   Future<List<StoryCategoryFeed>> loadHomeFeeds() async {
     try {
       final categories = await _loadStoryCategories();

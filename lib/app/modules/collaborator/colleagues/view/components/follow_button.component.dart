@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 
-/// Botão "Seguir" (cheio) / "Seguindo" (contorno), estilo Instagram.
 class FollowButtonComponent extends StatelessWidget {
   const FollowButtonComponent({
     super.key,

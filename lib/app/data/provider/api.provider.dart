@@ -16,26 +16,8 @@ import '../utils/token_validator.dart';
 
 const baseUrl = EnvironmentProd.URL_DNS;
 
-/// Política de nova tentativa
-/// ==========================
-/// O que decide se pode repetir não é o método HTTP, e sim se o servidor
-/// *certamente não executou* a operação:
-///
-/// * [_Failure.notProcessed] — a requisição foi recusada antes de chegar ao
-///   controller (403 do filtro de segurança, 429, 503) ou nem saiu do aparelho
-///   (DNS, conexão recusada, rede indisponível). Repetir é seguro para
-///   qualquer método, inclusive POST.
-/// * [_Failure.ambiguous] — timeout, conexão caída no meio, 502/504, resposta
-///   sem status. O servidor *pode* ter executado. Para GET tanto faz; para
-///   escrita, repetir pode duplicar doação/compra/quiz. Só repetimos escrita
-///   nesse caso quando o backend deduplica pelo header `Idempotency-Key`
-///   ([_backendDedupesWrites]).
 const int _maxAttempts = 3;
 
-/// Ligue quando o backend passar a deduplicar escritas pelo header
-/// `Idempotency-Key` (mesma chave = mesma operação, devolve a resposta já
-/// gravada). O app já envia a chave em todo POST/PUT/PATCH/DELETE e a mantém
-/// igual entre as tentativas da mesma operação.
 const bool _backendDedupesWrites = false;
 
 enum _Failure { notProcessed, ambiguous }
@@ -47,8 +29,6 @@ String _newIdempotencyKey() {
   return bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 }
 
-/// Classifica uma resposta recebida. `null` = sucesso ou erro definitivo
-/// (4xx de negócio, 500): não adianta repetir.
 _Failure? _classifyResponse(Response res) {
   final status = res.statusCode;
   if (status == null) return _Failure.ambiguous;
@@ -59,25 +39,16 @@ _Failure? _classifyResponse(Response res) {
   return null;
 }
 
-/// errno de "não conectou" (nada foi enviado): conexão recusada, rede ou host
-/// inalcançável. Android/Linux: 111, 101, 113 · iOS: 61, 51, 65 ·
-/// Windows (testes): 10061, 10051, 10065, 1225.
 const _preSendErrnos = {111, 101, 113, 61, 51, 65, 10061, 10051, 10065, 1225};
 
 final _errnoPattern = RegExp(r'errno = (\d+)');
 
-/// Com `errorSafety = false` o GetConnect embrulha toda falha de transporte
-/// num `GetHttpException` cujo texto é o `toString()` do erro original
-/// (ex.: "SocketException: Failed host lookup ..."). A mensagem do SO vem
-/// traduzida, então a decisão usa o errno e o texto fixo do Dart.
 bool _failedBeforeSending(String error) {
   if (error.contains('Failed host lookup')) return true;
   final errno = int.tryParse(_errnoPattern.firstMatch(error)?.group(1) ?? '');
   return errno != null && _preSendErrnos.contains(errno);
 }
 
-/// Resposta 401: o GetConnect lança `UnauthorizedException` em vez de
-/// devolver a resposta, e o texto chega aqui como "Operation Unauthorized".
 const _unauthorizedText = 'Operation Unauthorized';
 
 const _unauthorizedResponse = Response(
@@ -86,8 +57,6 @@ const _unauthorizedResponse = Response(
   statusText: "Unauthorized",
 );
 
-/// Backoff exponencial com jitter: ~0,5s, ~1s (+0–300ms aleatório), para não
-/// disparar todas as retentativas dos aparelhos no mesmo instante.
 Duration _backoff(int attempt, int? baseMs) {
   final base = baseMs ?? 500;
   return Duration(
@@ -108,15 +77,6 @@ const _connectionResponse = Response(
 );
 
 class ApiProvider extends GetConnect {
-  /// O timeout precisa ir no construtor. Antes ele era ajustado em `onInit`,
-  /// que só roda quando a instância é registrada com `Get.put` — e os
-  /// repositórios fazem `ApiProvider()` direto. Resultado: valia o padrão do
-  /// GetConnect, **5 segundos**, e qualquer chamada mais lenta falhava (e
-  /// escritas eram repetidas enquanto o servidor ainda processava a primeira).
-  ///
-  /// `errorSafety` fica no padrão (`true`): falhas de transporte voltam como
-  /// `Response` com `statusCode == null` e o erro original em `statusText`;
-  /// 401 volta como resposta normal (o login depende disso).
   ApiProvider({
     @visibleForTesting String? baseUrlOverride,
     @visibleForTesting Duration? retryBaseDelay,
@@ -143,9 +103,6 @@ class ApiProvider extends GetConnect {
         configService.increasseLoadingQueue();
       }
 
-      // Montados uma única vez: a Idempotency-Key precisa ser a MESMA em
-      // todas as tentativas da mesma operação, senão o backend não consegue
-      // reconhecer a repetição.
       final headers = {
         ...TokenValidator.getHeaders(skipAuthorization: skipAuthorization),
         if (!idempotent) 'Idempotency-Key': _newIdempotencyKey(),
@@ -156,12 +113,9 @@ class ApiProvider extends GetConnect {
       for (int attempt = 1; attempt <= _maxAttempts; attempt++) {
         _Failure? failure;
 
-        // Cada tentativa tem seu próprio try: falha de rede ou timeout numa
-        // tentativa não aborta as seguintes.
         String? transportError;
         try {
           final res = await request(headers).timeout(
-            // Rede de segurança acima do timeout do próprio cliente.
             _requestTimeout + const Duration(seconds: 5),
           );
           if (res.statusCode == null) {
@@ -174,7 +128,6 @@ class ApiProvider extends GetConnect {
         } on TimeoutException catch (e) {
           transportError = 'TimeoutException $e';
         } on GetHttpException catch (e) {
-          // Só ocorre se alguém ligar errorSafety = false.
           if (e.toString().contains(_unauthorizedText)) {
             return _unauthorizedResponse;
           }
@@ -247,7 +200,6 @@ class ApiProvider extends GetConnect {
         statusText: "Sessão expirada",
       );
     } catch (e) {
-      // Não expor detalhes internos (stack, URLs, mensagens do runtime) ao usuário.
       if (kDebugMode) debugPrint('[ApiProvider] erro inesperado: $e');
       return const Response(
         statusCode: 1503,
@@ -409,11 +361,6 @@ class ApiProvider extends GetConnect {
     );
   }
 
-  /// GET para serviços de terceiros (ex.: BrasilAPI).
-  ///
-  /// Nunca anexa o token do usuário: o JWT só pode ir para o nosso backend.
-  /// Também não derruba a sessão em 401/403, já que esses códigos vêm do
-  /// terceiro e não dizem nada sobre a sessão no Colabora.
   Future<Response> sendGetExternal({
     required String router,
     bool skipLoading = false,

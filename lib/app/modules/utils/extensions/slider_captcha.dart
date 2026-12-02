@@ -5,23 +5,6 @@ import 'package:flutter/material.dart';
 import '../../../config/colors/colors.dart';
 import '../../../config/fonts/fonts.dart';
 
-/// Captcha de quebra-cabeça exibido antes do login.
-///
-/// Uma foto aparece com um buraco em forma de peça. O usuário arrasta o
-/// slider para mover a peça (o recorte da própria foto) até encaixá-la no
-/// buraco. Ao soltar perto o bastante ([tolerance]) e sem pressa excessiva
-/// ([minDragDuration]), o componente trava como verificado e chama
-/// [onVerified]. Após [maxFailures] erros (o botão ↻ não zera a contagem):
-/// - com [onMaxFailures], o componente trava e chama o callback (o login
-///   pede a biometria do aparelho);
-/// - sem ele, sorteia um novo desafio.
-///
-/// Importante: isto é uma barreira de interface. Robôs que chamam a API
-/// diretamente não passam por esta tela — a proteção contra eles precisa
-/// existir também no backend (limite de tentativas / desafio validado lá).
-///
-/// Para exigir a verificação de novo (ex.: depois de uma senha errada), o
-/// widget pai troca a `key` do componente.
 class SliderCaptcha extends StatefulWidget {
   const SliderCaptcha({
     super.key,
@@ -41,45 +24,30 @@ class SliderCaptcha extends StatefulWidget {
 
   final VoidCallback onVerified;
 
-  /// Chamado uma vez ao atingir [maxFailures]; o componente fica travado até
-  /// o pai trocar a `key`.
   final VoidCallback? onMaxFailures;
 
-  /// Texto e ícone da label quando as tentativas acabam (ex.: pedir a
-  /// biometria ou o PIN do aparelho).
   final String lockedLabel;
   final IconData lockedIcon;
 
-  /// Cabeçalho exibido no topo do componente.
   final String title;
   final String subtitle;
 
-  /// Fotos usadas como fundo (assets). Uma é sorteada a cada desafio.
   final List<String> images;
 
-  /// Distância máxima, em px, entre a peça e o buraco para aceitar o encaixe.
   final double tolerance;
 
   final Duration minDragDuration;
 
-  /// Erros seguidos até sortear um novo desafio.
   final int maxFailures;
 
   @visibleForTesting
   final Random? random;
 
-  /// Posições do buraco usadas em sequência (uma por desafio), em fração do
-  /// espaço disponível (0–1 em x e y). Só para testes.
   @visibleForTesting
   final List<Offset>? debugHoles;
 
-  // ---- Histórico (estático) ----
-  // Sobrevive à recriação do componente — o login troca a `key` depois de
-  // cada senha errada — para que o novo recorte nunca caia no mesmo lugar.
   static Offset? _lastHole;
 
-  /// Distância mínima do buraco anterior, em fração do percurso: o novo
-  /// buraco precisa se afastar pelo menos isto em x OU em y.
   static const double minDistanceX = 0.25;
   static const double minDistanceY = 0.20;
 
@@ -94,7 +62,6 @@ class SliderCaptcha extends StatefulWidget {
 
   static int? _lastVariant;
 
-  /// Formato (0–3) da peça do último desafio sorteado.
   @visibleForTesting
   static int? get debugLastVariant => _lastVariant;
 
@@ -110,24 +77,21 @@ class _SliderCaptchaState extends State<SliderCaptcha>
   late final Random _random = widget.random ?? Random.secure();
   late final AnimationController _snapBack;
 
-  // Desafio atual
   int _challenge = 0;
   late String _image;
-  late Offset _hole; // fração (0–1) do espaço disponível em x e y
-  late int _variant; // formato da peça (0–3), ver _PieceShape
+  late Offset _hole;
+  late int _variant;
 
-  // Arraste
-  double _offset = 0; // posição do botão na trilha, em px
+  double _offset = 0;
   double _snapFrom = 0;
   double _maxOffset = 0;
   Duration? _dragStart;
   Duration? _lastMove;
 
   bool _verified = false;
-  bool _locked = false; // atingiu maxFailures com onMaxFailures
+  bool _locked = false;
   int _failures = 0;
 
-  /// Nem arraste nem toque têm efeito.
   bool get _inactive => _verified || _locked;
   String? _message;
 
@@ -148,7 +112,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Evita a foto "piscar" na primeira exibição.
     for (final path in widget.images) {
       precacheImage(AssetImage(path), context).catchError((_) {});
     }
@@ -175,7 +138,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
       _hole = hole;
       _variant = variant;
       _image = image;
-      // _failures NÃO é zerado: o ↻ não pode servir para contornar o limite.
       _offset = 0;
       _snapBack.stop();
     }
@@ -187,12 +149,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
     }
   }
 
-  /// Sorteia a posição do buraco longe da anterior ([last]).
-  ///
-  /// x entre 45% e 95% do percurso (obriga a arrastar boa parte da trilha),
-  /// y entre 10% e 90%. Se em 20 sorteios nenhum ficar longe o bastante
-  /// (praticamente impossível), espelha a posição anterior, o que garante a
-  /// distância mínima em y.
   Offset _drawHole(Offset? last) {
     Offset candidate() => Offset(
       0.45 + _random.nextDouble() * 0.5,
@@ -218,8 +174,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
           : 0.75 + _random.nextDouble() * 0.15,
     );
   }
-
-  // ---- Gestos ----
 
   void _onDragStart(DragStartDetails details) {
     if (_inactive) return;
@@ -264,7 +218,7 @@ class _SliderCaptchaState extends State<SliderCaptcha>
           setState(() {
             _locked = true;
             _offset = 0;
-            _message = null; // a label de tentativas pede a biometria
+            _message = null;
           });
           _snapBack.stop();
           onMax();
@@ -285,12 +239,10 @@ class _SliderCaptchaState extends State<SliderCaptcha>
     setState(() {
       _verified = true;
       _message = null;
-      _offset = _hole.dx * _maxOffset; // peça exatamente no buraco
+      _offset = _hole.dx * _maxOffset;
     });
     widget.onVerified();
   }
-
-  // ---- UI ----
 
   @override
   Widget build(BuildContext context) {
@@ -308,16 +260,14 @@ class _SliderCaptchaState extends State<SliderCaptcha>
               : _locked
               ? widget.lockedLabel
               : 'Verificação: arraste para encaixar a peça',
-          // Leitores de tela (TalkBack/VoiceOver) não resolvem um desafio
-          // visual: um toque duplo confirma.
           onTap: _inactive ? null : _complete,
           excludeSemantics: true,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final w = constraints.maxWidth;
               final h = w / 1.5;
-              final side = w * 0.16; // lado do quadrado da peça
-              final knob = side * 0.2; // raio dos encaixes
+              final side = w * 0.16;
+              final knob = side * 0.2;
               final boxW = side + knob;
               final boxH = side + knob;
               final travelX = max(0.0, w - boxW);
@@ -347,7 +297,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
                         clipBehavior: Clip.none,
                         children: [
                           _photo(w, h),
-                          // Buraco
                           Positioned(
                             key: const ValueKey('slider_captcha_hole'),
                             left: holeX,
@@ -356,7 +305,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
                             height: boxH,
                             child: CustomPaint(painter: _HolePainter(shape)),
                           ),
-                          // Peça (recorte da própria foto)
                           Positioned(
                             key: const ValueKey('slider_captcha_piece'),
                             left: pieceX,
@@ -437,8 +385,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
     );
   }
 
-  /// "Você tem 3 tentativas" … "Você tem 1 tentativa"; esgotadas, "Valide
-  /// sua biometria para entrar" (o ↻ não zera).
   Widget _attemptsLabel() {
     final remaining = max(0, widget.maxFailures - _failures);
     final warn = remaining <= 1;
@@ -475,7 +421,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
     );
   }
 
-  /// "Etapa de segurança" + instrução, no topo do componente.
   Widget _header() {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,7 +499,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
               maxWidth: w,
               minHeight: h,
               maxHeight: h,
-              // Desloca a foto para que o recorte seja exatamente o do buraco.
               child: Transform.translate(
                 offset: Offset(-holeX, -holeY),
                 child: _photo(w, h),
@@ -660,9 +604,6 @@ class _SliderCaptchaState extends State<SliderCaptcha>
   }
 }
 
-/// Contorno da peça: quadrado com um encaixe vertical (em cima ou embaixo) e
-/// um horizontal (à direita ou à esquerda), conforme [variant] (0–3).
-/// Coordenadas locais da caixa (side + knob) × (side + knob).
 class _PieceShape {
   const _PieceShape({required this.side, required this.knob, this.variant = 0});
 
@@ -677,13 +618,11 @@ class _PieceShape {
     final s = side;
     final r = knob;
     final radius = Radius.circular(r);
-    // Origem do quadrado dentro da caixa: deixa espaço para os encaixes.
     final ox = knobRight ? 0.0 : r;
     final oy = knobTop ? r : 0.0;
     final cx = ox + s / 2;
     final cy = oy + s / 2;
 
-    // Contorno no sentido horário; cada encaixe é um semicírculo para fora.
     final p = Path()..moveTo(ox, oy);
     if (knobTop) {
       p

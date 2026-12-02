@@ -9,6 +9,3 @@ class ColleaguesSearchBinding implements Bindings {
   }
 }
 
-// O perfil e as listas de seguidores/seguindo não têm binding: podem empilhar
-// (perfil -> seguidores -> outro perfil...), então cada página cria o próprio
-// controller com uma tag única (ver ColleagueProfilePage / ColleagueFollowsPage).

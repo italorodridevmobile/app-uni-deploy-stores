@@ -34,8 +34,6 @@ class _WebViewComponentState extends State<WebViewComponent> {
           onPageFinished: (_) {
             if (mounted) setState(() => _isLoading = false);
           },
-          // A URL vem do backend: só HTTPS é carregado aqui dentro; demais
-          // esquemas são bloqueados ou enviados para o app do sistema.
           onNavigationRequest: SafeUrl.webViewDecision,
         ),
       );
@@ -43,7 +41,6 @@ class _WebViewComponentState extends State<WebViewComponent> {
     if (SafeUrl.isAllowedInWebView(widget.url)) {
       _controller.loadRequest(Uri.parse(widget.url));
     } else {
-      // URL fora do padrão (ex.: http claro): abre no navegador, não na WebView.
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await SafeUrl.openExternal(widget.url);
         if (mounted) Navigator.of(context).maybePop();

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 
 import 'colleague_list.controller.dart';
 
-/// Tela "Buscar colegas": busca por nome com debounce de 500 ms.
 class ColleaguesSearchController extends ColleagueListController {
   ColleaguesSearchController({super.repository});
 

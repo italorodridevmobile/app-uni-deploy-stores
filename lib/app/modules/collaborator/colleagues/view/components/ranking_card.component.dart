@@ -5,7 +5,6 @@ import '../../../../../config/fonts/fonts.dart';
 import '../../../../../data/models/collaborator/colleague.model.dart';
 import '../../../../utils/components/tier_badge.component.dart';
 
-/// Card que fica no lugar do "grid de fotos": posição, pontos e nível.
 class RankingCardComponent extends StatelessWidget {
   const RankingCardComponent({super.key, required this.ranking});
 

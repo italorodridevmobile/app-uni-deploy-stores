@@ -87,12 +87,7 @@ class LoginPage extends GetView<LoginController> {
                         child: Column(
                           children: [
                             const SizedBox(height: 12),
-                            // Visível nas duas etapas: é ele que explica por
-                            // que a tela voltou à etapa de segurança.
                             _buildErrorAlert(),
-                            // Etapa 1: só o quebra-cabeça. Etapa 2 (depois de
-                            // resolvido): formulário, "Entrar" e biometria.
-                            // Uma falha de login volta à etapa 1.
                             AnimatedBuilder(
                               animation: Listenable.merge([
                                 controller.captchaVisible,
@@ -132,15 +127,11 @@ class LoginPage extends GetView<LoginController> {
     return Padding(
       key: ValueKey('security_step_${controller.captchaVersion.value}'),
       padding: const EdgeInsets.only(top: 8),
-      // Obx: o tipo de biometria é carregado depois da primeira exibição.
       child: Obx(
         () => SliderCaptcha(
-          // Nova key a cada tentativa que falha: exige verificar de novo.
           key: ValueKey('login_captcha_${controller.captchaVersion.value}'),
           onVerified: controller.onCaptchaVerified,
-          // 3 erros: biometria do aparelho libera o formulário.
           onMaxFailures: controller.onCaptchaMaxFailures,
-          // Sem biometria, o PIN/padrão/senha do celular libera.
           lockedLabel: controller.captchaLockedLabel,
           lockedIcon: controller.captchaLockedIcon,
         ),
@@ -238,10 +229,6 @@ class LoginPage extends GetView<LoginController> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Expanded(
-                                // O formulário só existe
-                                // depois da etapa de
-                                // segurança; loginForm()
-                                // confere de novo.
                                 child: ButtonAppComponent(
                                   label: "Entrar",
                                   color: AppColor.pantone382C,
@@ -267,8 +254,6 @@ class LoginPage extends GetView<LoginController> {
             if (isLoading) {
               return Container();
             }
-            // Sem biometria forte cadastrada no aparelho:
-            // não oferece a opção.
             return Obx(() {
               if (controller.biometric.kind.value == BiometricKind.none) {
                 return const SizedBox.shrink();

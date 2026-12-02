@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../../config/colors/colors.dart';
 import '../../../../../config/fonts/fonts.dart';
 
-/// Bottom sheet para editar a bio (até 150 caracteres).
 class EditBioSheet extends StatefulWidget {
   const EditBioSheet({super.key, required this.initial, required this.onSave});
 
@@ -11,7 +10,6 @@ class EditBioSheet extends StatefulWidget {
 
   final String? initial;
 
-  /// Devolve a mensagem de erro, ou null se salvou.
   final Future<String?> Function(String text) onSave;
 
   static Future<void> show(

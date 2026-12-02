@@ -38,8 +38,6 @@ class ConfigService extends GetxService {
     OneSignal.logout();
     OneSignal.initialize(EnvironmentProd.APP_ID_ONE_SIGNAL);
     OneSignal.login(userName);
-    // Log verbose do SDK nativo vai direto ao logcat/Console (fora do alcance
-    // do filtro de print do Dart) e inclui IDs, tokens de push e payloads.
     OneSignal.Debug.setLogLevel(
       kReleaseMode ? OSLogLevel.none : OSLogLevel.verbose,
     );

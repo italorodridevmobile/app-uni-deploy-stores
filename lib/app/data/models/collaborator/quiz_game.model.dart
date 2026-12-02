@@ -1,6 +1,3 @@
-// Game Quiz: courses, the learning path of sections of a course, attempts,
-// answers and results.
-// Mirrors the backend `/quiz-game` responses.
 
 int _int(dynamic value, [int fallback = 0]) =>
     value is num ? value.toInt() : int.tryParse('$value') ?? fallback;
@@ -24,7 +21,6 @@ List<T> _list<T>(dynamic value, T Function(Map<String, dynamic>) fromJson) {
       .toList();
 }
 
-/// State of a section on the collaborator's path (backend QuizSectionState).
 enum QuizSectionState {
   locked,
   available,
@@ -47,14 +43,12 @@ enum QuizSectionState {
     }
   }
 
-  /// Can be opened to play (start, resume or play again).
   bool get playable =>
       this == QuizSectionState.available ||
       this == QuizSectionState.inProgress ||
       this == QuizSectionState.completed;
 }
 
-/// Courses available to the collaborator (`GET /quiz-game/courses`).
 class QuizCoursesModel {
   final int totalPointsEarned;
   final List<QuizCourseModel> courses;
@@ -77,13 +71,10 @@ class QuizCourseModel {
   final int completedSections;
   final int completionBonus;
 
-  /// Every section was finished at least once.
   final bool completed;
 
-  /// The completion bonus was already credited (once per course).
   final bool bonusReceived;
 
-  /// Some section has saved progress to resume.
   final bool inProgress;
 
   QuizCourseModel({
@@ -116,11 +107,9 @@ class QuizCourseModel {
   double get progress =>
       totalSections == 0 ? 0 : (completedSections / totalSections).clamp(0, 1).toDouble();
 
-  /// The bonus can still be earned by finishing the course.
   bool get bonusPending => completionBonus > 0 && !bonusReceived;
 }
 
-/// Learning path of one course (`GET /quiz-game/courses/{id}/sections`).
 class QuizPathModel {
   final int courseId;
   final String courseTitle;
@@ -159,8 +148,6 @@ class QuizPathModel {
   bool get allCompleted =>
       sections.isNotEmpty && sections.every((s) => s.completed);
 
-  /// Index of the section the owl points to: in progress first, then the first
-  /// one never finished, then the first one that can be replayed.
   int? get currentIndex {
     final inProgress =
         sections.indexWhere((s) => s.state == QuizSectionState.inProgress);
@@ -234,7 +221,6 @@ class QuizPathSectionModel {
         daysRemaining: _intOrNull(json['daysRemaining']),
       );
 
-  /// 0..1 progress of the attempt in progress.
   double get progress =>
       totalQuestions == 0 ? 0 : (answeredCount / totalQuestions).clamp(0, 1);
 }
@@ -292,7 +278,6 @@ class QuizQuestionModel {
   final int position;
   final List<QuizOptionModel> options;
 
-  /// Saved answer when the attempt is resumed.
   final QuizAnswerResultModel? answer;
 
   QuizQuestionModel({
@@ -364,8 +349,6 @@ class QuizAttemptModel {
         questions: _list(json['questions'], QuizQuestionModel.fromJson),
       );
 
-  /// Where to resume: the first question without a saved answer
-  /// ([questions.length] when everything was answered).
   int get firstUnansweredIndex {
     final index = questions.indexWhere((q) => q.answer == null);
     return index < 0 ? questions.length : index;
@@ -387,7 +370,6 @@ class QuizFinishResultModel {
   final int? courseId;
   final String? courseTitle;
 
-  /// This attempt completed the course for the first time.
   final bool courseCompleted;
   final int courseBonusAwarded;
 
@@ -431,7 +413,6 @@ class QuizFinishResultModel {
   int get scorePercent =>
       totalQuestions == 0 ? 0 : (correctCount * 100 / totalQuestions).round();
 
-  /// mm:ss (or h:mm:ss for long attempts).
   String get durationLabel {
     final d = Duration(seconds: durationSeconds);
     String two(int n) => n.toString().padLeft(2, '0');

@@ -82,7 +82,7 @@ class RoutesMenu {
       icon: Icons.share_outlined,
       title: 'Indique e ganhe pontos',
       subtitle:
-          'Convide seus amigos para conhecer o app e ganhe pontos a cada compartilhamento.',
+          'Convide seus colegas para conhecer o app e ganhe pontos a cada compartilhamento.',
       router: RoutesApp.COMPARTILHAR_APP,
       type: TypeHomeEnum.ROUTER,
     ),

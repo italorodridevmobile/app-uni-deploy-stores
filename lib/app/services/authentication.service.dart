@@ -28,9 +28,6 @@ class AuthenticationException implements Exception {
 class InitBalanceException implements Exception {
   final String message;
   InitBalanceException(this.message);
-
-  @override
-  String toString() => 'InitBalanceException: $message';
 }
 
 class AuthenticationService extends GetxService {
@@ -53,12 +50,9 @@ class AuthenticationService extends GetxService {
     return this;
   }
 
-  /// O JWT fica no armazenamento seguro (Keystore/Keychain), não em
-  /// SharedPreferences, que é texto puro no disco e entra em backups.
   Future<void> _loadToken() async {
     String? tokenString = await SecureStorageService.getSessionToken();
 
-    // Migração: versões anteriores gravavam o token em SharedPreferences.
     final legacy = sp.getString(TOKEN_KEY);
     if (legacy != null) {
       tokenString ??= legacy;
@@ -164,10 +158,6 @@ class AuthenticationService extends GetxService {
   }
 
   Future<void> logout() async {
-    // Dispara o logout no servidor já com o token atual (os headers são
-    // montados de forma síncrona no início da chamada), mas NÃO prende a
-    // navegação nele: com backend/Keycloak lento o usuário ficava esperando
-    // até o timeout para sair.
     final Future<void> serverLogout = _repo
         .logout()
         .then<void>((_) {}, onError: (_) {})
@@ -176,9 +166,6 @@ class AuthenticationService extends GetxService {
     await clearSession();
     isLoading.value = false;
 
-    // offAllNamed (e não offAndToNamed): limpa a pilha inteira, então nenhuma
-    // tela antiga — inclusive um login anterior com o controller ainda em
-    // "carregando" — sobrevive ao logout.
     Get.offAllNamed(RoutesApp.LOGIN);
 
     await serverLogout;
@@ -202,15 +189,11 @@ class AuthenticationService extends GetxService {
       final session = UserSession.fromMap(res.body);
       userSession.value = session;
       await sp.setString(USER_KEY, session.toJson());
-    }, (error) => throw InitBalanceException(
-          "Erro ao validar usuário (/users/created → HTTP ${res.statusCode})",
-        ));
+    }, (error) => throw InitBalanceException("Erro ao validar usuário"));
 
     final session = userSession.value;
     if (session == null) {
-      throw InitBalanceException(
-        "Sessão inválida (/users/created → HTTP ${res.statusCode})",
-      );
+      throw InitBalanceException("Sessão inválida");
     }
 
     return session;
@@ -287,8 +270,6 @@ class AuthenticationService extends GetxService {
       if (_isSuccess(res.statusCode)) {
         await validLogin(data.uToken, data.pToken);
       } else {
-        // Senha salva não vale mais (trocada em outro canal): descarta para
-        // não continuar tentando login com credencial inválida.
         if (res.statusCode == 401) {
           await SecureStorageService.deleteCredentials();
         }

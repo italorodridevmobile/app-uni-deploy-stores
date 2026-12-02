@@ -52,7 +52,6 @@ class QuizCoursesController extends GetxController {
     }
   }
 
-  /// Opens the learning path of the course and refreshes the progress on return.
   Future<void> open(QuizCourseModel course) async {
     await Get.toNamed(RoutesApp.QUIZ_GAME_PATH, arguments: course);
     await load();

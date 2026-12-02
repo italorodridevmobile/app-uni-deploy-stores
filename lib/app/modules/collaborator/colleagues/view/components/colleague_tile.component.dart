@@ -6,7 +6,6 @@ import '../../../../../data/models/collaborator/colleague.model.dart';
 import 'colleague_avatar.component.dart';
 import 'follow_button.component.dart';
 
-/// Linha da busca / seguidores / seguindo: foto, nome, setor e botão seguir.
 class ColleagueTileComponent extends StatelessWidget {
   const ColleagueTileComponent({
     super.key,

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../modules/utils/extensions/async_extensions.dart';
 import '../../provider/api.provider.dart';
 
-/// Rede de colegas: busca, perfil público, seguir e bio.
 class ColleaguesRepository {
   final ApiProvider api = ApiProvider();
 
@@ -29,7 +28,6 @@ class ColleaguesRepository {
     );
   }
 
-  /// [userId] null carrega o perfil do próprio colaborador.
   Future<Response> getProfile(String? userId) async {
     final router = userId == null
         ? '/colleagues/me'
@@ -60,7 +58,6 @@ class ColleaguesRepository {
     );
   }
 
-  /// [followers] true lista quem segue [userId]; false, quem [userId] segue.
   Future<Response> getFollows(
     String userId, {
     required bool followers,

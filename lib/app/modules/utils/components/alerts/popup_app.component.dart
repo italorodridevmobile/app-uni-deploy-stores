@@ -104,7 +104,6 @@ class PopupAppComponent {
             ),
           ],
         ),
-        // Botão secundário opcional (contornado), abaixo do principal.
         if (titleSecondaryButton != null) ...[
           const SizedBox(height: 8),
           Row(

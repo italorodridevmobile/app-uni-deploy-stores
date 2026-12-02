@@ -7,7 +7,6 @@ import '../controller/colleagues_search.controller.dart';
 import 'colleague_navigation.dart';
 import 'components/colleague_list_view.component.dart';
 
-/// Buscar colegas pelo nome e seguir.
 class ColleaguesSearchPage extends GetView<ColleaguesSearchController> {
   const ColleaguesSearchPage({super.key});
 

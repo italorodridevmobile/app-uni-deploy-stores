@@ -2,8 +2,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Game sounds (assets/audios). One player for the looping path music and one
-/// for short effects; the on/off choice is remembered on the device.
 class QuizAudioService extends GetxService {
   static const _prefsKey = 'quiz_game_sound_enabled';
 
@@ -50,7 +48,6 @@ class QuizAudioService extends GetxService {
         await _effects.play(AssetSource(asset));
       });
 
-  /// Sound must never break the game (missing codec, audio focus, tests).
   Future<void> _safe(Future<void> Function() action) async {
     try {
       await action();

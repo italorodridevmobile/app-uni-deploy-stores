@@ -6,7 +6,6 @@ import '../controller/colleague_follows.controller.dart';
 import 'colleague_navigation.dart';
 import 'components/colleague_list_view.component.dart';
 
-/// Seguidores ou seguindo de um colega. Argumento: [ColleagueFollowsArgs].
 class ColleagueFollowsPage extends StatefulWidget {
   const ColleagueFollowsPage({super.key});
 

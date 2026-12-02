@@ -128,7 +128,7 @@ class BiometricService extends GetxService {
       return await _auth.authenticate(
         localizedReason: 'Confirme que é você para continuar.',
         options: const AuthenticationOptions(
-          biometricOnly: false, // sem Face ID, pede o código do iPhone
+          biometricOnly: false,
           stickyAuth: true,
           useErrorDialogs: false,
         ),

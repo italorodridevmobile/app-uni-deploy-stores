@@ -1,8 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorageService {
-  // iOS: `first_unlock_this_device` mantém o item fora de backups do iCloud
-  // e de migração para outro aparelho. Android: Keystore (padrão do v10).
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(),
     iOptions: IOSOptions(
@@ -18,8 +16,6 @@ class SecureStorageService {
     required String userName,
     required String password,
   }) async {
-    // Apaga antes de gravar: itens antigos foram salvos com outra
-    // acessibilidade no Keychain e um update direto pode falhar no iOS.
     await deleteCredentials();
     await _storage.write(key: _keyUToken, value: userName);
     await _storage.write(key: _keyPToken, value: password);
@@ -39,8 +35,6 @@ class SecureStorageService {
     return (u?.isNotEmpty ?? false) && (p?.isNotEmpty ?? false);
   }
 
-  /// Lança [StateError] se não houver credenciais salvas (antes retornava a
-  /// string "null" como usuário/senha e disparava um login inválido).
   static Future<CredentialModel> getCredentials() async {
     final uToken = await getUserName();
     final pToken = await getPassword();
@@ -57,8 +51,6 @@ class SecureStorageService {
     await _storage.delete(key: _keyPToken);
   }
 
-  // ---- Token de sessão (JWT) ----
-
   static Future<void> saveSessionToken(String value) async {
     await deleteSessionToken();
     await _storage.write(key: _keySessionToken, value: value);
@@ -68,7 +60,6 @@ class SecureStorageService {
     try {
       return await _storage.read(key: _keySessionToken);
     } catch (_) {
-      // Item ilegível (ex.: restaurado de backup em outro aparelho).
       await deleteSessionToken();
       return null;
     }

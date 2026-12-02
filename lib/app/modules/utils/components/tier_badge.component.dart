@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../config/colors/colors.dart';
 import '../../../config/fonts/fonts.dart';
 
-/// Medalha de nível do ranking (bronze, prata, ouro). As faixas de pontos
-/// vêm do backend (tb_config_medal); aqui é só a aparência.
 enum TierMedal {
   iniciante('Iniciante', AppColor.neutral1, AppColor.neutral4),
   bronze('Bronze', Color(0xFF9C5B2E), Color(0xFFF6E3D3)),
@@ -17,7 +15,6 @@ enum TierMedal {
   final Color color;
   final Color background;
 
-  /// [key] como o backend devolve: OURO / PRATA / BRONZE (null = sem medalha).
   static TierMedal fromKey(String? key) {
     switch (key?.toUpperCase()) {
       case 'OURO':
@@ -35,7 +32,6 @@ enum TierMedal {
 class TierBadgeComponent extends StatelessWidget {
   const TierBadgeComponent({super.key, required this.level, this.large = false});
 
-  /// OURO / PRATA / BRONZE ou null.
   final String? level;
   final bool large;
 

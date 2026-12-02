@@ -47,8 +47,6 @@ class LibraryRepository {
     );
   }
 
-  /// Stories (posts) de uma categoria, paginados e mais recentes primeiro.
-  /// Retorna um PageResponse: { content, totalPages, totalElements, size, number }.
   Future<Response> getStories({
     required String category,
     int page = 0,

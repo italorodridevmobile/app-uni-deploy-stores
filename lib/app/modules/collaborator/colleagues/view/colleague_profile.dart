@@ -15,8 +15,6 @@ import 'components/edit_bio.sheet.dart';
 import 'components/follow_button.component.dart';
 import 'components/ranking_card.component.dart';
 
-/// Perfil de um colega, estilo Instagram. Argumento: userId (String) ou null
-/// para o próprio perfil.
 class ColleagueProfilePage extends StatefulWidget {
   const ColleagueProfilePage({super.key});
 
@@ -93,7 +91,6 @@ class _ColleagueProfilePageState extends State<ColleagueProfilePage> {
     );
   }
 
-  /// Foto + contadores, como no topo do Instagram.
   Widget _header(ColleagueProfileModel profile) {
     return Row(
       children: [

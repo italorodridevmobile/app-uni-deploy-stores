@@ -121,8 +121,6 @@ class _StoriesRowState extends State<StoriesRow> {
   }
 }
 
-/// Agrupa stories injetados no widget em feeds sem paginacao, na mesma ordem
-/// do carregamento remoto: posts e categorias mais recentes primeiro.
 List<StoryCategoryFeed> _fixedFeedsByCategory(List<Story> stories) {
   final byCategory = <String, List<Story>>{};
   for (final story in stories) {

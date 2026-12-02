@@ -1,4 +1,3 @@
-/// Colega numa lista (busca, seguidores, seguindo) — GET /colleagues.
 class ColleagueSummaryModel {
   ColleagueSummaryModel({
     required this.userId,
@@ -15,13 +14,10 @@ class ColleagueSummaryModel {
   final String? sector;
   final String? position;
 
-  /// Miniatura em base64 (null quando não há foto).
   final String? photo;
 
-  /// Se o colaborador logado segue este colega. Mutável para o toggle otimista.
   bool following;
 
-  /// Se é o próprio colaborador logado (não mostra botão de seguir).
   final bool me;
 
   factory ColleagueSummaryModel.fromJson(Map<String, dynamic> json) {
@@ -37,7 +33,6 @@ class ColleagueSummaryModel {
   }
 }
 
-/// Card de ranking do perfil.
 class ColleagueRankingModel {
   const ColleagueRankingModel({
     required this.position,
@@ -51,7 +46,6 @@ class ColleagueRankingModel {
   final int position;
   final int balance;
 
-  /// OURO / PRATA / BRONZE, ou null se ainda não atingiu nenhum.
   final String? level;
   final String? nextLevel;
   final int? nextLevelPoints;
@@ -69,7 +63,6 @@ class ColleagueRankingModel {
   }
 }
 
-/// Perfil público de um colega — GET /colleagues/{userId} e /colleagues/me.
 class ColleagueProfileModel {
   ColleagueProfileModel({
     required this.userId,
@@ -113,7 +106,6 @@ class ColleagueProfileModel {
   }
 }
 
-/// Resposta de POST/DELETE /colleagues/{userId}/follow.
 class FollowResultModel {
   const FollowResultModel({
     required this.userId,

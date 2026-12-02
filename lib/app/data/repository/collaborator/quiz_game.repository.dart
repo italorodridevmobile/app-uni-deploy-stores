@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../../modules/utils/extensions/async_extensions.dart';
 
-/// Game Quiz endpoints (`/quiz-game`). The player is resolved from the token.
 class QuizGameRepository {
   ApiProvider api = ApiProvider();
 
@@ -13,7 +12,6 @@ class QuizGameRepository {
     );
   }
 
-  /// Learning path of the course: its sections with the state of each one.
   Future<Response> getPath(int courseId, {bool skipLoading = false}) async {
     return await AsyncExtension.retry(
       () => api.sendGet(
@@ -22,14 +20,12 @@ class QuizGameRepository {
     );
   }
 
-  /// Starts the section or resumes the attempt in progress.
   Future<Response> startAttempt(int sectionId) async {
     return await AsyncExtension.retry(
       () => api.sendPost(router: '/quiz-game/sections/$sectionId/attempts'),
     );
   }
 
-  /// Not retried: a replayed answer would come back as "already answered".
   Future<Response> answer({
     required int attemptId,
     required int questionId,
@@ -42,7 +38,6 @@ class QuizGameRepository {
     );
   }
 
-  /// Safe to retry: finishing an already finished attempt returns the same result.
   Future<Response> finish(int attemptId) async {
     return await AsyncExtension.retry(
       () => api.sendPost(router: '/quiz-game/attempts/$attemptId/finish'),

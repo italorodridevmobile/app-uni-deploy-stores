@@ -6,14 +6,11 @@ import 'story_content.dart';
 import 'story_details_sheet.dart';
 import 'story_progress_bar.dart';
 
-/// Busca os proximos stories (proxima pagina). Lista vazia = nao ha mais.
 typedef StoryPageLoader = Future<List<Story>> Function();
 
 class StoryViewer extends StatefulWidget {
   final List<Story> stories;
 
-  /// Quando informado, o viewer pede a proxima pagina conforme o colaborador
-  /// se aproxima do ultimo story carregado.
   final StoryPageLoader? loadMore;
   final int initialIndex;
   final Duration defaultDuration;
@@ -40,7 +37,6 @@ class _StoryViewerState extends State<StoryViewer>
     with SingleTickerProviderStateMixin {
   static const _transitionDuration = Duration(milliseconds: 250);
 
-  /// Comeca a buscar a proxima pagina quando faltam ate N stories carregados.
   static const _prefetchThreshold = 2;
 
   late final PageController _pageController;
@@ -84,7 +80,6 @@ class _StoryViewerState extends State<StoryViewer>
     if (_currentIndex >= _stories.length - _prefetchThreshold) _fetchMore();
   }
 
-  /// Busca a proxima pagina (uma por vez) e acrescenta ao final da lista.
   Future<void> _fetchMore() {
     final loader = widget.loadMore;
     if (!_hasMore || loader == null) return Future.value();
@@ -196,8 +191,6 @@ class _StoryViewerState extends State<StoryViewer>
     );
   }
 
-  /// Chegou ao ultimo story carregado antes da proxima pagina responder:
-  /// mostra um carregando e segue (ou encerra) quando a busca terminar.
   Future<void> _waitForNextPage() async {
     setState(() => _waitingForMore = true);
     await _fetchMore();

@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 
 import 'colleague_list.controller.dart';
 
-/// Argumentos da rota de seguidores/seguindo.
 class ColleagueFollowsArgs {
   const ColleagueFollowsArgs({
     required this.userId,
@@ -13,7 +12,6 @@ class ColleagueFollowsArgs {
   final String userId;
   final String name;
 
-  /// true = quem segue [userId]; false = quem [userId] segue.
   final bool followers;
 }
 

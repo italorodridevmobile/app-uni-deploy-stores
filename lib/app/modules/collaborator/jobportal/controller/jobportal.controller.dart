@@ -29,9 +29,6 @@ import '../enums/job_type.enum.dart';
 import '../enums/language_level.enum.dart';
 
 class JobPortalController extends GetxController {
-  /// Banco de talentos da coordenação oculto até haver aviso/consentimento
-  /// ao colaborador de que o perfil e os interesses ficam visíveis à
-  /// coordenação (LGPD art. 9º). Para reativar, troque para `true`.
   static const bool showCoordinatorTalents = false;
 
   final JobPortalRepository repo = JobPortalRepository();

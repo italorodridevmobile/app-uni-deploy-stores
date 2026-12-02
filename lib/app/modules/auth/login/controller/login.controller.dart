@@ -23,27 +23,18 @@ class LoginController extends GetxController {
 
   BiometricService get biometric => Get.find<BiometricService>();
 
-  /// Estado do toggle "Deseja usar biometria?" / botão "Entrar com …".
   final ValueNotifier<bool> biometricEnabled = ValueNotifier(false);
 
-  /// Incrementado quando a ativação falha, para o switch voltar a "Não"
-  /// (ele guarda estado interno).
   final ValueNotifier<int> biometricToggleVersion = ValueNotifier(0);
 
-  /// Verificação "arraste para confirmar" (SliderCaptcha) do login por senha.
   final ValueNotifier<bool> captchaVerified = ValueNotifier(false);
 
-  /// Muda a `key` do SliderCaptcha para exigir a verificação de novo.
   final ValueNotifier<int> captchaVersion = ValueNotifier(0);
 
-  /// O captcha só aparece depois de [maxLoginFailures] senhas erradas
-  /// seguidas; some depois de verificado e reaparece em [resetCaptcha].
   final ValueNotifier<bool> captchaVisible = ValueNotifier(false);
 
-  /// Senhas erradas (401) seguidas. Persistido: fechar o app não zera.
   final ValueNotifier<int> loginFailures = ValueNotifier(0);
 
-  /// A partir de quantas senhas erradas o quebra-cabeça passa a ser exigido.
   static const maxLoginFailures = 3;
 
   bool get captchaRequired => loginFailures.value >= maxLoginFailures;
@@ -64,7 +55,6 @@ class LoginController extends GetxController {
     } catch (_) {}
   }
 
-  /// Tempo em que o ✓ fica visível antes de o captcha recolher.
   static const captchaHideDelay = Duration(milliseconds: 500);
 
   void onCaptchaVerified() {
@@ -73,24 +63,18 @@ class LoginController extends GetxController {
 
     final version = captchaVersion.value;
     Future.delayed(captchaHideDelay, () {
-      // Não esconde se, nesse meio-tempo, um novo desafio foi exigido.
       if (captchaVersion.value == version && captchaVerified.value) {
         captchaVisible.value = false;
       }
     });
   }
 
-  /// Quebra-cabeça errado 3 vezes (`SliderCaptcha.maxFailures`): pede a
-  /// biometria do aparelho (só prova presença — não faz login nem lê a senha
-  /// salva). Aprovada, libera o formulário; recusada ou indisponível, volta a
-  /// um desafio novo.
   Future<void> onCaptchaMaxFailures() async {
     final version = captchaVersion.value;
     try {
       await biometric.checkBiometrics();
     } catch (_) {}
 
-    // Sem biometria e sem bloqueio de tela: não há o que validar.
     if (biometric.kind.value == BiometricKind.none &&
         !biometric.deviceSecure.value) {
       resetCaptcha();
@@ -98,7 +82,6 @@ class LoginController extends GetxController {
       return;
     }
 
-    // Biometria ou, sem ela, o PIN/padrão/senha do aparelho.
     final ok = await biometric.verifyDeviceOwner();
     if (captchaVersion.value != version) return;
     if (ok) {
@@ -110,7 +93,6 @@ class LoginController extends GetxController {
     }
   }
 
-  /// Texto da etapa de segurança quando as tentativas acabam.
   String get captchaLockedLabel => biometric.kind.value == BiometricKind.none
       ? 'Use o PIN, padrão ou senha do celular para entrar'
       : 'Valide sua biometria para entrar';
@@ -119,7 +101,6 @@ class LoginController extends GetxController {
       ? Icons.lock_outline_rounded
       : Icons.fingerprint_rounded;
 
-  /// Exige nova verificação (chamado após cada tentativa que falha).
   void resetCaptcha() {
     captchaVerified.value = false;
     captchaVersion.value++;
@@ -143,8 +124,6 @@ class LoginController extends GetxController {
   @override
   void onReady() {
     resetForm();
-    // A tela de login sempre abre "parada": nenhum loading herdado de um
-    // login anterior.
     setLoading(false);
     authService.isLoading.value = false;
     super.onReady();
@@ -185,7 +164,6 @@ class LoginController extends GetxController {
       }
       biometric.authenticate(
         onSuccess: () async {
-          // Só lê a senha depois que a biometria foi aprovada.
           try {
             final data = await SecureStorageService.getCredentials();
             sendLogin(userName: data.uToken, password: data.pToken);
@@ -224,23 +202,16 @@ class LoginController extends GetxController {
     try {
       outcome = await _sendLogin(model, userName, password);
     } catch (e) {
-      // Ex.: InitBalanceException quando /users/created falha. Antes a exceção
-      // escapava e o spinner ficava ligado para sempre.
       Get.log('LoginController: erro após autenticar: $e', isError: true);
       await authService.clearSession();
       errorEvent.value =
           'Não foi possível carregar seus dados. Tente novamente em instantes.';
     } finally {
-      // Sempre desliga o loading — inclusive no sucesso, quando o app já
-      // navegou para a home (antes ficava true e reaparecia na volta ao login).
       setLoading(false);
       switch (outcome) {
         case _LoginOutcome.success:
           await _setLoginFailures(0);
         case _LoginOutcome.badCredentials:
-          // Senha errada: conta a tentativa. Da 3ª em diante, cada nova
-          // tentativa exige o quebra-cabeça (com desafio novo). O usuário
-          // digitado é mantido; só a senha é limpa.
           editPasswordCtrl.clear();
           await _setLoginFailures(loginFailures.value + 1);
           if (captchaRequired) {
@@ -249,7 +220,6 @@ class LoginController extends GetxController {
                 'Usuário ou senha incorretos. Por segurança, resolva o quebra-cabeça para tentar de novo.';
           }
         case _LoginOutcome.otherError:
-          // Rede/servidor: não é culpa do usuário, não conta tentativa.
           editPasswordCtrl.clear();
       }
     }
@@ -310,17 +280,12 @@ class LoginController extends GetxController {
     return _LoginOutcome.otherError;
   }
 
-  /// Liga/desliga o login biométrico.
-  ///
-  /// Ao ligar, pede uma autenticação de confirmação: só ativa se o aparelho
-  /// tiver biometria forte cadastrada e o próprio usuário a validar.
   Future<void> enableBiometric() async {
     final sp = await SharedPreferences.getInstance();
     final isEnabledBiometric = sp.getBool(ACTIVATE_BIOMETRIC_KEY) ?? false;
 
     if (isEnabledBiometric) {
       await sp.setBool(ACTIVATE_BIOMETRIC_KEY, false);
-      // Ao desativar a biometria, a senha salva não tem mais motivo para existir.
       await SecureStorageService.deleteCredentials();
       biometricEnabled.value = false;
       return;
@@ -349,14 +314,11 @@ class LoginController extends GetxController {
     );
   }
 
-  /// Reavalia a biometria a cada abertura do login (o usuário pode ter
-  /// cadastrado ou removido digital/rosto nas configurações do aparelho).
   Future<void> _loadBiometricState() async {
     await biometric.checkBiometrics();
     biometricEnabled.value = await getStatusToggleBiometric();
   }
 
-  /// "Entrar com Face ID", "Entrar com digital", ...
   String get biometricButtonText => 'Entrar com ${biometric.label}';
 
   Future<bool> getStatusToggleBiometric() async {
